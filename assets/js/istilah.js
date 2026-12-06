@@ -33,7 +33,8 @@
     if (split) base.split(/\s*(?:\s&\s|,\s|\s\/\s|\s·\s|\sdan\s|\svs\.?\s)\s*/).forEach((p) => out.add(p.trim()));
     if (parens !== "none") paren.forEach((p) => p.split(/\s*[\/·,]\s*/).forEach((q) => {
       q = q.trim();
-      if (isAcr(q) || (!/\s/.test(q) && q.length >= 4 && !/['’]/.test(q))) out.add(q);
+      // parens "acr": hanya singkatan di dalam kurung yang diambil
+      if (isAcr(q) || (parens !== "acr" && !/\s/.test(q) && q.length >= 4 && !/['’]/.test(q))) out.add(q);
     }));
     return [...out].filter((v) => v.length >= 2 && !/^[\d.,\s%–-]+$/.test(v) && !STOP.has(v.toLowerCase()) && (v.length >= 3 || isAcr(v) || /^[A-Z]{2}$/.test(v)));
   }
@@ -49,15 +50,19 @@
   // a) glosarium (prioritas tertinggi)
   (D.glos || []).forEach((g) => {
     const key = "g:" + g.t;
-    E.set(key, { key, title: g.t, alias: g.a || "", glos: g });
+    E.set(key, { key, title: g.t, alias: g.a || "", glos: g, tv: new Set(variants(g.t).map((x) => x.toLowerCase())) });
     keyOfGlos[g.t.toLowerCase()] = key;
     variants(g.t).concat(aliasParts(g.a), (g.v || []).filter((x) => x && x.length >= 2)).forEach((v) => claim(v, key));
   });
   // b) produk: digabung dengan istilah glosarium yang namanya sama
   Object.entries(D.items).forEach(([id, it]) => {
-    const vs = variants(it.name).concat(it.short ? variants(it.short, { split: false }) : [], aliasParts(it.alias));
+    const short = it.short ? variants(it.short, { split: false }) : [];
+    const main = short.length ? short.concat(variants(it.name, { parens: "none", split: false })) : variants(it.name, { parens: "acr", split: false });
+    const vs = variants(it.name).concat(short, aliasParts(it.alias));
     let key = null;
-    for (const v of vs) { const k = owner(v); if (k && k.startsWith("g:") && !E.get(k).item) { key = k; break; } }
+    // digabung ke istilah glosarium hanya bila NAMA produknya sama, bukan karena nama lain/aliasnya
+    // atau kata di dalam kurung (mis. "Biochar (Arang Hayati Tandan Kosong/Serat)" bukan istilah "serat")
+    for (const v of main) { const k = owner(v); if (k && k.startsWith("g:") && !E.get(k).item && E.get(k).tv.has(v.toLowerCase())) { key = k; break; } }
     if (key) E.get(key).item = id;
     else { key = "i:" + id; E.set(key, { key, title: it.name, alias: it.alias || "", item: id }); }
     keyOfItem[id] = key;

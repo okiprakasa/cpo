@@ -44,7 +44,10 @@ assets/js/data-glosarium.js← glosarium
 assets/js/data-pks.js      ← bab PKS & minyak residu, produk & istilah tambahan, sumber tambahan
 assets/js/data-dasar.js    ← ±90 istilah dasar kimia untuk pemula + variasi kata istilah lama
 assets/js/data-istilah.js  ← ±130 istilah tambahan untuk orang awam (minyak vs minyak bumi, distilasi, ikatan kimia, istilah pabrik, dll.)
+assets/js/data-istilah-audit.js ← istilah hasil audit: singkatan (WCO, BBM, GRK, RED, dll.), kode C16/C18:1, dan variasi kata istilah lama
 assets/js/data-pabrik.js   ← bab pabrik: KCP, refinery, biodiesel, oleokimia (stasiun, neraca, mutu, kode HS, tanya-jawab) & peta pabrik
+assets/js/data-faq.js      ← tanya-jawab "kenapa?" untuk bab di Bagian A sampai D (ikut masuk pencarian utama)
+assets/js/data-permno.js   ← nomor komoditas lampiran Permenperin 32/2024 (I.01 sampai V.36) per produk, untuk kolom tabel
 assets/js/app.js           ← dialog produk, animasi molekul, kalkulator, tabel
 assets/js/app-hs.js        ← ilustrasi, bagan, anatomi kode, pohon keputusan, Kamus HS
 assets/js/app-turunan.js   ← pohon industri per klaster & kartu proses
@@ -55,8 +58,9 @@ assets/js/mindmap.js       ← peta pikiran
 assets/js/data-hsalasan.js ← kajian HS: penelusuran Bab → pos → subpos → pos tarif, alasan per pos, kenapa bukan pos lain, cabang kondisi
 assets/js/molekul3d.js     ← penampil molekul 3D (28 molekul, bisa dibandingkan berdampingan), tanpa pustaka luar
 assets/js/polarumus.js     ← kalkulator pola rumus: dari kode Cn:d ke rumus, massa molar, angka penyabunan dan yodium
+assets/js/dokumen.js       ← tampilan dokumentasi: jejak lokasi, daftar isi "Di halaman ini", tautan per judul, menu berkelompok berwarna
 assets/js/ilustrasi.js     ← ilustrasi kimia, ikatan, struktur Lewis, alur pabrik, kode HS, KUMHS, neraca & campuran; katalog reaksi bergambar
-assets/js/kuis.js          ← soal "Cek pemahaman" di akhir bab
+assets/js/kuis.js          ← soal "Cek pemahaman" per bab, dikumpulkan di bab Latihan soal
 assets/js/kalkulator.js    ← kalkulator rantai produk: dari bahan ke produk dan sebaliknya, dengan kisaran rendemen
 assets/js/latihan.js       ← bagian Latihan: bank soal yang disusun otomatis dari data, penyaring, dan riwayat jawaban (localStorage)
 .nojekyll                  ← agar GitHub Pages menyajikan file apa adanya

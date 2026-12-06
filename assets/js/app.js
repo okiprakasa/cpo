@@ -527,23 +527,68 @@
     });
   }
   $("#q").addEventListener("input", renderTable);
+  // urutan awal: hulu ke hilir (kategori, lalu urutan data)
+  const BASE = Object.keys(D.items).sort((a, b) => order.indexOf(D.items[a].cat) - order.indexOf(D.items[b].cat));
+  const RANK = {}; BASE.forEach((id, i) => { RANK[id] = i + 1; });
+  const ROM = { I: 1, II: 2, III: 3, IV: 4, V: 5 };
+  const pnOf = (id) => (D.permNo && D.permNo[id]) || [];
+  const pnVal = (id) => { const p = pnOf(id)[0]; if (!p) return Infinity; const [g, n] = p[0].split("."); return ROM[g] * 100 + +n; };
+  const none = (v) => !v || /^(–|-|belum)/.test(v);
+  const KEY = {
+    no: (id) => RANK[id],
+    name: (id) => D.items[id].name.toLowerCase(),
+    cat: (id) => order.indexOf(D.items[id].cat) * 1000 + RANK[id],
+    hs: (id) => (none(D.items[id].hs) ? "~" : D.items[id].hs.replace(/^ex\s*/i, "")),
+    conf: (id) => ["tinggi", "sedang", "uji"].indexOf(D.items[id].conf) * 1000 + RANK[id],
+    kom: pnVal,
+    perm: (id) => (none(D.items[id].perm) ? "~" : D.items[id].perm.replace(/^ex\s*/i, ""))
+  };
+  let sortK = "no", sortDir = 1;
+  const thead = $("#hsBody").closest("table").querySelector("thead");
+  thead.addEventListener("click", (e) => {
+    const b = e.target.closest("[data-sort]"); if (!b) return;
+    const k = b.dataset.sort;
+    if (k === sortK) sortDir = -sortDir; else { sortK = k; sortDir = 1; }
+    renderTable();
+  });
+  function markSort() {
+    $$("th[data-col]", thead).forEach((th) => {
+      const on = th.dataset.col === sortK;
+      th.setAttribute("aria-sort", on ? (sortDir > 0 ? "ascending" : "descending") : "none");
+      const i = $(".sort-i", th); if (i) i.textContent = on ? (sortDir > 0 ? "▲" : "▼") : "↕";
+    });
+    const r = $("#hsReset"); if (r) r.hidden = sortK === "no" && sortDir === 1;
+  }
+  const resetBtn = $("#hsReset");
+  if (resetBtn) resetBtn.addEventListener("click", () => { sortK = "no"; sortDir = 1; renderTable(); });
   function renderTable() {
     const q = $("#q").value.trim().toLowerCase();
     const ids = Object.keys(D.items)
       .filter((id) => activeCat === "semua" || D.items[id].cat === activeCat)
       .filter((id) => activeClu === "semua" || D.items[id].cluster === activeClu)
       .filter((id) => { const it = D.items[id]; return !q || [it.name, it.alias, it.hs, it.perm, it.what, it.use].join(" ").toLowerCase().includes(q); })
-      .sort((a, b) => order.indexOf(D.items[a].cat) - order.indexOf(D.items[b].cat));
+      .sort((a, b) => {
+        const f = KEY[sortK], x = f(a), y = f(b);
+        // yang kosong (tidak tercantum) selalu di bawah, apa pun arahnya
+        const xe = x === Infinity || x === "~", ye = y === Infinity || y === "~";
+        if (xe !== ye) return xe ? 1 : -1;
+        const c = typeof x === "number" && typeof y === "number" ? x - y : String(x).localeCompare(String(y), "id", { numeric: true });
+        return (c || RANK[a] - RANK[b]) * (c ? sortDir : 1);
+      });
+    markSort();
     $("#hsBody").innerHTML = ids.map((id) => {
       const it = D.items[id];
+      const pn = pnOf(id);
       return `<tr data-item="${id}" tabindex="0">
+        <td class="hs-no">${RANK[id]}</td>
         <td><span class="pname">${esc(it.name)}</span><span class="palias">${esc(it.alias || "")}</span>${it.cluster && D.clusters ? `<span class="clu-tag">${D.clusters[it.cluster].icon} ${esc(D.clusters[it.cluster].name)}</span>` : ""}</td>
         <td><span class="cat-badge ${it.cat}"><i></i>${D.categories[it.cat].label}</span></td>
         <td><span class="hs-main">${esc(it.hs)}</span></td>
         <td><span class="conf"><i class="dot ${it.conf}"></i>${CONF[it.conf]}</span></td>
+        <td>${pn.length ? pn.map(([n, t]) => `<span class="pn"><b>${n}</b> ${esc(t)}</span>`).join("") : `<span class="muted">–</span>`}</td>
         <td><span class="perm">${esc(it.perm)}</span>${it.cmp !== "na" ? `<span class="cmp ${it.cmp}">${CMP[it.cmp]}</span>` : ""}</td>
       </tr>`;
-    }).join("") || `<tr><td colspan="5" class="muted">Tidak ada yang cocok.</td></tr>`;
+    }).join("") || `<tr><td colspan="7" class="muted">Tidak ada yang cocok.</td></tr>`;
     $("#hsCount").textContent = `${ids.length} dari ${Object.keys(D.items).length} produk ditampilkan · ketuk baris untuk detail.`;
   }
   $("#hsBody").addEventListener("keydown", (e) => { if (e.key === "Enter") { const r = e.target.closest("[data-item]"); if (r) openItem(r.dataset.item); } });

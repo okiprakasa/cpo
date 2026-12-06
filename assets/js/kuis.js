@@ -109,20 +109,29 @@
   window.KUIS = Q;
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 
-  Object.entries(Q).forEach(([page, qs]) => {
-    const sec = document.getElementById(page);
-    if (!sec) return;
+  // semua soal "Cek pemahaman" dikumpulkan di bab Latihan soal, dikelompokkan per bab
+  const host = document.getElementById("latihan");
+  if (host) {
+    const P = (window.APP && window.APP.PAGE) || {};
     const box = document.createElement("div");
     box.className = "quiz";
-    box.innerHTML = `<h2 class="h-sec">Cek pemahaman</h2>
-      <p class="muted small">Pilih jawaban; penjelasannya langsung muncul.</p>
-      ${qs.map((x, i) => `<div class="qz" data-a="${x.a}">
-        <p class="qz-q"><span class="qz-n">${i + 1}</span><span>${esc(x.q)}</span></p>
-        <div class="qz-o">${x.o.map((o, j) => `<button type="button" data-j="${j}">${esc(o)}</button>`).join("")}</div>
-        <p class="qz-e" hidden>${esc(x.e)}</p>
-      </div>`).join("")}`;
-    sec.appendChild(box);
-  });
+    box.innerHTML = `<h2 class="h-sec" id="cek-pemahaman">Cek pemahaman per bab</h2>
+      <p class="muted">Dua sampai tiga soal inti untuk tiap bab. Pilih jawaban; penjelasannya langsung muncul. Soal yang sama juga ikut diacak di latihan di atas.</p>
+      ${Object.entries(Q).filter(([page]) => document.getElementById(page)).map(([page, qs]) => {
+        const pg = P[page] || {}, sec = document.getElementById(page);
+        const title = (pg.short || sec.dataset.short || page);
+        return `<details class="more cek-bab" id="cek-${page}">
+          <summary>${pg.n ? `<span class="cek-n">Bab ${pg.n}</span>` : ""}${title}<span class="cek-c">${qs.length} soal</span></summary>
+          ${qs.map((x, i) => `<div class="qz" data-a="${x.a}">
+            <p class="qz-q"><span class="qz-n">${i + 1}</span><span>${esc(x.q)}</span></p>
+            <div class="qz-o">${x.o.map((o, j) => `<button type="button" data-j="${j}">${esc(o)}</button>`).join("")}</div>
+            <p class="qz-e" hidden>${esc(x.e)}</p>
+          </div>`).join("")}
+          <p class="small"><a href="#${page}">Baca lagi bab ${title} →</a></p>
+        </details>`;
+      }).join("")}`;
+    host.appendChild(box);
+  }
 
   document.addEventListener("click", (ev) => {
     const b = ev.target.closest(".qz-o button");

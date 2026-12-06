@@ -7,7 +7,7 @@
   <meta name="description" content="Panduan interaktif untuk orang awam: kelapa sawit dari TBS, pabrik kelapa sawit, CPO, sampai ratusan produk turunan: prosesnya, produk sampingnya, dan analisis kode HS (BTKI 2022).">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='fg' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23d92e1e'/%3E%3Cstop offset='.5' stop-color='%23f26b1d'/%3E%3Cstop offset='1' stop-color='%23fbbf33'/%3E%3C/linearGradient%3E%3CclipPath id='fc'%3E%3Crect x='32' y='0' width='32' height='64'/%3E%3C/clipPath%3E%3C/defs%3E%3Cpath d='M32 5 C34 6 36 7.5 38 8.6 C48 12 54 23 54 36 C54 49 44 58 32 58 C20 58 10 49 10 36 C10 23 16 12 26 8.6 C28 7.5 30 6 32 5 Z' fill='url(%23fg)'/%3E%3Cg clip-path='url(%23fc)'%3E%3Cpath d='M32 5 C34 6 36 7.5 38 8.6 C48 12 54 23 54 36 C54 49 44 58 32 58 C20 58 10 49 10 36 C10 23 16 12 26 8.6 C28 7.5 30 6 32 5 Z' fill='%23ea5a1f'/%3E%3Cpath d='M32 5 C34 6 36 7.5 38 8.6 C48 12 54 23 54 36 C54 49 44 58 32 58 C20 58 10 49 10 36 C10 23 16 12 26 8.6 C28 7.5 30 6 32 5 Z' transform='translate(32 35) scale(.88) translate(-32 -35)' fill='%23ffcf5a'/%3E%3Cellipse cx='32' cy='36' rx='10' ry='12.5' fill='%23b8692a'/%3E%3Cellipse cx='32' cy='36.4' rx='6.4' ry='8.4' fill='%23fff6dc'/%3E%3C/g%3E%3Cellipse cx='21' cy='26' rx='3.6' ry='8.5' transform='rotate(18 21 26)' fill='%23fff' opacity='.35'/%3E%3Cpath d='M32 58 C25 59 18 58 14 54 C20 52 26 54 30 56 Z' fill='%239ccc65'/%3E%3Cpath d='M32 58 C39 59 46 58 50 54 C44 52 38 54 34 56 Z' fill='%239ccc65'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="assets/css/style.css?v=19">
-  <link rel="stylesheet" href="assets/css/shell.css?v=39">
+  <link rel="stylesheet" href="assets/css/shell.css?v=44">
   <script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body>
@@ -66,6 +66,19 @@
           <div><b>Cara membaca:</b> kata bergaris titik-titik seperti <span class="demo-term">asam lemak bebas</span> atau <span class="demo-term">KUMHS</span> adalah istilah. Arahkan kursor atau ketuk untuk melihat artinya. Istilah di dalam penjelasan itu juga bisa diketuk lagi, jadi tidak perlu bolak-balik ke glosarium.</div>
         </div>
 
+        <h2 class="h-sec">Rujukan cepat</h2>
+        <p class="muted">Langsung ke yang Anda cari. Semua halaman juga bisa dijangkau dari menu di kiri atau kotak pencarian (tekan <kbd>/</kbd>).</p>
+        <div class="quick-grid">
+          <a class="quick" href="#tabel"><b>Kode HS sebuah produk</b><span>Semua produk dan kodenya dalam satu tabel yang bisa dicari dan disaring.</span></a>
+          <a class="quick" href="#kamus"><b>Arti sebuah kode HS</b><span>Dari nomor kode ke uraian dan produk sawit yang masuk ke dalamnya.</span></a>
+          <a class="quick" href="#hs"><b>Cara menentukan kode</b><span>Membaca struktur kode, enam aturan KUMHS, dan pohon keputusan.</span></a>
+          <a class="quick" href="#fokus"><b>Semua tentang satu produk</b><span>Proses, produk samping, kajian kode HS, dan isu terkait dalam satu layar.</span></a>
+          <a class="quick" href="#pabrikpeta"><b>Proses di tiap pabrik</b><span>PKS, pabrik minyak inti, refinery, biodiesel, dan oleokimia.</span></a>
+          <a class="quick" href="#kimia"><b>Reaksi dan rumus kimia</b><span>Asam lemak, trigliserida, katalog reaksi, pola rumus, dan model 3D.</span></a>
+          <a class="quick" href="#hitung"><b>Kalkulator</b><span>Rantai produk dari TBS, neraca biodiesel, dan campuran B-xx.</span></a>
+          <a class="quick" href="#glosarium"><b>Arti sebuah istilah</b><span>Semua istilah di situs ini beserta artinya, urut abjad.</span></a>
+        </div>
+
         <h2 class="h-sec">Tiga hal pokok</h2>
         <div class="key-grid">
           <article class="key-card">
@@ -86,7 +99,7 @@
         </div>
 
         <h2 class="h-sec">Alur belajar</h2>
-        <p class="muted">Ikuti berurutan, atau langsung lompat ke bagian yang Anda perlukan. Bab yang sudah dibuka diberi tanda ✓ di menu.</p>
+        <p class="muted">Ikuti berurutan, atau langsung lompat ke bagian yang Anda perlukan.</p>
         <div class="journey" id="journey"></div>
 
         <h2 class="h-sec">Atau mulai dari gambaran besar</h2>
@@ -161,6 +174,9 @@
         <div class="callout">
           <b>Kenapa karoten &amp; DOBI CPO Indonesia rendah?</b> Panas dan tekanan tinggi saat sterilisasi, buah yang terlambat diolah, dan penyimpanan lama merusak β-karoten dan menurunkan DOBI. Akibatnya CPO lebih sulit dipucatkan di refinery, tanah pemucat lebih banyak, biaya naik.
         </div>
+      
+        <h2 class="h-sec">Tanya-jawab: kenapa?</h2>
+        <div class="faq" data-faq="bahan"></div>
       </section>
 
       <!-- ===================================================== PETA PABRIK -->
@@ -185,6 +201,9 @@
         <div class="callout">
           Satu perusahaan sering memiliki beberapa jenis pabrik di satu lokasi, misalnya refinery, pabrik biodiesel, dan pabrik oleokimia yang dihubungkan pipa. Bagi klasifikasi barang, yang menentukan tetap wujud dan sifat barang saat diperdagangkan, bukan di pabrik mana ia dibuat.
         </div>
+      
+        <h2 class="h-sec">Tanya-jawab: kenapa?</h2>
+        <div class="faq" data-faq="pabrikpeta"></div>
       </section>
 
       <!-- ===================================================== PKS -->
@@ -244,6 +263,9 @@
         <div class="callout">
           Inti sawit diperas di <a href="#pabrikkcp">pabrik minyak inti</a> menjadi CPKO dan bungkil. CPO dimurnikan dan dipisah di <a href="#pabrikref">refinery</a>, lalu sebagian diubah menjadi bahan bakar di <a href="#pabrikbio">pabrik biodiesel</a> atau menjadi bahan kimia di <a href="#pabrikoleo">pabrik oleokimia</a>. Gambaran semua jenis pabrik ada di <a href="#pabrikpeta">Peta pabrik sawit</a>.
         </div>
+      
+        <h2 class="h-sec">Tanya-jawab: kenapa?</h2>
+        <div class="faq" data-faq="pks"></div>
       </section>
 
       <!-- ===================================================== PABRIKKCP -->
@@ -542,6 +564,9 @@
           </table>
         </div>
         <p class="small muted">Ringkasan untuk belajar. Penentuan akhir tetap mengikuti teks pos, Catatan Bagian/Bab, KUMHS, dan hasil uji laboratorium; rinciannya ada di bagian C.</p>
+      
+        <h2 class="h-sec">Tanya-jawab: kenapa?</h2>
+        <div class="faq" data-faq="kimia"></div>
       </section>
 
       <!-- ===================================================== POHON INDUSTRI -->
@@ -583,6 +608,9 @@
         <h2 class="h-sec"><span class="step-dot">4</span> Cara kerja tiap proses</h2>
         <p class="small muted">Bahan masuk → alat → produk keluar, analogi sehari-hari, urutan langkah, kondisi operasi khas, dan "kenapa caranya begitu". Angka kira-kira; tiap pabrik berbeda.</p>
         <div class="proc-grid" id="procCards"></div>
+      
+        <h2 class="h-sec">Tanya-jawab: kenapa?</h2>
+        <div class="faq" data-faq="pohon"></div>
       </section>
 
       <!-- ===================================================== HS DASAR -->
@@ -621,6 +649,9 @@
           <div class="dtree" id="dtree"></div>
           <p class="small muted">Disederhanakan untuk edukasi. Aturan resmi: KUMHS 1 (teks pos &amp; catatan) selalu didahulukan, baru KUMHS 2–6. Ketuk kotak kode untuk membukanya di Kamus HS.</p>
         </div>
+      
+        <h2 class="h-sec">Tanya-jawab: kenapa?</h2>
+        <div class="faq" data-faq="hs"></div>
       </section>
 
       <!-- ===================================================== KAMUS HS -->
@@ -639,6 +670,9 @@
           <div class="ktree card" id="ktree" aria-label="Pohon kode HS"></div>
           <div class="kcard card" id="kcard" aria-live="polite"></div>
         </div>
+      
+        <h2 class="h-sec">Tanya-jawab: kenapa?</h2>
+        <div class="faq" data-faq="kamus"></div>
       </section>
 
       <!-- ===================================================== TABEL -->
@@ -653,15 +687,18 @@
           <div class="chips" id="catChips" role="group" aria-label="Filter kategori"></div>
           <details class="more inline"><summary>Saring per klaster</summary><div class="chips" id="cluChips" role="group" aria-label="Filter klaster"></div></details>
         </div>
+        <p class="hs-sorthint muted">Klik judul kolom untuk mengurutkan; klik lagi untuk membalik. <button type="button" id="hsReset" class="fchip" hidden>↺ Kembali ke urutan hulu → hilir</button></p>
         <div class="table-wrap">
           <table class="hs-table">
             <thead>
               <tr>
-                <th scope="col">Produk</th>
-                <th scope="col">Kategori</th>
-                <th scope="col">Analisis HS (BTKI 2022)</th>
-                <th scope="col">Keyakinan</th>
-                <th scope="col">Permenperin 32/2024 <span class="muted">(pembanding)</span></th>
+                <th scope="col" data-col="no" aria-sort="none"><button type="button" class="th-sort" data-sort="no">No. <span class="muted">(hulu → hilir)</span> <span class="sort-i" aria-hidden="true">↕</span></button></th>
+                <th scope="col" data-col="name" aria-sort="none"><button type="button" class="th-sort" data-sort="name">Produk <span class="sort-i" aria-hidden="true">↕</span></button></th>
+                <th scope="col" data-col="cat" aria-sort="none"><button type="button" class="th-sort" data-sort="cat">Kategori <span class="sort-i" aria-hidden="true">↕</span></button></th>
+                <th scope="col" data-col="hs" aria-sort="none"><button type="button" class="th-sort" data-sort="hs">Analisis HS (BTKI 2022) <span class="sort-i" aria-hidden="true">↕</span></button></th>
+                <th scope="col" data-col="conf" aria-sort="none"><button type="button" class="th-sort" data-sort="conf">Keyakinan <span class="sort-i" aria-hidden="true">↕</span></button></th>
+                <th scope="col" data-col="kom" aria-sort="none"><button type="button" class="th-sort" data-sort="kom">Komoditas Permenperin 32/2024 <span class="muted">(nomor lampiran)</span> <span class="sort-i" aria-hidden="true">↕</span></button></th>
+                <th scope="col" data-col="perm" aria-sort="none"><button type="button" class="th-sort" data-sort="perm">Pos tarif Permenperin 32/2024 <span class="muted">(pembanding)</span> <span class="sort-i" aria-hidden="true">↕</span></button></th>
               </tr>
             </thead>
             <tbody id="hsBody"></tbody>
@@ -673,6 +710,9 @@
           <span><i class="dot sedang"></i><b>Sedang</b>: 6 digit jelas, 8 digit perlu cek BTKI</span>
           <span><i class="dot uji"></i><b>Uji lab</b>: bergantung komposisi</span>
         </div>
+      
+        <h2 class="h-sec">Tanya-jawab: kenapa?</h2>
+        <div class="faq" data-faq="tabel"></div>
       </section>
 
       <!-- ===================================================== PETA FAME -->
@@ -765,6 +805,9 @@
             <p><b>Kaitannya dengan kode HS.</b> Makin banyak minyak sawit terserap ke biodiesel, makin sedikit yang tersisa untuk ekspor. Campuran solar–biodiesel sendiri bisa berpindah pos: campuran dengan minyak bumi ≥ 70% berat masuk 27.10, sedangkan di bawah itu masuk 38.26. Batasnya jatuh di sekitar B29 (dihitung menurut berat), jadi B40 dan B50 sudah jelas di 38.26.</p>
             <p class="isu-links">Pelajari juga: <a href="#pabrikbio">Di pabrik biodiesel</a> · <a href="#hitung">Kalkulator campuran</a></p>
           </article>
+      
+        <h2 class="h-sec">Tanya-jawab: kenapa?</h2>
+        <div class="faq" data-faq="peta"></div>
       </section>
 
       <!-- ===================================================== FATTY MATTER -->
@@ -883,6 +926,9 @@
             <div class="cls-result" id="clsResult" aria-live="polite"></div>
           </div>
         </div>
+      
+        <h2 class="h-sec">Tanya-jawab: kenapa?</h2>
+        <div class="faq" data-faq="fatty"></div>
       </section>
 
       <!-- ===================================================== MINYAK RESIDU -->
@@ -954,6 +1000,9 @@
             <p><b>Kaitannya dengan kode HS.</b> CPO masuk 1511.10, sedangkan minyak residu yang dominan asam lemak masuk 38.23. Karena pungutan ekspor dan bea keluar CPO termasuk yang tertinggi, selisih tarif menciptakan dorongan untuk menyatakan CPO sebagai residu. Uji ALB, karoten, dan DOBI serta uji kewajaran volume membantu membedakannya.</p>
             <p class="isu-links">Pelajari juga: <a href="#pks">Di pabrik kelapa sawit</a> · <a href="#olahan">Olein &amp; RBDPO: pungutan ekspor</a></p>
           </article>
+      
+        <h2 class="h-sec">Tanya-jawab: kenapa?</h2>
+        <div class="faq" data-faq="residu"></div>
       </section>
 
       <!-- ===================================================== OLEIN & RBDPO -->
@@ -1012,6 +1061,9 @@
             <p class="isu-links">Pelajari: <a href="#pabrikref">Di refinery</a></p>
           </article>
         <p class="small muted">Sumber: GAPKI (rilis kinerja 2025, 13 Maret 2026); siaran pers Kemendag tentang Permendag 2/2025; pemberitaan Kompas tentang Permendag 16/2026 (Juni 2026); ANTARA dan GAPKI tentang B50 (Juli–September 2026); USDA FAS GAIN Oilseeds Annual Indonesia 2026 dan Palm Oil Magazine tentang pungutan dan harga referensi (Desember 2026); Regulasi (EU) 2023/1115 dan 2025/2650 (EUDR); Regulasi (EU) 2023/915. Angka dan status dapat berubah; rujuk teks resmi di JDIH kementerian terkait dan EUR-Lex.</p>
+      
+        <h2 class="h-sec">Tanya-jawab: kenapa?</h2>
+        <div class="faq" data-faq="olahan"></div>
       </section>
 
 
@@ -1243,21 +1295,25 @@
   <script src="assets/js/data-glosarium.js?v=17"></script>
   <script src="assets/js/data-pks.js?v=17"></script>
   <script src="assets/js/data-dasar.js?v=17"></script>
-  <script src="assets/js/data-istilah.js?v=8"></script>
+  <script src="assets/js/data-istilah.js?v=9"></script>
+  <script src="assets/js/data-istilah-audit.js?v=4"></script>
   <script src="assets/js/data-pabrik.js?v=4"></script>
+  <script src="assets/js/data-faq.js?v=1"></script>
+  <script src="assets/js/data-permno.js?v=1"></script>
   <script src="assets/js/data-hsalasan.js?v=2"></script>
-  <script src="assets/js/app.js?v=19"></script>
+  <script src="assets/js/app.js?v=20"></script>
   <script src="assets/js/app-hs.js?v=18"></script>
   <script src="assets/js/app-turunan.js?v=18"></script>
   <script src="assets/js/app-fokus.js?v=19"></script>
-  <script src="assets/js/app-shell.js?v=24"></script>
-  <script src="assets/js/istilah.js?v=18"></script>
+  <script src="assets/js/app-shell.js?v=26"></script>
+  <script src="assets/js/istilah.js?v=23"></script>
   <script src="assets/js/molekul3d.js?v=5"></script>
   <script src="assets/js/polarumus.js?v=1"></script>
   <script src="assets/js/ilustrasi.js?v=34"></script>
   <script src="assets/js/kalkulator.js?v=2"></script>
-  <script src="assets/js/kuis.js?v=19"></script>
+  <script src="assets/js/kuis.js?v=20"></script>
   <script src="assets/js/latihan.js?v=4"></script>
   <script src="assets/js/mindmap.js?v=21"></script>
+  <script src="assets/js/dokumen.js?v=3"></script>
 </body>
 </html>

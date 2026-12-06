@@ -27,10 +27,6 @@
   const ORDER = pages.map((p) => p.id);
   const ICON = {};
 
-  let visited = new Set();
-  try { visited = new Set(JSON.parse(localStorage.getItem("visited") || "[]")); } catch (e) { /* abaikan */ }
-  const saveVisited = () => { try { localStorage.setItem("visited", JSON.stringify([...visited])); } catch (e) { /* abaikan */ } };
-
   /* ---------------- sidebar ---------------- */
   const side = $("#sidebar");
   function drawSide() {
@@ -43,7 +39,7 @@
         html += `<p class="side-part">${part}</p><ol class="side-list">`;
       }
       const mark = P.n ? `<span class="side-n">${P.n}</span>` : `<span class="side-n ico" aria-hidden="true"></span>`;
-      html += `<li><a href="#${id}" data-page="${id}" class="${visited.has(id) ? "seen" : ""}">${mark}<span class="side-t">${P.short}</span><span class="side-check" aria-label="${visited.has(id) ? "sudah dibuka" : ""}">${visited.has(id) ? "✓" : ""}</span></a>`;
+      html += `<li><a href="#${id}" data-page="${id}">${mark}<span class="side-t">${P.short}</span></a>`;
       if (id === "pohon" && D.clusters) html += `<ol class="side-sub">${Object.entries(D.clusters).map(([k, c]) => `<li><a href="#klaster/${k}" data-clu-nav="${k}">${esc(c.name)}</a></li>`).join("")}</ol>`;
       html += `</li>`;
     });
@@ -84,7 +80,6 @@
       current = id;
       document.title = (id === "mulai" ? "" : P.short.replace(/&amp;/g, "&") + " · ") + "Peta Produk Sawit";
       $$("a[data-page]", side).forEach((a) => a.classList.toggle("active", a.dataset.page === id));
-      if (!visited.has(id)) { visited.add(id); saveVisited(); drawSide(); $$("a[data-page]", side).forEach((a) => a.classList.toggle("active", a.dataset.page === id)); }
       drawPager();
       document.dispatchEvent(new CustomEvent("pagechange", { detail: { id } }));
       if (!opt.keepScroll) window.scrollTo({ top: 0, behavior: "instant" });
@@ -111,7 +106,8 @@
     }
     if (h && h !== id && !h.startsWith("fokus/")) {
       const el = document.getElementById(h);
-      if (el) { openDetails(el); requestAnimationFrame(() => origScroll.call(el, { behavior: "smooth", block: "start" })); flash(el); }
+      // gulir langsung (bukan halus): gulir halus jarak jauh sering terhenti saat isi bab masih disusun
+      if (el) { openDetails(el); requestAnimationFrame(() => { origScroll.call(el, { behavior: "instant", block: "start" }); setTimeout(() => origScroll.call(el, { behavior: "instant", block: "start" }), 350); }); flash(el); }
     }
   }
   function markClu(k) { $$("a[data-clu-nav]", side).forEach((a) => a.classList.toggle("active", a.dataset.cluNav === k)); }
@@ -237,11 +233,14 @@
     });
     document.querySelectorAll("[data-mutunote]").forEach((el) => { const P = D.pabrik[el.dataset.mutunote]; if (P && P.mutuNote) el.textContent = P.mutuNote; else el.remove(); });
     if ($("#plantMap") && D.pabrikPeta) $("#plantMap").innerHTML = D.pabrikPeta.map((x) => `<a href="${x.h}"><b>${esc(x.n)}</b><span>${esc(x.d)}</span><em>${x.ch ? "Bab tersendiri →" : "Lihat produknya di Pohon industri →"}</em></a>`).join("");
-    document.querySelectorAll("[data-faq]").forEach((el) => {
-      const P = D.pabrik[el.dataset.faq]; if (!P) return;
-      el.innerHTML = P.faq.map(([q, a]) => `<details class="more"><summary>${esc(q)}</summary><p>${a}</p></details>`).join("");
-    });
   }
+
+  /* ---------------- tanya-jawab "kenapa?" di tiap bab ---------------- */
+  const faqOf = (k) => (D.faq && D.faq[k]) || (D.pabrik && D.pabrik[k] && D.pabrik[k].faq) || null;
+  $$("[data-faq]").forEach((el) => {
+    const k = el.dataset.faq, list = faqOf(k); if (!list) return;
+    el.innerHTML = list.map(([q, a], i) => `<details class="more" id="faq-${k}-${i}"><summary>${esc(q)}</summary><p>${a}</p></details>`).join("");
+  });
 
   /* ---------------- Bab 1: mutu CPO ---------------- */
   if ($("#cpoQuality") && D.pks) {
@@ -352,6 +351,13 @@
   Object.entries(D.items).forEach(([id, it]) => IDX.push({ g: "Produk", label: it.name, sub: (it.alias || "") + (it.hs ? " · " + it.hs : ""), key: norm([it.name, it.short, it.alias, it.hs, id].join(" ")), act: () => UI.openItem && UI.openItem(id) }));
   Object.entries(D.processes || {}).forEach(([k, p]) => IDX.push({ g: "Proses", label: p.name, sub: (D.clusters[p.cluster] || {}).name || "", key: norm(p.name), act: () => window.FAME_TREE && window.FAME_TREE.showProc(k) }));
   (D.glos || []).forEach((g) => IDX.push({ g: "Istilah", label: g.t, sub: g.a || "", key: norm(g.t + " " + (g.a || "")), act: () => window.ISTILAH && window.ISTILAH.openGlos(g.t, gIn) }));
+  $$("[data-faq]").forEach((el) => {
+    const pg = el.closest(".page"); if (!pg) return;
+    $$("details[id]", el).forEach((d) => {
+      const q = $("summary", d).textContent, ans = $("p", d).textContent;
+      IDX.push({ g: "Tanya-jawab", label: q, sub: PAGE[pg.id].short.replace(/&amp;/g, "&"), key: norm(q + " " + ans), act: () => { d.open = true; if (location.hash === "#" + d.id) route(); else location.hash = "#" + d.id; } });
+    });
+  });
   Object.entries(D.hsDict || {}).forEach(([k, v]) => IDX.push({ g: "Kode HS", label: k, sub: v.desc || "", key: norm(k + " " + k.replace(/\./g, "") + " " + (v.desc || "")), act: () => window.openHS && window.openHS(k, true) }));
   let hits = [], sel = 0;
   function search() {
@@ -368,7 +374,7 @@
     scored.sort((a, b) => a[0] - b[0] || a[1].label.length - b[1].label.length);
     const per = {}; hits = [];
     scored.forEach(([, e]) => { per[e.g] = (per[e.g] || 0) + 1; if (per[e.g] <= 5 && hits.length < 22) hits.push(e); });
-    const GO = ["Bab", "Produk", "Istilah", "Proses", "Kode HS"];
+    const GO = ["Bab", "Produk", "Istilah", "Tanya-jawab", "Proses", "Kode HS"];
     hits.sort((a, b) => GO.indexOf(a.g) - GO.indexOf(b.g));
     sel = 0;
     let g = "";
