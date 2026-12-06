@@ -65,7 +65,7 @@
     return m && D.chapters[m[0]] ? m[0] : "uji";
   }
   function shortHs(it) {
-    if (!it || !it.hs || it.hs.startsWith("—")) return "";
+    if (!it || !it.hs || it.hs.startsWith("–")) return "";
     if (it.conf === "uji") return "uji lab";
     const p = it.hs.split(" ");
     return p[0] === "ex" ? p.slice(0, 2).join(" ") : p[0];
@@ -102,7 +102,7 @@
     // penampang
     const cx = 410, cy = 168;
     S("circle", { cx, cy, r: 118, fill: "#6e1d10" }, svg);
-    const meso = S("g", { "data-item": "cpo", class: "dg-node", tabindex: 0, role: "button", "aria-label": "Daging buah — CPO" }, svg);
+    const meso = S("g", { "data-item": "cpo", class: "dg-node", tabindex: 0, role: "button", "aria-label": "Daging buah: CPO" }, svg);
     S("circle", { cx, cy, r: 110, fill: "#f08a24" }, meso);
     for (let i = 0; i < 40; i++) { const a = i / 40 * Math.PI * 2; S("line", { x1: cx + Math.cos(a) * 66, y1: cy + Math.sin(a) * 66, x2: cx + Math.cos(a) * 106, y2: cy + Math.sin(a) * 106, stroke: "#f6a856", "stroke-width": 1.2 }, meso); }
     S("circle", { cx, cy, r: 62, fill: "#3b2a20" }, svg);
@@ -134,7 +134,7 @@
       { pct: 1.5, show: "±1–1,5%", name: "Getah, karoten, vitamin E, sterol", go: "→ terikat di SBE / ikut PFAD", item: "sbe", color: "var(--c-residu)" },
       { pct: 0.5, show: "≤0,5%", name: "Air & kotoran", go: "→ dibuang saat pengeringan", item: null, color: "var(--c-penolong)" }
     ];
-    fig.innerHTML = `<h4>Isi setetes CPO — dan ke mana perginya</h4>
+    fig.innerHTML = `<h4>Isi setetes CPO: dan ke mana perginya</h4>
       <svg viewBox="0 0 120 150" style="width:90px;align-self:center" aria-hidden="true">
         <path d="M60 6 C60 6 12 70 12 98 a48 48 0 0 0 96 0 C108 70 60 6 60 6z" fill="var(--c-bahan)" opacity=".9"/>
         <path d="M60 6 C60 6 12 70 12 98 a48 48 0 0 0 96 0 C108 70 60 6 60 6z" fill="none" stroke="var(--ink)" stroke-opacity=".25" stroke-width="2"/>
@@ -206,7 +206,7 @@
       }
       if (kind === "proc") { sub = n.sub || "proses"; if (n.core) cls += " core"; }
       if (kind === "ext") { cls += " ch27"; sub = n.hs; }
-      const g = S("g", { class: cls, tabindex: 0, role: "button", "aria-label": n.label + (sub ? " — " + sub : "") }, svg);
+      const g = S("g", { class: cls, tabindex: 0, role: "button", "aria-label": n.label + (sub ? ": " + sub : "") }, svg);
       if (n.item) g.setAttribute("data-item", n.item);
       if (n.stage) g.setAttribute("data-stage", n.stage);
       if (n.data) for (const k in n.data) g.setAttribute("data-" + k, n.data[k]);
@@ -269,15 +269,15 @@
       const k = L <= lv ? keyAt(code, L) : null;
       const e = k ? DICT[k] : null;
       const cls = `anat-lv lv${L} ${L === lv ? "sel" : ""} ${L > lv ? "off" : ""}`;
-      const desc = e ? e.desc : L > lv ? "(lebih rinci — pilih kode turunannya)" : "(tingkat ini tidak dirinci di situs)";
+      const desc = e ? e.desc : L > lv ? "(lebih rinci: pilih kode turunannya)" : "(tingkat ini tidak dirinci di situs)";
       const inner = `<span class="lv">${LV[L].name} <span class="muted">${LV[L].an}</span></span>
-        <span class="cd">${k ? esc(k) : "—"}</span><span class="ds">${esc(desc)}</span><span class="an">${LV[L].scope}</span>`;
+        <span class="cd">${k ? esc(k) : "–"}</span><span class="ds">${esc(desc)}</span><span class="an">${LV[L].scope}</span>`;
       return e && opts.clickable && k !== code ? `<button type="button" class="${cls}" data-hs="${esc(k)}" style="text-align:left;font:inherit;color:inherit;cursor:pointer">${inner}</button>` : `<div class="${cls}">${inner}</div>`;
     }).join("");
     return big + `<div class="anat-levels">${boxes}</div>`;
   }
   const anatSel = $("#anatSel");
-  anatSel.innerHTML = KEYS.filter((k) => levelOf(k) === 4 && !k.includes("x")).map((k) => `<option value="${k}">${k} — ${esc(DICT[k].desc.slice(0, 60))}</option>`).join("");
+  anatSel.innerHTML = KEYS.filter((k) => levelOf(k) === 4 && !k.includes("x")).map((k) => `<option value="${k}">${k}: ${esc(DICT[k].desc.slice(0, 60))}</option>`).join("");
   anatSel.value = "3826.00.21";
   const drawAnat = () => { $("#anatomy").innerHTML = anatomyHTML(anatSel.value, { clickable: true }) + `<p class="small muted" style="margin:12px 0 0">Seperti alamat: makin panjang kodenya, makin spesifik barangnya. 6 digit pertama sama di seluruh dunia; digit 7–8 adalah tambahan ASEAN/Indonesia. Ketuk kotak tingkat untuk membukanya di Kamus HS.</p>`; };
   anatSel.addEventListener("change", drawAnat);
@@ -300,7 +300,7 @@
     </div>
     <div id="dtResult" class="small" style="margin-top:12px"></div>`;
   const dtSel = $("#dtProduct");
-  dtSel.innerHTML = `<option value="">— pilih produk —</option>` + Object.keys(T.paths).map((id) => `<option value="${id}">${esc(D.items[id].name)}</option>`).join("");
+  dtSel.innerHTML = `<option value="">Pilih produk…</option>` + Object.keys(T.paths).map((id) => `<option value="${id}">${esc(D.items[id].name)}</option>`).join("");
   dtSel.addEventListener("change", () => {
     const tree = $("#dtree");
     $$(".on-no,.on-yes,.hit,.on", tree).forEach((n) => n.classList.remove("on-no", "on-yes", "hit", "on"));
@@ -354,7 +354,7 @@
         const n = productsOf(k, true);
         const cnt = n.p.length + n.c.length;
         return `<button type="button" class="kt-node kt-l${levelOf(k)} ${k === kSel ? "sel" : ""}" data-k="${k}">
-          <span class="kc">${levelOf(k) === 1 ? "Bab " + k : k}</span><span class="kd">${esc(DICT[k].desc)}</span><span class="kn ${cnt ? "" : "zero"}" title="Jumlah produk di situs ini">${cnt}</span></button>`;
+          <span class="kc">${levelOf(k) === 1 ? "Bab " + k : k}</span><span class="kd">${esc(DICT[k].desc)}</span><span class="kn ${cnt ? "" : "zero"}" title="${cnt} produk sawit di situs ini masuk kode ini (termasuk rinciannya). Pilih untuk melihat daftarnya." aria-label="${cnt} produk">${cnt}</span></button>`;
       }).join("");
       return `<div class="kt-bab ch${b}">${rows}</div>`;
     }).join("");
@@ -380,10 +380,10 @@
         <div class="kc-path">${[...anc, k].map((a) => `<button type="button" data-k2="${a}" class="${a === k ? "cur" : ""}">${levelOf(a) === 1 ? "Bab " + a : a}</button>`).join("<span class='muted'>›</span>")}</div>
         <div class="kc-desc">${esc(e.desc)}</div>
         ${e.note ? `<div class="kc-note">${esc(e.note)}</div>` : ""}
+        ${prodBlock((useAll ? "Produk sawit di kode ini & rinciannya" : "Produk sawit yang masuk kode ini") + ` (${P.p.length})`, P.p, false)}
+        ${prodBlock(`Bisa masuk sini, tergantung komposisi atau kemurnian (${P.c.length})`, P.c, true)}
+        ${!P.p.length && !P.c.length ? `<p class="small muted">Belum ada produk di situs ini yang masuk kode ini. Kode ini ditampilkan sebagai pembanding dan pelengkap hierarki.</p>` : ""}
         ${lv >= 2 ? `<div class="kc-sec"><h4>Anatomi kode</h4>${anatomyHTML(k, { clickable: true })}</div>` : ""}
-        ${prodBlock(useAll ? "Produk sawit di kode ini & turunannya" : "Produk sawit yang masuk kode ini", P.p, false)}
-        ${prodBlock("Bisa masuk sini — tergantung komposisi/kemurnian", P.c, true)}
-        ${!P.p.length && !P.c.length ? `<p class="small muted">Belum ada produk di situs ini yang masuk kode ini — ditampilkan sebagai pembanding/pelengkap hierarki.</p>` : ""}
         ${kids.length ? `<div class="kc-sec"><h4>Rincian di bawahnya</h4><div class="kc-children">${kids.map((c) => { const n = productsOf(c, true); return `<button type="button" class="kc-child" data-k2="${c}"><b>${c}</b><span>${esc(DICT[c].desc)}</span><span class="muted">${n.p.length + n.c.length} produk</span></button>`; }).join("")}</div></div>` : ""}
         ${e.ex && e.ex.length ? `<div class="kc-sec"><h4>Contoh barang lain di kode ini (di luar situs)</h4><ul class="kc-ex">${e.ex.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></div>` : ""}
         <p class="small muted" style="margin:0">Uraian adalah parafrase ringkas. Teks resmi: BTKI 2022 (PMK 26/2022) / portal INSW.</p>

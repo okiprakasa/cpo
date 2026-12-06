@@ -1,5 +1,5 @@
 /* =========================================================
-   Peta pikiran (mindmap) interaktif — pohon mendatar yang bisa
+   Peta pikiran (mindmap) interaktif: pohon mendatar yang bisa
    dibuka-tutup, digeser, dan diperbesar. Tanpa pustaka luar.
    ========================================================= */
 (function () {
@@ -28,6 +28,12 @@
         { label: "Produk samping padat", children: clean([I("efb"), I("fiber-frond"), I("pks-shell"), I("decanter-solid"), I("bunch-ash")]) },
         { label: "Limbah cair (POME)", children: clean([G("POME"), I("pome-oil"), I("hapor"), I("efb-oil"), I("biogas")]) }
       ] },
+      { label: "Pabrik lanjutan", href: "#pabrikpeta", children: [
+        { label: "Pabrik minyak inti (KCP)", href: "#pabrikkcp", children: clean([I("cpko"), I("pke"), I("pkm")]) },
+        { label: "Refinery & fraksinasi", href: "#pabrikref", children: clean([G("Degumming"), G("Bleaching (pemucatan)", "Pemucatan"), G("Deodorisasi"), G("Fraksinasi kering"), I("rbdpo"), I("olein"), I("stearin"), I("pfad")]) },
+        { label: "Pabrik biodiesel", href: "#pabrikbio", children: clean([G("Transesterifikasi"), I("methanol"), I("naome"), I("fame"), I("crude-glycerin"), I("fatty-matter")]) },
+        { label: "Pabrik oleokimia", href: "#pabrikoleo", children: clean([G("Fat splitting"), I("fatty-acid"), I("fatty-alcohol"), I("refined-glycerin"), I("soap-noodle"), I("sls")]) }
+      ] },
       { label: "Kimia minyak", href: "#kimia", children: clean([G("Asam lemak"), G("Trigliserida"), G("Ester & esterifikasi"), G("Reaksi bolak-balik & kesetimbangan", "Reaksi bolak-balik"), G("Katalis"), G("Hidrolisis"), G("Transesterifikasi"), G("Saponifikasi", "Penyabunan"), G("Hidrogenasi"), G("Oksidasi lemak", "Oksidasi")]) },
       { label: "Pemurnian & fraksinasi", href: "#klaster/rafinasi", children: clean([P("degum", "Degumming & pemucatan"), P("deodor", "Deodorisasi"), P("fraksi", "Fraksinasi"), I("rbdpo"), I("olein"), I("stearin"), I("pfad"), I("sbe"), more("rafinasi")]) },
       { label: "Inti sawit (laurik)", href: "#klaster/inti", children: clean([I("cpko"), I("pke"), I("rbdpko"), I("pkfad"), I("pk-olein"), I("pk-stearin"), more("inti")]) },
@@ -46,7 +52,7 @@
         { label: "Cara membaca & memilih", children: [G("Bab, Pos, Subpos & Pos tarif", "Bab · Pos · Subpos · Pos tarif"), G("KUMHS"), G("Karakter utama (KUMHS 3b)", "Karakter utama (3b)"), G("Catatan Penjelasan (EN)", "Catatan Penjelasan (EN)"), G("Senyawa tunggal (Bab 29)", "Senyawa tunggal (Bab 29)")] },
         { label: "Bab yang sering muncul", children: [["15", "Bab 15 · minyak & lemak"], ["23", "Bab 23 · bungkil & residu padat"], ["29", "Bab 29 · senyawa kimia tunggal"], ["34", "Bab 34 · sabun & surfaktan"], ["38", "Bab 38 · asam lemak industri, biodiesel"], ["44", "Bab 44 · kayu & arang"]].filter(([c]) => D.hsDict[c]).map(([c, l]) => ({ label: l, hs: c })) },
       ] },
-      { label: "Contoh pendalaman", children: [{ label: "Biodiesel (FAME)", href: "#peta" }, { label: "Fatty matter", href: "#fatty" }, { label: "Minyak residu PKS", href: "#residu" }] }
+      { label: "Pendalaman & isu hangat", children: [{ label: "Biodiesel (FAME)", href: "#peta" }, { label: "Fatty matter", href: "#fatty" }, { label: "Minyak residu PKS", href: "#residu" }, { label: "Olein & RBDPO (ekspor terbesar)", href: "#olahan" }] }
     ] };
   }
   function klaster() {

@@ -1,4 +1,4 @@
-# Pohon Industri Sawit: CPO, turunan, dan kode HS
+# Peta Produk Sawit: dari buah, CPO, sampai produk turunan dan kode HS
 
 Situs edukasi interaktif (bahasa Indonesia, untuk orang awam) tentang kelapa sawit dari kebun sampai ratusan produk turunannya, beserta proses, produk samping, dan analisis kode HS (BTKI 2022).
 
@@ -14,11 +14,12 @@ Situs edukasi interaktif (bahasa Indonesia, untuk orang awam) tentang kelapa saw
 | Bagian | Bab |
 |---|---|
 | Mulai | Selamat datang · Peta pikiran |
-| A · Bahan & pabrik | 1 Mengenal buah & CPO (termasuk mutu CPO Indonesia) · 2 Di pabrik kelapa sawit (8 stasiun, neraca 100 kg TBS, OER vs efisiensi, POME) |
-| B · Pengolahan & produk | 3 Kimia minyak secukupnya (asam lemak, trigliserida, ester, katalog 11 reaksi bergambar: mana yang bolak-balik dan mana yang searah, serta hubungannya dengan kode HS) · 4 Pohon industri & proses (9 klaster, ±170 produk, 33 proses; tiap klaster bisa dibuka langsung dari menu) |
-| C · Kode HS | 5 Dasar kode HS & KUMHS · 6 Kamus HS · 7 Tabel produk → HS |
-| D · Contoh pendalaman (opsional) | 8 Biodiesel/FAME (reaksi tiga tahap bolak-balik, profil asam lemak, bagan, animasi) · 9 Fatty matter · 10 Minyak residu PKS (POME oil, HAPOR, EFB oil, uji kewajaran volume) |
-| Alat | Fokus produk · Kalkulator · Glosarium |
+| A · Bahan & pabrik | 1 Mengenal buah & CPO (termasuk mutu CPO Indonesia) · 2 Peta pabrik sawit (siapa memasok siapa, 12 jenis pabrik) · 3 Di pabrik kelapa sawit (8 stasiun, neraca 100 kg TBS, OER vs efisiensi, POME) · 4 Di pabrik minyak inti (KCP) · 5 Di refinery · 6 Di pabrik biodiesel · 7 Di pabrik oleokimia (tiap pabrik: stasiun, bahan masuk/keluar, neraca massa, mutu, produk & kode HS, tanya-jawab) |
+| B · Pengolahan & produk | Kimia minyak & lemak (asam lemak, trigliserida, ester, ikatan kimia & polar/nonpolar, struktur Lewis, katalog 18 reaksi dengan rumus dan rumus struktur, 28 molekul 3D yang bisa dibandingkan berdampingan) · Pohon industri & proses (9 klaster, ±170 produk, 33 proses; tiap klaster bisa dibuka langsung dari menu) |
+| C · Kode HS | Dasar kode HS & KUMHS · Kamus HS · Tabel produk → HS |
+| D · Pendalaman & isu hangat | Biodiesel/FAME (reaksi tiga tahap bolak-balik, profil asam lemak, bagan, animasi, mandatori B40 ke B50) · Fatty matter (kenapa 3824.99.99, 3826.00.90 atau 3823.19.90, dan kapan wajib uji lab) · Minyak residu PKS (POME oil, HAPOR, EFB oil, uji kewajaran volume) · Olein & RBDPO (ekspor terbesar) |
+| E · Latihan | Bank lebih dari 1.000 soal (pilihan ganda, benar/salah, menjodohkan, mengurutkan, hitungan) per produk, per kode HS, per bab, per klaster; soal yang belum pernah dijawab dan yang terakhir salah didahulukan |
+| Alat | Fokus produk · Kalkulator (rantai produk maju dan mundur dengan kisaran rendemen, neraca biodiesel, campuran B-xx) · Glosarium |
 | Lampiran | Sumber & batasan · Catatan penyusun: Permenperin 32/2024 · Ketentuan & penafian |
 
 Nomor bab dihitung otomatis dari urutan `<section class="page">` di `index.html` untuk bagian berhuruf (A, B, C, D, …). Memindah, menambah, atau menghapus satu bab akan menggeser nomor sesudahnya dengan sendirinya, baik di menu maupun di label atas judul (`<p class="eyebrow" data-auto-eb>`).
@@ -42,6 +43,8 @@ assets/js/data-detail.js   ← alasan & parameter proses, spesifikasi mutu, ring
 assets/js/data-glosarium.js← glosarium
 assets/js/data-pks.js      ← bab PKS & minyak residu, produk & istilah tambahan, sumber tambahan
 assets/js/data-dasar.js    ← ±90 istilah dasar kimia untuk pemula + variasi kata istilah lama
+assets/js/data-istilah.js  ← ±130 istilah tambahan untuk orang awam (minyak vs minyak bumi, distilasi, ikatan kimia, istilah pabrik, dll.)
+assets/js/data-pabrik.js   ← bab pabrik: KCP, refinery, biodiesel, oleokimia (stasiun, neraca, mutu, kode HS, tanya-jawab) & peta pabrik
 assets/js/app.js           ← dialog produk, animasi molekul, kalkulator, tabel
 assets/js/app-hs.js        ← ilustrasi, bagan, anatomi kode, pohon keputusan, Kamus HS
 assets/js/app-turunan.js   ← pohon industri per klaster & kartu proses
@@ -49,12 +52,16 @@ assets/js/app-fokus.js     ← Fokus Produk & glosarium
 assets/js/app-shell.js     ← navigasi bab, menu, pencarian, isi bab baru
 assets/js/istilah.js       ← kartu istilah melayang bertingkat
 assets/js/mindmap.js       ← peta pikiran
-assets/js/ilustrasi.js     ← ilustrasi kimia, proses, kode HS, KUMHS, neraca & campuran; katalog reaksi bergambar
+assets/js/data-hsalasan.js ← kajian HS: penelusuran Bab → pos → subpos → pos tarif, alasan per pos, kenapa bukan pos lain, cabang kondisi
+assets/js/molekul3d.js     ← penampil molekul 3D (28 molekul, bisa dibandingkan berdampingan), tanpa pustaka luar
+assets/js/ilustrasi.js     ← ilustrasi kimia, ikatan, struktur Lewis, alur pabrik, kode HS, KUMHS, neraca & campuran; katalog reaksi bergambar
 assets/js/kuis.js          ← soal "Cek pemahaman" di akhir bab
+assets/js/kalkulator.js    ← kalkulator rantai produk: dari bahan ke produk dan sebaliknya, dengan kisaran rendemen
+assets/js/latihan.js       ← bagian Latihan: bank soal yang disusun otomatis dari data, penyaring, dan riwayat jawaban (localStorage)
 .nojekyll                  ← agar GitHub Pages menyajikan file apa adanya
 ```
 
-Tautan langsung: `#pks`, `#residu`, `#klaster/oleo`, `#fokus/pfad`, dll.
+Tautan langsung: `#pks`, `#pabrikbio`, `#pabrikoleo`, `#residu`, `#klaster/oleo`, `#fokus/pfad`, dll.
 
 ## Cara upload & menayangkan di GitHub Pages
 

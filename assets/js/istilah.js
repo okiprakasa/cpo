@@ -53,7 +53,7 @@
     keyOfGlos[g.t.toLowerCase()] = key;
     variants(g.t).concat(aliasParts(g.a), (g.v || []).filter((x) => x && x.length >= 2)).forEach((v) => claim(v, key));
   });
-  // b) produk — digabung dengan istilah glosarium yang namanya sama
+  // b) produk: digabung dengan istilah glosarium yang namanya sama
   Object.entries(D.items).forEach(([id, it]) => {
     const vs = variants(it.name).concat(it.short ? variants(it.short, { split: false }) : [], aliasParts(it.alias));
     let key = null;
@@ -122,12 +122,19 @@
       const block = n.parentElement.closest(BLOCK) || root;
       let seen = seenIn.get(block);
       if (!seen) { seen = new Set(); seenIn.set(block, seen); }
+      // kata yang sangat sering (minyak, lemak): cukup ditandai sekali per halaman / kartu
+      const scope = n.parentElement.closest(".page, .tip-body, #detailBody") || root;
+      let seenS = seenIn.get(scope);
+      if (!seenS) { seenS = new Set(); seenIn.set(scope, seenS); }
       RX.lastIndex = 0;
       let m, last = 0, frag = null;
       while ((m = RX.exec(txt))) {
         const key = resolve(m[1]);
         if (!key || key === exKey || seen.has(key)) continue;
+        const once = E.get(key) && E.get(key).glos && E.get(key).glos.once;
+        if (once && seenS.has(key)) continue;
         seen.add(key);
+        if (once) seenS.add(key);
         frag = frag || document.createDocumentFragment();
         if (m.index > last) { const t = document.createTextNode(txt.slice(last, m.index)); done.add(t); frag.appendChild(t); }
         const sp = document.createElement("span");

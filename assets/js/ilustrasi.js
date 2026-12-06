@@ -105,57 +105,245 @@
     { id: "hidrolisis", name: "Hidrolisis", dir: 2, g: "Hidrolisis",
       eq: [["TG"], "+", ["H2O", 3], "⇌", ["GLY"], "+", ["FFA", 3]],
       word: "trigliserida + 3 air ⇌ gliserol + 3 asam lemak",
+      f: "C₃H₅(OCOR)₃ + 3 H₂O ⇌ C₃H₅(OH)₃ + 3 R–COOH", fx: "tripalmitin C₅₁H₉₈O₆ + 3 H₂O ⇌ gliserol C₃H₈O₃ + 3 asam palmitat C₁₆H₃₂O₂", st: ["TG", "+", ["H2O", 3], "⇌", "GLY", "+", ["FA", 3]],
       where: "Tak diinginkan di buah dan CPO (ALB naik). Sengaja dibuat tuntas di fat splitting: air berlebih, ±250 °C, gliserol terus dibuang." },
     { id: "esterifikasi", name: "Esterifikasi", dir: 2, g: "Ester & esterifikasi",
       eq: [["FFA"], "+", ["MEOH"], "⇌", ["ME"], "+", ["H2O"]],
       word: "asam lemak + metanol ⇌ metil ester + air",
+      f: "R–COOH + CH₃OH ⇌ R–COOCH₃ + H₂O", fx: "asam palmitat C₁₆H₃₂O₂ + CH₄O ⇌ metil palmitat C₁₇H₃₄O₂ + H₂O", st: ["FA", "+", "MEOH", "⇌", "ME", "+", "H2O"],
       where: "Kebalikan hidrolisis. Pra-perlakuan biodiesel untuk bahan ber-ALB tinggi (PFAD, POME oil). Katalis asam; air dibuang agar tidak berbalik." },
     { id: "transesterifikasi", name: "Transesterifikasi", dir: 2, g: "Transesterifikasi",
       eq: [["TG"], "+", ["MEOH", 3], "⇌", ["GLY"], "+", ["ME", 3]],
       word: "trigliserida + 3 metanol ⇌ gliserol + 3 metil ester",
+      f: "C₃H₅(OCOR)₃ + 3 CH₃OH ⇌ C₃H₅(OH)₃ + 3 R–COOCH₃", fx: "tripalmitin C₅₁H₉₈O₆ + 3 CH₄O ⇌ gliserol C₃H₈O₃ + 3 metil palmitat C₁₇H₃₄O₂", st: ["TG", "+", ["MEOH", 3], "⇌", "GLY", "+", ["ME", 3]],
       where: "Inti pembuatan biodiesel dan metil ester oleokimia. Berlangsung tiga tahap; metanol dibuat berlebih dan gliserol dibuang supaya terdorong ke kanan." },
     { id: "gliserolisis", name: "Gliserolisis", dir: 2, g: null,
       eq: [["TG"], "+", ["GLY"], "⇌", ["MG"], "+", ["DG"]],
       word: "trigliserida + gliserol ⇌ monogliserida + digliserida",
+      f: "C₃H₅(OCOR)₃ + C₃H₅(OH)₃ ⇌ C₃H₅(OH)₂(OCOR) + C₃H₅(OH)(OCOR)₂", fx: "tripalmitin C₅₁H₉₈O₆ + C₃H₈O₃ ⇌ monopalmitin C₁₉H₃₈O₄ + dipalmitin C₃₅H₆₈O₅", st: ["TG", "+", "GLY", "⇌", "MG", "+", "DG"],
       where: "Membuat pengemulsi mono- dan digliserida (misalnya GMS). Katalis basa, suhu ±220–250 °C." },
     { id: "interesterifikasi", name: "Interesterifikasi", dir: 2, g: "Interesterifikasi",
       eq: [["TG", 1, { tails: [SAT_T, SAT_T, SAT_T], lab: "lemak jenuh" }], "+", ["TG", 1, { tails: [UNS_T, UNS_T, UNS_T], lab: "minyak cair" }], "⇌", ["TG", 1, { tails: [SAT_T, UNS_T, SAT_T], lab: "campuran" }], "+", ["TG", 1, { tails: [UNS_T, SAT_T, UNS_T], lab: "campuran" }]],
       word: "asam lemak berpindah tempat antar-trigliserida",
+      f: "R₁R₁R₁ + R₂R₂R₂ ⇌ R₁R₂R₁ + R₂R₁R₂ (huruf = asam lemak di posisi sn-1, sn-2, sn-3)", fx: "PPP C₅₁H₉₈O₆ + OOO C₅₇H₁₀₄O₆ ⇌ POP C₅₃H₁₀₀O₆ + OPO C₅₅H₁₀₂O₆ (P = palmitat, O = oleat)", st: ["TGa", "+", "TGb", "⇌", "TGab", "+", "TGba"],
       where: "Mengatur titik leleh lemak tanpa membentuk lemak trans (margarin, shortening). Jumlah tiap asam lemak tetap, hanya susunannya yang berubah." },
     { id: "penyabunan", name: "Penyabunan", dir: 1, g: "Saponifikasi",
       eq: [["TG"], "+", ["NAOH", 3], "→", ["GLY"], "+", ["SOAP", 3]],
       word: "trigliserida + 3 NaOH → gliserol + 3 sabun",
+      f: "C₃H₅(OCOR)₃ + 3 NaOH → C₃H₅(OH)₃ + 3 R–COONa", fx: "tripalmitin C₅₁H₉₈O₆ + 3 NaOH → gliserol C₃H₈O₃ + 3 natrium palmitat C₁₆H₃₁O₂Na", st: ["TG", "+", ["NAOH", 3], "→", "GLY", "+", ["SOAP", 3]],
       where: "Cara membuat sabun. Praktis searah. Di pabrik biodiesel menjadi reaksi samping yang dihindari." },
     { id: "netralisasi", name: "Netralisasi", dir: 1, g: null,
       eq: [["FFA"], "+", ["NAOH"], "→", ["SOAP"], "+", ["H2O"]],
       word: "asam lemak + NaOH → sabun + air",
+      f: "R–COOH + NaOH → R–COONa + H₂O", fx: "asam palmitat C₁₆H₃₂O₂ + NaOH → natrium palmitat C₁₆H₃₁O₂Na + H₂O", st: ["FA", "+", "NAOH", "→", "SOAP", "+", "H2O"],
       where: "Rafinasi kimia membuang ALB sebagai soap stock. Juga yang terjadi bila ALB bertemu katalis basa di reaktor biodiesel." },
     { id: "asidulasi", name: "Asidulasi", dir: 1, g: "Asidulasi",
       eq: [["SOAP"], "+", ["ACID"], "→", ["FFA"], "+", ["SALT"]],
       word: "sabun + asam kuat → asam lemak + garam",
+      f: "R–COONa + HCl → R–COOH + NaCl  ·  atau 2 R–COONa + H₂SO₄ → 2 R–COOH + Na₂SO₄", fx: "2 natrium palmitat C₁₆H₃₁O₂Na + H₂SO₄ → 2 asam palmitat C₁₆H₃₂O₂ + Na₂SO₄", st: ["SOAP", "+", "HCL", "→", "FA", "+", "NACL"],
       where: "Kebalikan netralisasi dengan bantuan asam kuat. Memulihkan asam lemak dari soap stock (acid oil) dan fasa gliserin biodiesel (fatty matter)." },
     { id: "hidrogenasi", name: "Hidrogenasi", dir: 1, g: "Hidrogenasi",
       eq: [["UNS"], "+", ["H2"], "→", ["SAT"]],
       word: "ikatan rangkap + hidrogen → ikatan tunggal (jenuh)",
+      f: "R–CH=CH–R′ + H₂ → R–CH₂–CH₂–R′ (katalis Ni)", fx: "asam oleat C₁₈H₃₄O₂ + H₂ → asam stearat C₁₈H₃₆O₂; triolein C₅₇H₁₀₄O₆ + 3 H₂ → tristearin C₅₇H₁₁₀O₆", st: ["UNS", "+", "H2", "→", "SAT"],
       where: "Minyak cair menjadi lemak padat (hydrofat). Katalis nikel. Bila hanya sebagian (parsial), sebagian ikatan berubah menjadi bentuk trans." },
     { id: "oksidasi", name: "Oksidasi", dir: 1, g: "Oksidasi lemak",
       eq: [["UNS"], "+", ["O2"], "→", ["OOH"], "→", ["ALD"]],
       word: "asam lemak tak jenuh + oksigen → hidroperoksida → aldehida & keton (bau tengik)",
+      f: "R–CH=CH–CH₂–R′ + O₂ → hidroperoksida R–CH=CH–CH(OOH)–R′ → aldehida R–CHO + keton", fx: "contoh hasil akhir: heksanal C₆H₁₂O (bau langu) dari asam linoleat", st: ["UNS", "+", "O2", "→", "OOH", "→", "ALD"],
       where: "Kerusakan saat disimpan dan dipanaskan. Dihambat antioksidan, dicegah dengan menjauhkan udara, cahaya, panas, dan jejak logam." },
     { id: "hdo", name: "Hydrotreating (HVO, SAF)", dir: 1, g: "Hydrotreating / hidrodeoksigenasi",
       eq: [["TG"], "+", ["H2", 12], "→", ["PROP"], "+", ["HC", 3], "+", ["H2O", 6]],
       word: "trigliserida + hidrogen → propana + hidrokarbon + air (sebagian oksigen lepas sebagai CO₂/CO)",
-      where: "Membuang seluruh oksigen sehingga hasilnya hidrokarbon murni yang sifatnya sama dengan solar atau avtur fosil." }
+      f: "C₃H₅(OCOR)₃ + H₂ → C₃H₈ + 3 R–CH₃ + H₂O  (atau melepas CO₂: → C₃H₈ + 3 R–H + 3 CO₂)", fx: "tripalmitin C₅₁H₉₈O₆ + 12 H₂ → propana C₃H₈ + 3 heksadekana C₁₆H₃₄ + 6 H₂O; jalur dekarboksilasi: C₅₁H₉₈O₆ + 3 H₂ → C₃H₈ + 3 pentadekana C₁₅H₃₂ + 3 CO₂", st: ["TG", "+", "H2", "→", "PROP", "+", ["ALK", 3], "+", "H2O"],
+      where: "Membuang seluruh oksigen sehingga hasilnya hidrokarbon murni yang sifatnya sama dengan solar atau avtur fosil." },
+    { id: "hidrogenolisis", name: "Hidrogenasi ester (alkohol lemak)", dir: 1, g: "Alkohol lemak",
+      word: "metil ester + 2 hidrogen → alkohol lemak + metanol",
+      f: "R–COOCH₃ + 2 H₂ → R–CH₂OH + CH₃OH (katalis tembaga, ±200–250 °C, ±200–300 bar)", fx: "metil palmitat C₁₇H₃₄O₂ + 2 H₂ → heksadekanol (setil alkohol) C₁₆H₃₄O + CH₄O",
+      st: ["ME", "+", ["H2", 2], "→", "FOH", "+", "MEOH"],
+      where: "Cara utama membuat alkohol lemak (C12–C18) untuk surfaktan dan kosmetik. Gugus ester (bukan ikatan rangkap) yang dijenuhkan, sehingga butuh tekanan sangat tinggi." },
+    { id: "aminasi", name: "Nitrilasi & hidrogenasi (amina lemak)", dir: 1, g: "Nitril & nitrilasi",
+      word: "asam lemak + amonia → nitril + air; nitril + hidrogen → amina lemak",
+      f: "R–COOH + NH₃ → R–C≡N + 2 H₂O;  R–C≡N + 2 H₂ → R–CH₂NH₂", fx: "asam stearat C₁₈H₃₆O₂ + NH₃ → stearonitril C₁₈H₃₅N + 2 H₂O; lalu + 2 H₂ → oktadesilamina C₁₈H₃₉N",
+      st: ["FA", "+", "NH3", "→", "NITRIL", "+", ["H2O", 2]],
+      where: "Jalur pembuatan amina lemak, bahan surfaktan kationik, pelembut kain, dan bahan antigumpal pupuk." },
+    { id: "epoksidasi", name: "Epoksidasi", dir: 1, g: null,
+      word: "ikatan rangkap + hidrogen peroksida → cincin epoksida + air",
+      f: "R–CH=CH–R′ + H₂O₂ → R–CH(–O–)CH–R′ + H₂O (melalui asam performat atau perasetat)", fx: "metil oleat C₁₉H₃₆O₂ + H₂O₂ → metil epoksistearat C₁₉H₃₆O₃ + H₂O",
+      st: ["UNS", "+", "H2O2", "→", "EPOX", "+", "H2O"],
+      where: "Membuat minyak terepoksidasi (plastisizer dan penstabil PVC) dan bahan poliol untuk poliuretan. Minyak dengan banyak ikatan rangkap lebih cocok, jadi olein lebih dipakai daripada stearin." },
+    { id: "sulfonasi", name: "Sulfonasi metil ester (MES)", dir: 1, g: null,
+      word: "metil ester + sulfur trioksida (lalu dinetralkan NaOH) → metil ester sulfonat",
+      f: "R–CH₂–COOCH₃ + SO₃ → R–CH(SO₃H)–COOCH₃;  + NaOH → R–CH(SO₃Na)–COOCH₃ + H₂O", fx: "metil palmitat C₁₇H₃₄O₂ + SO₃ + NaOH → natrium metil ester sulfonat C₁₇H₃₃NaO₅S + H₂O",
+      st: ["MEH", "+", "SO3", "+", "NAOH2", "→", "MES"],
+      where: "Surfaktan anionik untuk deterjen dari metil ester sawit, pesaing LAS dari minyak bumi. Biasanya memakai metil ester C16–C18 hasil distilasi." },
+    { id: "etoksilasi", name: "Etoksilasi", dir: 1, g: null,
+      word: "alkohol lemak + n etilena oksida → etoksilat",
+      f: "R–OH + n C₂H₄O → R–O–(CH₂CH₂O)ₙ–H (katalis KOH, ±150–180 °C)", fx: "alkohol laurat C₁₂H₂₆O + 7 C₂H₄O → laurat etoksilat 7 EO C₂₆H₅₄O₈",
+      st: ["ROH", "+", ["EO", "n"], "→", "ETX"],
+      where: "Membuat surfaktan nonionik (etoksilat) untuk deterjen, sampo, dan pengemulsi industri; bila disulfasi lagi menjadi SLES. Etilena oksida umumnya dari minyak bumi." },
+    { id: "fermentasi", name: "Fermentasi etanol", dir: 1, g: "Bioetanol",
+      word: "glukosa → 2 etanol + 2 karbon dioksida (oleh ragi)",
+      f: "C₆H₁₂O₆ → 2 C₂H₅OH + 2 CO₂", fx: "180 g glukosa → 92 g etanol + 88 g CO₂ (hasil teoretis ±51% berat)",
+      st: ["GLU", "→", ["ETOH", 2], "+", ["CO2", 2]],
+      where: "Tahap akhir etanol dari biomassa sawit. Glukosa didapat dari selulosa tandan kosong setelah pra-perlakuan dan hidrolisis enzim." },
+    { id: "biogas", name: "Penguraian anaerob (biogas)", dir: 1, g: null,
+      word: "zat organik (contoh: glukosa) → metana + karbon dioksida, oleh mikroba tanpa oksigen",
+      f: "C₆H₁₂O₆ → 3 CH₄ + 3 CO₂ (ringkasan; berlangsung bertahap oleh banyak jenis mikroba)", fx: "biogas POME berisi ±50–65% metana, sisanya terutama CO₂",
+      st: ["GLU", "→", ["CH4", 3], "+", ["CO2", 3]],
+      where: "Yang terjadi di kolam anaerob atau digester POME. Metana bisa dibakar untuk listrik; bila dilepas ke udara, metana adalah gas rumah kaca yang jauh lebih kuat daripada CO₂." }
   ];
+  /* ---------- rumus struktur (atom & ikatan, pasangan elektron bebas ala Lewis) ----------
+   * atom: [label, x, y, lp]   (x, y dalam satuan kisi; lp = jumlah pasangan elektron bebas)
+   * ikatan: [i, j, orde]       (orde 1, 2, 3; 0 = ikatan ion, tidak digambar)
+   */
+  const U = 30;
+  const ACOL = { C: "var(--ink)", H: "var(--muted)", O: "#c0392b", N: "#2f6fb0", Na: "#7a5aa6", Cl: "#2e8b57", S: "#b8860b", R: "var(--c-bahan)" };
+  const acol = (l) => { const k = l.replace(/[⁺⁻₀-₉'’]/g, "").replace(/^(CH|H)\d?$/, "C"); return ACOL[l.startsWith("R") ? "R" : l.startsWith("Na") ? "Na" : l.startsWith("Cl") ? "Cl" : /^C/.test(k) ? "C" : k[0]] || "var(--ink)"; };
+  const textW = (l) => [...l].reduce((w, ch) => w + (/[₀-₉⁺⁻']/.test(ch) ? 4.5 : 8.2), 0);
+  const S = {
+    H2O: { a: [["H", 0, 0.65], ["O", 0.8, 0, 2], ["H", 1.6, 0.65]], b: [[0, 1], [1, 2]], n: "air" },
+    MEOH: { a: [["H", 0, 0], ["C", 1, 0], ["H", 1, -1], ["H", 1, 1], ["O", 2, 0, 2], ["H", 3, 0]], b: [[0, 1], [1, 2], [1, 3], [1, 4], [4, 5]], n: "metanol" },
+    ETOH: { a: [["CH₃", 0, 0], ["CH₂", 1.2, 0], ["O", 2.2, 0, 2], ["H", 3, 0]], b: [[0, 1], [1, 2], [2, 3]], n: "etanol" },
+    FA: { a: [["R", 0, 0], ["C", 1, 0], ["O", 1, -1, 2], ["O", 2, 0, 2], ["H", 3, 0]], b: [[0, 1], [1, 2, 2], [1, 3], [3, 4]], n: "asam lemak" },
+    ME: { a: [["R", 0, 0], ["C", 1, 0], ["O", 1, -1, 2], ["O", 2, 0, 2], ["CH₃", 3.1, 0]], b: [[0, 1], [1, 2, 2], [1, 3], [3, 4]], n: "metil ester" },
+    MEH: { a: [["R", 0, 0], ["CH₂", 1.2, 0], ["C", 2.3, 0], ["O", 2.3, -1, 2], ["O", 3.3, 0, 2], ["CH₃", 4.4, 0]], b: [[0, 1], [1, 2], [2, 3, 2], [2, 4], [4, 5]], n: "metil ester" },
+    MES: { a: [["R", 0, 0], ["CH", 1.2, 0], ["SO₃⁻Na⁺", 1.2, -1.1], ["C", 2.3, 0], ["O", 2.3, 1, 2], ["O", 3.3, 0, 2], ["CH₃", 4.4, 0]], b: [[0, 1], [1, 2], [1, 3], [3, 4, 2], [3, 5], [5, 6]], n: "metil ester sulfonat (MES)" },
+    SO3: { a: [["SO₃", 0, 0]], b: [], n: "sulfur trioksida" },
+    NAOH2: { a: [["NaOH", 0, 0]], b: [], n: "" },
+    GLY: { a: [["CH₂", 0, 0], ["CH", 0, 1.1], ["CH₂", 0, 2.2], ["O", 1.1, 0, 2], ["O", 1.1, 1.1, 2], ["O", 1.1, 2.2, 2], ["H", 2, 0], ["H", 2, 1.1], ["H", 2, 2.2]], b: [[0, 1], [1, 2], [0, 3], [1, 4], [2, 5], [3, 6], [4, 7], [5, 8]], n: "gliserol" },
+    NAOH: { a: [["Na⁺", 0, 0], ["O⁻", 1.2, 0, 3], ["H", 2.1, 0]], b: [[1, 2]], n: "natrium hidroksida" },
+    SOAP: { a: [["R", 0, 0], ["C", 1, 0], ["O", 1, -1, 2], ["O⁻", 2, 0, 3], ["Na⁺", 3.2, 0]], b: [[0, 1], [1, 2, 2], [1, 3]], n: "sabun" },
+    HCL: { a: [["H", 0, 0], ["Cl", 1, 0, 3]], b: [[0, 1]], n: "asam klorida" },
+    NACL: { a: [["Na⁺", 0, 0], ["Cl⁻", 1.3, 0]], b: [], n: "garam" },
+    H2: { a: [["H", 0, 0], ["H", 1, 0]], b: [[0, 1]], n: "hidrogen" },
+    O2: { a: [["O", 0, 0, 2], ["O", 1, 0, 2]], b: [[0, 1, 2]], n: "oksigen" },
+    CO2: { a: [["O", 0, 0, 2], ["C", 1, 0], ["O", 2, 0, 2]], b: [[0, 1, 2], [1, 2, 2]], n: "karbon dioksida" },
+    CH4: { a: [["C", 1, 1], ["H", 0, 1], ["H", 2, 1], ["H", 1, 0], ["H", 1, 2]], b: [[0, 1], [0, 2], [0, 3], [0, 4]], n: "metana" },
+    NH3: { a: [["H", 0, 0], ["N", 1, 0, 1], ["H", 2, 0], ["H", 1, 1]], b: [[0, 1], [1, 2], [1, 3]], n: "amonia" },
+    H2O2: { a: [["H", 0, 0], ["O", 1, 0, 2], ["O", 2, 0, 2], ["H", 3, 0]], b: [[0, 1], [1, 2], [2, 3]], n: "hidrogen peroksida" },
+    UNS: { a: [["R", 0, 0], ["CH", 1, 0], ["CH", 2.1, 0], ["R'", 3.1, 0]], b: [[0, 1], [1, 2, 2], [2, 3]], n: "ikatan rangkap" },
+    SAT: { a: [["R", 0, 0], ["CH₂", 1.2, 0], ["CH₂", 2.5, 0], ["R'", 3.6, 0]], b: [[0, 1], [1, 2], [2, 3]], n: "ikatan tunggal" },
+    OOH: { a: [["R", 0, 0], ["CH", 1.1, 0], ["R'", 2.2, 0], ["O", 1.1, -1, 2], ["O", 1.1, -2, 2], ["H", 1.1, -2.9]], b: [[0, 1], [1, 2], [1, 3], [3, 4], [4, 5]], n: "hidroperoksida" },
+    ALD: { a: [["R", 0, 0], ["C", 1, 0], ["O", 1, -1, 2], ["H", 2, 0]], b: [[0, 1], [1, 2, 2], [1, 3]], n: "aldehida" },
+    EPOX: { a: [["R", 0, 0], ["CH", 1, 0], ["CH", 2.2, 0], ["R'", 3.2, 0], ["O", 1.6, -0.95, 2]], b: [[0, 1], [1, 2], [2, 3], [1, 4], [2, 4]], n: "epoksida" },
+    FOH: { a: [["R", 0, 0], ["CH₂", 1.2, 0], ["O", 2.2, 0, 2], ["H", 3, 0]], b: [[0, 1], [1, 2], [2, 3]], n: "alkohol lemak" },
+    ROH: { a: [["R", 0, 0], ["O", 1, 0, 2], ["H", 1.9, 0]], b: [[0, 1], [1, 2]], n: "alkohol lemak" },
+    EO: { a: [["CH₂", 0, 0], ["CH₂", 1.3, 0], ["O", 0.65, -0.95, 2]], b: [[0, 1], [0, 2], [1, 2]], n: "etilena oksida" },
+    ETX: { a: [["R", 0, 0], ["O", 1, 0, 2], ["(CH₂CH₂O)ₙ", 2.9, 0], ["H", 4.6, 0]], b: [[0, 1], [1, 2], [2, 3]], n: "etoksilat" },
+    NITRIL: { a: [["R", 0, 0], ["C", 1, 0], ["N", 2, 0, 1]], b: [[0, 1], [1, 2, 3]], n: "nitril" },
+    AMIN: { a: [["R", 0, 0], ["CH₂", 1.2, 0], ["N", 2.2, 0, 1], ["H", 3, 0], ["H", 2.2, 0.9]], b: [[0, 1], [1, 2], [2, 3], [2, 4]], n: "amina lemak" },
+    ALK: { a: [["R", 0, 0], ["CH₃", 1.2, 0]], b: [[0, 1]], n: "hidrokarbon" },
+    PROP: { a: [["CH₃", 0, 0], ["CH₂", 1.2, 0], ["CH₃", 2.4, 0]], b: [[0, 1], [1, 2]], n: "propana" },
+    GLU: { a: [["C₆H₁₂O₆", 0, 0]], b: [], n: "glukosa" }
+  };
+  // gliserida: rows = isi tiap posisi: "R1" (asam lemak) atau null (–OH)
+  function glyS(rows, n) {
+    const a = [], b = [], dy = 1.7;
+    rows.forEach((r, i) => {
+      const y = i * dy, c = a.length;
+      a.push([i === 1 ? "CH" : "CH₂", 0, y]);
+      if (i) b.push([c - (rows[i - 1] ? 5 : 3), c]);
+      a.push(["O", 1.1, y, 2]); b.push([c, c + 1]);
+      if (r) { a.push(["C", 2.1, y]); a.push(["O", 2.1, y - 0.85, 2]); a.push([r, 3.1, y]); b.push([c + 1, c + 2], [c + 2, c + 3, 2], [c + 2, c + 4]); }
+      else { a.push(["H", 1.9, y]); b.push([c + 1, c + 2]); }
+    });
+    return { a, b, n };
+  }
+  S.TG = glyS(["R₁", "R₂", "R₃"], "trigliserida");
+  S.DG = glyS(["R₁", "R₂", null], "digliserida");
+  S.MG = glyS(["R₁", null, null], "monogliserida");
+  S.TGa = glyS(["R₁", "R₁", "R₁"], "lemak A");
+  S.TGb = glyS(["R₂", "R₂", "R₂"], "minyak B");
+  S.TGab = glyS(["R₁", "R₂", "R₁"], "campuran");
+  S.TGba = glyS(["R₂", "R₁", "R₂"], "campuran");
+
+  function drawMol(m, ox, oy) {
+    const P = m.a.map(([l, x, y]) => [ox + x * U, oy + y * U]);
+    let s = "";
+    const hw = (l) => (l.length === 1 ? 6 : textW(l) / 2 + 2);
+    m.b.forEach(([i, j, o = 1]) => {
+      if (!o) return;
+      const [x1, y1] = P[i], [x2, y2] = P[j], dx = x2 - x1, dy = y2 - y1, L = Math.hypot(dx, dy), ux = dx / L, uy = dy / L;
+      const r1 = Math.abs(ux) * hw(m.a[i][0]) + Math.abs(uy) * 8, r2 = Math.abs(ux) * hw(m.a[j][0]) + Math.abs(uy) * 8;
+      const ax = x1 + ux * r1, ay = y1 + uy * r1, bx = x2 - ux * r2, by = y2 - uy * r2, px = -uy, py = ux;
+      const offs = o === 1 ? [0] : o === 2 ? [-2.4, 2.4] : [-3.6, 0, 3.6];
+      offs.forEach((k) => { s += `<line x1="${(ax + px * k).toFixed(1)}" y1="${(ay + py * k).toFixed(1)}" x2="${(bx + px * k).toFixed(1)}" y2="${(by + py * k).toFixed(1)}" class="st-bond"/>`; });
+    });
+    m.a.forEach(([l, , , lp = 0], i) => {
+      const [x, y] = P[i];
+      s += `<text x="${x.toFixed(1)}" y="${(y + 4.5).toFixed(1)}" text-anchor="middle" class="st-at" style="fill:${acol(l)}">${l}</text>`;
+      if (lp) {
+        const bd = m.b.filter((q) => q[0] === i || q[1] === i).map((q) => { const o = P[q[0] === i ? q[1] : q[0]]; return Math.atan2(o[1] - y, o[0] - x); });
+        const cand = [0, 45, 90, 135, 180, 225, 270, 315].map((d) => d * Math.PI / 180);
+        const dist = (a, b) => { const d = Math.abs(a - b) % (2 * Math.PI); return Math.min(d, 2 * Math.PI - d); };
+        const away = bd.length ? Math.atan2(-bd.reduce((q, t) => q + Math.sin(t), 0), -bd.reduce((q, t) => q + Math.cos(t), 0)) : -Math.PI / 2;
+        // pilih kombinasi arah yang paling berjauhan dari ikatan dan dari sesamanya
+        let bestSet = null, bestScore = -1;
+        const combo = (start, pick) => {
+          if (pick.length === lp) {
+            const all = [...bd, ...pick]; let mn = 9;
+            for (let p1 = 0; p1 < all.length; p1++) for (let p2 = p1 + 1; p2 < all.length; p2++) mn = Math.min(mn, dist(all[p1], all[p2]));
+            const sc = mn - 0.05 * pick.reduce((q, c) => q + dist(c, away), 0);
+            if (sc > bestScore + 1e-6) { bestScore = sc; bestSet = pick.slice(); }
+            return;
+          }
+          for (let q = start; q < cand.length; q++) { pick.push(cand[q]); combo(q + 1, pick); pick.pop(); }
+        };
+        combo(0, []);
+        (bestSet || []).forEach((best) => {
+          const r = l.length > 1 ? hw(l) + 3 : 10, cx = x + Math.cos(best) * r, cy = y + Math.sin(best) * r, qx = -Math.sin(best) * 2.6, qy = Math.cos(best) * 2.6;
+          s += `<circle cx="${(cx + qx).toFixed(1)}" cy="${(cy + qy).toFixed(1)}" r="1.25" class="st-lp"/><circle cx="${(cx - qx).toFixed(1)}" cy="${(cy - qy).toFixed(1)}" r="1.25" class="st-lp"/>`;
+        });
+      }
+    });
+    return s;
+  }
+  function bbox(m) {
+    const xs = m.a.map((p) => p[1]), ys = m.a.map((p) => p[2]);
+    const wl = m.a.map((p) => textW(p[0]) / 2 / U);
+    return { x0: Math.min(...xs.map((x, i) => x - wl[i])) - 0.35, x1: Math.max(...xs.map((x, i) => x + wl[i])) + 0.35, y0: Math.min(...ys) - 0.6, y1: Math.max(...ys) + 0.6 };
+  }
+  // tokens: "S.KEY" atau [KEY, koef] atau operator
+  function structEq(tokens, aria, wrap = true) {
+    const items = tokens.map((t) => (typeof t === "string" && !S[t] ? { op: t } : { m: S[Array.isArray(t) ? t[0] : t], k: Array.isArray(t) ? t[1] : 1 }));
+    const H = Math.max(...items.filter((i) => i.m).map((i) => { const b = bbox(i.m); return b.y1 - b.y0; })) * U + 30;
+    const mid = H / 2 - 8;
+    if (wrap) {
+      // tiap molekul satu gambar; baris otomatis turun bila tidak muat, jadi tidak ada yang terpotong
+      return `<div class="st-flow" role="img" aria-label="${esc(aria || "")}">` + items.map((it) => {
+        if (it.op) return `<span class="st-flow-op">${it.op}</span>`;
+        const b = bbox(it.m), mw = (b.x1 - b.x0) * U, w = Math.ceil(Math.max(mw, it.m.n ? textW(it.m.n) * 0.8 : 0) + 6);
+        const h = Math.ceil((b.y1 - b.y0) * U + (it.m.n ? 22 : 6)), ox = (w - mw) / 2 - b.x0 * U, oy = 3 - b.y0 * U;
+        const svg = `<svg viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" aria-hidden="true">${drawMol(it.m, ox, oy)}${it.m.n ? `<text x="${w / 2}" y="${h - 4}" text-anchor="middle" class="st-n">${it.m.n}</text>` : ""}</svg>`;
+        return `<span class="st-flow-m">${it.k !== 1 ? `<span class="st-flow-k">${it.k}</span>` : ""}${svg}</span>`;
+      }).join("") + `</div>`;
+    }
+    let x = 8, s = "";
+    items.forEach((it) => {
+      if (it.op) { s += `<text x="${x + 14}" y="${mid + 6}" text-anchor="middle" class="st-op">${it.op}</text>`; x += 28; return; }
+      if (it.k !== 1) { s += `<text x="${x + 6}" y="${mid + 5}" text-anchor="middle" class="st-k">${it.k}</text>`; x += 16; }
+      const b = bbox(it.m), ox = x - b.x0 * U, oy = mid - ((b.y0 + b.y1) / 2) * U;
+      s += drawMol(it.m, ox, oy);
+      if (it.m.n) s += `<text x="${x + (b.x1 - b.x0) * U / 2}" y="${H - 6}" text-anchor="middle" class="st-n">${it.m.n}</text>`;
+      x += (b.x1 - b.x0) * U + 6;
+    });
+    return `<svg viewBox="0 0 ${Math.ceil(x + 6)} ${Math.ceil(H)}" width="${Math.ceil(x + 6)}" role="img" aria-label="${esc(aria || "")}">${s}</svg>`;
+  }
+
   const DIR = { 1: ["→", "searah"], 2: ["⇌", "bolak-balik"] };
 
   function renderRx(host, list) {
     host.innerHTML = list.map((r) => `
-      <article class="rx-card" id="rx-${r.id}">
+      <article class="rx-card" id="rx-${r.id}" data-rxid="${r.id}">
         <header><h3>${esc(r.name)}</h3><span class="rx-dir d${r.dir}" title="${r.dir === 2 ? "Reaksi bisa berbalik arah; berhenti di titik setimbang" : "Praktis berjalan satu arah"}">${DIR[r.dir][0]} ${DIR[r.dir][1]}</span></header>
-        <div class="rx-pic">${equation(r.eq, { aria: r.word })}</div>
+        ${r.eq ? `<div class="rx-pic">${equation(r.eq, { aria: r.word })}</div>` : ""}
         <p class="rx-word">${esc(r.word)}</p>
+        ${r.f ? `<p class="rx-f"><span class="rx-lab">Rumus</span>${esc(r.f)}</p>` : ""}
+        ${r.fx ? `<p class="rx-f rx-fx"><span class="rx-lab">Contoh</span>${esc(r.fx)}</p>` : ""}
+        ${r.st ? `<details class="rx-st" open><summary>Rumus struktur Lewis (atom, ikatan, elektron bebas)</summary><div class="rx-st-pic">${structEq(r.st, r.f)}</div></details>` : ""}
         <p class="rx-where">${esc(r.where)}</p>
+        ${m3Section(r.id)}
       </article>`).join("");
   }
 
@@ -425,9 +613,276 @@
       <figcaption>Angka contoh dalam kisaran khas, sebagai persen terhadap berat TBS. Minyak yang ikut terbuang di tandan kosong dan limbah cair inilah yang kemudian dipulihkan sebagai EFB oil dan POME oil (lihat bab <a href="#residu">minyak residu</a>).</figcaption>`;
   };
 
+  // 15–16. alur pabrik biodiesel & oleokimia
+  const fDrop = (x, y, col) => `<path transform="translate(${x} ${y})" d="M0 -24 C0 -24 -17 0 -17 9 a17 17 0 0 0 34 0 C17 0 0 -24 0 -24z" fill="${col}" stroke="var(--ink)" stroke-opacity=".2"/>`;
+  const fBox = (x, y, w, t1, t2, dash) => `<rect x="${x}" y="${y}" width="${w}" height="46" rx="8" fill="var(--surface, #fff)" stroke="${dash ? C.muted : "var(--ink)"}" stroke-opacity="${dash ? 1 : 0.55}"${dash ? ' stroke-dasharray="4 3"' : ""}/><text x="${x + w / 2}" y="${y + 20}" text-anchor="middle" class="lbl">${t1}</text><text x="${x + w / 2}" y="${y + 36}" text-anchor="middle" class="lbl2">${t2}</text>`;
+  const fArr = (d, dash) => `<path d="${d}" class="rx-arrow"${dash ? ' stroke-dasharray="4 3"' : ""} marker-end="url(#rxa)"/>`;
+  FIG.alurbio = () => `<h4>Minyak + metanol → biodiesel + gliserin</h4>
+      <svg viewBox="0 0 760 248" role="img" aria-label="Alur pabrik biodiesel: minyak melewati perlakuan awal, transesterifikasi dengan metanol dan katalis, pemisahan dua lapisan, pencucian dan pengeringan menjadi biodiesel. Fase gliserol diolah menjadi gliserin kasar, fatty matter, dan garam, sementara metanol dipulihkan kembali ke reaktor.">${DEFS}
+        ${fDrop(40, 70, "#f6d77a")}<text x="40" y="110" text-anchor="middle" class="lbl">Minyak</text><text x="40" y="125" text-anchor="middle" class="lbl2">RBDPO/DBPO</text>
+        ${fArr("M60 66 H84")}
+        ${fBox(88, 43, 118, "Perlakuan awal", "bila bahan kotor", true)}
+        ${fArr("M147 89 V118")}<text x="154" y="106" class="lbl2">tanah pemucat</text><text x="154" y="119" class="lbl2">bekas, air</text>
+        ${fArr("M206 66 H224")}
+        <text x="296" y="16" text-anchor="middle" class="lbl2">metanol + katalis</text>${fArr("M296 22 V41")}
+        ${fBox(228, 43, 136, "Transesterifikasi", "±60 °C, katalis basa")}
+        ${fArr("M364 66 H382")}
+        ${fBox(386, 43, 94, "Pemisahan", "dua lapisan")}
+        ${fArr("M480 66 H500")}
+        ${fBox(504, 43, 128, "Cuci & keringkan", "air ≤ 350 ppm")}
+        ${fArr("M568 89 V110")}<text x="568" y="124" text-anchor="middle" class="lbl2">air cuci</text>
+        ${fArr("M632 66 H654")}
+        ${fDrop(684, 70, "#e9b949")}<text x="684" y="110" text-anchor="middle" class="lbl">Biodiesel</text><text x="684" y="125" text-anchor="middle" class="lbl2">B100 (FAME)</text>
+        ${fArr("M433 89 V146")}<text x="439" y="122" class="lbl2">fase gliserol</text>
+        ${fBox(356, 148, 154, "Olah fase gliserol", "diasamkan, metanol diuap")}
+        ${fArr("M510 171 H530")}
+        <text x="536" y="160" class="lbl2">gliserin kasar ±80–88%</text><text x="536" y="176" class="lbl2">fatty matter (dari sabun)</text><text x="536" y="192" class="lbl2">garam (dari katalis)</text>
+        ${fArr("M356 171 H296 V91", true)}<text x="290" y="140" text-anchor="end" class="lbl2">metanol dipulihkan</text>
+        <text x="380" y="236" text-anchor="middle" class="lbl2">Per 100 kg minyak + ±11 kg metanol → ±97 kg biodiesel + ±13 kg gliserin kasar + ±1 kg fatty matter (nilai tengah)</text>
+      </svg>
+      <figcaption>Kotak bergaris putus-putus hanya ada di pabrik yang memakai bahan ber-ALB tinggi atau CPO. Sebagian pabrik juga menyuling biodieselnya (distilasi vakum) sehingga keluar fraksi ringan dan fraksi berat.</figcaption>`;
+  FIG.aluroleo = () => `<h4>Tiga jalur di pabrik oleokimia</h4>
+      <svg viewBox="0 0 760 278" role="img" aria-label="Alur pabrik oleokimia: minyak dipecah dengan air (fat splitting) lalu didistilasi vakum menjadi asam lemak per rantai dan pitch. Air manis dari splitting dimurnikan menjadi gliserin murni. Jalur ketiga: minyak ditransesterifikasi menjadi metil ester lalu dihidrogenolisis menjadi alkohol lemak, metanolnya dipakai lagi dan gliserolnya ke unit gliserin.">${DEFS}
+        ${fDrop(40, 148, "#f6d77a")}<text x="40" y="188" text-anchor="middle" class="lbl">Minyak</text><text x="40" y="203" text-anchor="middle" class="lbl2">sawit / inti</text>
+        ${fArr("M57 136 C76 136 76 53 96 53")}${fArr("M57 160 C76 160 76 243 96 243")}
+        ${fBox(100, 30, 150, "Fat splitting", "±255 °C, ±55 bar, air")}
+        ${fArr("M250 53 H268")}
+        ${fBox(272, 30, 160, "Distilasi vakum", "dipisah menurut rantai C")}
+        ${fArr("M432 53 H452")}
+        <text x="458" y="40" class="lbl2">asam laurat, miristat (C12–C14)</text><text x="458" y="56" class="lbl2">asam palmitat, stearat, oleat</text><text x="458" y="72" class="lbl2">→ dihidrogenasi bila perlu jenuh</text>
+        ${fArr("M352 76 V96")}<text x="352" y="110" text-anchor="middle" class="lbl2">pitch (residu)</text>
+        ${fArr("M170 76 V128")}<text x="178" y="98" class="lbl2">air manis</text><text x="178" y="112" class="lbl2">10–20% gliserol</text>
+        ${fBox(100, 130, 150, "Pemurnian gliserin", "evaporasi, distilasi")}
+        ${fArr("M250 153 H268")}
+        <text x="274" y="148" class="lbl">gliserin murni ≥ 99,5%</text><text x="274" y="164" class="lbl2">mutu farmasi</text>
+        ${fBox(100, 220, 150, "Transesterifikasi", "+ metanol → metil ester")}
+        ${fArr("M178 220 V178", true)}<text x="184" y="204" class="lbl2">gliserol</text>
+        ${fArr("M250 243 H268")}
+        <text x="352" y="204" text-anchor="middle" class="lbl2">H₂</text>${fArr("M352 208 V218")}
+        ${fBox(272, 220, 160, "Hidrogenolisis", "±250 °C, ±250 bar, Cu")}
+        ${fArr("M432 243 H452")}
+        <text x="458" y="238" class="lbl">alkohol lemak C12–C18</text><text x="458" y="254" class="lbl2">metanol lepas, dipakai lagi</text>
+      </svg>
+      <figcaption>Ketiga produk dasar ini sering langsung diolah lagi di kompleks yang sama: asam lemak menjadi sabun, alkohol lemak menjadi surfaktan seperti SLS, gliserol + asam lemak menjadi pengemulsi GMS.</figcaption>`;
+
+  // 17. peta antar pabrik
+  FIG.antarpabrik = () => {
+    const N = (x, y, w, t1, t2, href, col) => `<a href="${href}"><rect x="${x}" y="${y}" width="${w}" height="44" rx="9" fill="var(--surface, #fff)" stroke="${col}" stroke-width="1.6"/><text x="${x + w / 2}" y="${y + 19}" text-anchor="middle" class="lbl">${t1}</text><text x="${x + w / 2}" y="${y + 35}" text-anchor="middle" class="lbl2">${t2}</text></a>`;
+    const L = (x, y, t, a = "middle") => `<text x="${x}" y="${y}" text-anchor="${a}" class="lbl2" style="paint-order:stroke;stroke:var(--surface,#fff);stroke-width:4px">${t}</text>`;
+    return `<h4>Produk satu pabrik menjadi bahan baku pabrik berikutnya</h4>
+      <svg viewBox="0 0 760 300" role="img" aria-label="Kebun memasok TBS ke PKS. PKS memasok inti ke pabrik minyak inti, CPO ke refinery, dan biomassa serta limbah cair ke pabrik biomassa dan biogas. Pabrik minyak inti memasok bungkil ke pakan ternak dan CPKO ke refinery. Refinery memasok olein dan stearin ke pabrik pangan, RBDPO ke pabrik biodiesel, serta stearin dan PFAD ke pabrik oleokimia. Pabrik biodiesel memasok gliserin kasar ke pabrik oleokimia.">${DEFS}
+        ${fArr("M114 171 H156")}${L(135, 163, "TBS")}
+        ${fArr("M280 160 C304 160 300 62 326 62")}${L(300, 104, "inti")}
+        ${fArr("M280 171 H326")}${L(303, 164, "CPO")}
+        ${fArr("M280 182 C304 182 300 272 326 272")}${L(296, 236, "biomassa,", "end")}${L(296, 249, "POME", "end")}
+        ${fArr("M480 52 C506 52 508 36 536 36")}${L(508, 34, "bungkil")}
+        ${fArr("M405 84 V146")}${L(411, 120, "CPKO", "start")}
+        ${fArr("M480 160 C508 160 508 106 536 106")}${L(512, 142, "olein, stearin", "start")}
+        ${fArr("M480 171 C508 171 508 176 536 176")}${L(508, 168, "RBDPO")}
+        ${fArr("M480 182 C508 182 508 246 536 246")}${L(500, 216, "stearin, PFAD", "end")}
+        ${fArr("M615 198 V222")}${L(621, 214, "gliserin", "start")}
+        ${N(14, 149, 100, "Kebun", "TBS", "#bahan", "var(--c-utama)")}
+        ${N(160, 149, 120, "PKS", "CPO + inti", "#pks", "var(--c-bahan)")}
+        ${N(330, 40, 150, "Pabrik minyak inti", "CPKO + bungkil", "#pabrikkcp", "var(--c-bahan)")}
+        ${N(330, 149, 150, "Refinery", "RBDPO, olein, PFAD", "#pabrikref", "var(--c-bahan)")}
+        ${N(330, 250, 150, "Biomassa & biogas", "listrik, pelet, kompos", "#klaster/biomassa", "var(--c-residu)")}
+        ${N(540, 14, 150, "Pakan ternak", "bungkil, PFAD", "#klaster/inti", "var(--c-samping)")}
+        ${N(540, 84, 150, "Pangan & lemak", "minyak goreng, margarin", "#klaster/pangan", "var(--c-samping)")}
+        ${N(540, 154, 150, "Pabrik biodiesel", "B100 → dicampur solar", "#pabrikbio", "var(--c-penolong)")}
+        ${N(540, 224, 150, "Pabrik oleokimia", "asam lemak, gliserin", "#pabrikoleo", "var(--c-penolong)")}
+      </svg>
+      <figcaption>Disederhanakan: hanya aliran utama. Ketuk kotak untuk membuka babnya. Pabrik oleokimia juga menerima minyak inti, dan PFAD juga dipakai pabrik biodiesel dan pakan.</figcaption>`;
+  };
+
+  // 12. struktur Lewis langkah demi langkah
+  FIG.lewis = () => {
+    const one = (k, title, count) => `<div class="lw-cell"><div class="lw-pic">${structEq([k], title)}</div><p class="lw-t"><b>${title}</b></p><p class="lw-c">${count}</p></div>`;
+    return `<h4>Struktur Lewis: siapa berbagi elektron dengan siapa</h4>
+      <div class="lw-grid">
+        ${one("H2O", "Air, H₂O", "O punya 6 elektron terluar, tiap H 1 → total 8. Dua ikatan O–H (4 elektron) + dua pasangan bebas di O (4 elektron).")}
+        ${one("MEOH", "Metanol, CH₃OH", "C 4 + O 6 + 4×H 1 = 14. Lima ikatan (10 elektron) + dua pasangan bebas di O (4 elektron).")}
+        ${one("CO2", "Karbon dioksida, CO₂", "C 4 + 2×O 6 = 16. Dua ikatan rangkap C=O (8 elektron) + dua pasangan bebas di tiap O (8 elektron).")}
+        ${one("NH3", "Amonia, NH₃", "N 5 + 3×H 1 = 8. Tiga ikatan N–H (6 elektron) + satu pasangan bebas di N (2 elektron).")}
+      </div>
+      <figcaption>Aturan praktis: setiap garis = 2 elektron yang dipakai bersama. Atom C, N, O cenderung dikelilingi 8 elektron (aturan oktet), H cukup 2. Karena itu karbon selalu punya 4 ikatan, nitrogen 3, oksigen 2, dan hidrogen 1. Pasangan elektron bebas (titik merah) tidak dipakai berikatan, tetapi ikut menentukan bentuk molekul dan membuat oksigen bersifat agak negatif.</figcaption>`;
+  };
+
+  // 13. empat jenis ikatan & gaya antarmolekul
+  FIG.ikatan = () => {
+    const box = (x, t, sub) => `<text x="${x + 105}" y="22" text-anchor="middle" class="lbl">${t}</text><text x="${x + 105}" y="38" text-anchor="middle" class="lbl2">${sub}</text>`;
+    const atom = (x, y, r, col, l, lc = "#fff") => `<circle cx="${x}" cy="${y}" r="${r}" fill="${col}"/><text x="${x}" y="${y + 4.5}" text-anchor="middle" class="mini-w" style="font-size:12px;fill:${lc}">${l}</text>`;
+    const O = "#e0452e", Hc = "#cfd3d6", Cc = "#5b6168", Na = "#9b6ad6", Cl = "#2e8b57";
+    // kovalen: dua C berbagi pasangan elektron
+    let a = box(0, "Kovalen", "berbagi elektron") + `<ellipse cx="105" cy="92" rx="58" ry="30" fill="none" stroke="${C.line}" stroke-dasharray="3 3"/>` + atom(80, 92, 20, Cc, "C") + atom(130, 92, 20, Cc, "C") + `<circle cx="105" cy="86" r="3" fill="${C.acid}"/><circle cx="105" cy="98" r="3" fill="${C.acid}"/><text x="105" y="146" text-anchor="middle" class="lbl2">C–C, C–H, C=O, O–H</text><text x="105" y="161" text-anchor="middle" class="lbl2">ikatan di dalam molekul minyak</text>`;
+    // ion
+    let b = box(220, "Ion", "serah-terima elektron") + atom(295, 92, 16, Na, "Na⁺") + atom(360, 92, 24, Cl, "Cl⁻") + `<path d="M312 70 C328 56 344 56 352 66" class="rx-arrow" marker-end="url(#rxa)"/><text x="330" y="52" text-anchor="middle" class="lbl2">1 elektron</text><text x="325" y="146" text-anchor="middle" class="lbl2">garam dapur, sabun (Na⁺ ⁻OOC–R)</text><text x="325" y="161" text-anchor="middle" class="lbl2">ditarik oleh muatan + dan −</text>`;
+    // hidrogen
+    const water = (x, y, rot) => `<g transform="translate(${x} ${y}) rotate(${rot})">${atom(0, 0, 13, O, "O")}${atom(-15, 12, 8, Hc, "H", "#333")}${atom(15, 12, 8, Hc, "H", "#333")}</g>`;
+    let c = box(440, "Ikatan hidrogen", "tarikan antarmolekul, sedang") + water(500, 82, 0) + water(565, 112, 200) + `<path d="M515 94 L552 104" stroke="${C.penolong || "var(--c-penolong)"}" stroke-width="2" stroke-dasharray="3 3"/><text x="545" y="146" text-anchor="middle" class="lbl2">H pada O–H menarik O tetangga</text><text x="545" y="161" text-anchor="middle" class="lbl2">air, gliserol: kental, didih tinggi</text>`;
+    // van der waals
+    const zz = (y) => `<polyline points="${[0, 1, 2, 3, 4, 5, 6, 7].map((i) => `${712 + i * 14},${y + (i % 2 ? 6 : 0)}`).join(" ")}" fill="none" stroke="var(--c-bahan)" stroke-width="3" stroke-linejoin="round"/>`;
+    let d = box(660, "Van der Waals", "tarikan lemah, rantai panjang") + zz(70) + zz(90) + zz(110) + `<path d="M740 79 V88 M770 79 V88 M740 99 V108 M770 99 V108" stroke="${C.muted}" stroke-dasharray="2 2"/><text x="765" y="146" text-anchor="middle" class="lbl2">makin panjang & lurus, makin kuat</text><text x="765" y="161" text-anchor="middle" class="lbl2">karena itu palmitat padat, oleat cair</text>`;
+    return `<h4>Empat cara atom dan molekul saling menempel</h4>
+      <svg viewBox="0 0 880 172" role="img" aria-label="Ikatan kovalen, ikatan ion, ikatan hidrogen, dan gaya van der Waals">${DEFS}${a}${b}${c}${d}
+        <line x1="218" y1="12" x2="218" y2="166" stroke="${C.line}"/><line x1="438" y1="12" x2="438" y2="166" stroke="${C.line}"/><line x1="658" y1="12" x2="658" y2="166" stroke="${C.line}"/></svg>
+      <figcaption>Dua yang pertama adalah ikatan kimia sungguhan yang menyusun molekul; memutusnya berarti reaksi kimia. Dua yang terakhir hanya tarikan antarmolekul; memutusnya cukup dengan panas (meleleh, menguap). Contohnya, saat minyak sawit meleleh, yang lepas adalah tarikan van der Waals antar-rantai, bukan ikatan di dalam molekulnya.</figcaption>`;
+  };
+
+  // 14. polar vs nonpolar
+  FIG.polar = () => {
+    const O = "#e0452e", Hc = "#cfd3d6";
+    const atom = (x, y, r, col, l, lc = "#fff") => `<circle cx="${x}" cy="${y}" r="${r}" fill="${col}"/><text x="${x}" y="${y + 4}" text-anchor="middle" class="mini-w" style="font-size:11px;fill:${lc}">${l}</text>`;
+    const micelle = (cx, cy) => [...Array(12)].map((_, i) => { const t = i * 30 * Math.PI / 180, x1 = cx + Math.cos(t) * 34, y1 = cy + Math.sin(t) * 34, x2 = cx + Math.cos(t) * 12, y2 = cy + Math.sin(t) * 12; return `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="var(--c-bahan)" stroke-width="2.4"/><circle cx="${x1.toFixed(1)}" cy="${y1.toFixed(1)}" r="5" fill="#2f6fb0"/>`; }).join("") + `<circle cx="${cx}" cy="${cy}" r="9" fill="#c2410c" opacity=".8"/>`;
+    return `<h4>Polar dan nonpolar: kenapa minyak dan air tidak bercampur</h4>
+      <svg viewBox="0 0 740 220" role="img" aria-label="Molekul air polar dengan muatan parsial; corong pemisah berisi FAME di atas dan gliserol di bawah; misel sabun mengurung minyak">${DEFS}
+        <text x="20" y="22" class="lbl">1. Muatan tidak rata</text>
+        ${atom(90, 90, 20, O, "O")}${atom(62, 118, 12, Hc, "H", "#333")}${atom(118, 118, 12, Hc, "H", "#333")}
+        <text x="90" y="58" text-anchor="middle" class="lbl" style="fill:${O}">δ−</text><text x="48" y="146" class="lbl">δ+</text><text x="122" y="146" class="lbl">δ+</text>
+        <text x="20" y="176" class="lbl2">O menarik elektron lebih kuat daripada H:</text><text x="20" y="191" class="lbl2">ujung O agak negatif, ujung H agak positif.</text><text x="20" y="206" class="lbl2">C–H hampir rata → rantai minyak nonpolar.</text>
+        <line x1="255" y1="12" x2="255" y2="210" stroke="${C.line}"/>
+        <text x="275" y="22" class="lbl">2. Sejenis melarutkan sejenis</text>
+        <path d="M330 40 h80 v60 l-26 70 h-28 l-26 -70 z" fill="none" stroke="${C.muted}" stroke-width="1.5"/>
+        <path d="M331 52 h78 v48 l-4 10 h-70 l-4 -10 z" fill="#f6d77a" opacity=".85"/>
+        <path d="M335 110 h70 l-21 58 h-28 z" fill="#4a90c2" opacity=".55"/>
+        <text x="420" y="80" class="lbl2">FAME / minyak</text><text x="420" y="94" class="lbl2">nonpolar, ringan (0,88)</text>
+        <text x="420" y="138" class="lbl2">gliserol + metanol</text><text x="420" y="152" class="lbl2">polar, berat (1,26)</text>
+        <text x="275" y="191" class="lbl2">Begitulah gliserol dipisahkan dari FAME:</text><text x="275" y="206" class="lbl2">dibiarkan mengendap atau disentrifus.</text>
+        <line x1="530" y1="12" x2="530" y2="210" stroke="${C.line}"/>
+        <text x="550" y="22" class="lbl">3. Sabun sebagai jembatan</text>
+        ${micelle(630, 100)}
+        <text x="550" y="176" class="lbl2">Kepala polar (biru) menghadap air,</text><text x="550" y="191" class="lbl2">ekor nonpolar mengurung minyak</text><text x="550" y="206" class="lbl2">di tengah: disebut misel.</text>
+      </svg>
+      <figcaption>Molekul polar (air, gliserol, metanol, garam) mudah bercampur sesamanya; molekul nonpolar (minyak, FAME, solar, HVO) bercampur sesamanya. Sabun dan pengemulsi bersifat amfifilik: punya bagian polar dan nonpolar sekaligus, sehingga bisa menyatukan keduanya.</figcaption>`;
+  };
+
   /* ---------- render ---------- */
   document.querySelectorAll("figure[data-illus]").forEach((f) => { const fn = FIG[f.dataset.illus]; if (fn) f.innerHTML = uniq(fn()); });
   const cat = document.getElementById("rxCatalog");
+  const openAll = document.getElementById("rxOpenAll");
+  if (openAll) openAll.addEventListener("click", () => {
+    const ds = [...document.querySelectorAll("#rxCatalog details.rx-st")], anyClosed = ds.some((d) => !d.open);
+    ds.forEach((d) => { d.open = anyClosed; });
+    openAll.textContent = anyClosed ? "Tutup semua rumus struktur" : "Buka semua rumus struktur";
+    openAll.dataset.state = anyClosed ? "open" : "closed";
+  });
+  /* ---------- blok reaksi untuk kartu proses & bab pabrik ----------
+     Gambar molekul, rumus umum, contoh rumus molekul, rumus struktur Lewis, dan model 3D
+     untuk setiap molekul yang ikut bereaksi. */
+  const RXMOL = {
+    hidrolisis: ["pop", "air", "gliserol", "palmitat"],
+    esterifikasi: ["palmitat", "metanol", "fame", "air"],
+    transesterifikasi: ["pop", "metanol", "gliserol", "fame"],
+    gliserolisis: ["pop", "gliserol"],
+    interesterifikasi: ["pop", "palmitat", "oleat"],
+    penyabunan: ["pop", "naoh", "gliserol", "sabun"],
+    netralisasi: ["palmitat", "naoh", "sabun", "air"],
+    asidulasi: ["sabun", "palmitat"],
+    hidrogenasi: ["oleat", "h2", "stearat", "elaidat"],
+    oksidasi: ["oleat"],
+    hdo: ["pop", "h2", "hvo", "propana", "air", "co2"],
+    hidrogenolisis: ["fame", "h2", "setil", "metanol"],
+    aminasi: ["stearat", "amonia", "air", "h2"],
+    epoksidasi: ["oleat", "air"],
+    sulfonasi: ["fame", "naoh", "air"],
+    etoksilasi: ["setil"],
+    fermentasi: ["etanol", "co2"],
+    biogas: ["metana", "co2"]
+  };
+  const PROC_RX = {
+    neutral: ["netralisasi"], hidro: ["hidrogenasi"], interest: ["interesterifikasi"], reester: ["-hidrolisis"],
+    glycerolysis: ["gliserolisis"], split: ["hidrolisis"], me: ["transesterifikasi", "esterifikasi"], foh: ["hidrogenolisis"],
+    sabun: ["penyabunan", "netralisasi"], surfak: ["sulfonasi", "etoksilasi", "aminasi"], ester: ["esterifikasi", "epoksidasi"],
+    hvo: ["hdo"], pome: ["biogas"], amina: ["aminasi"], lignosel: ["fermentasi"]
+  };
+  const swapSide = (t) => { const p = String(t).split(" ⇌ "); return p.length === 2 ? p[1] + " ⇌ " + p[0] : t; };
+  function rxGet(key) {
+    const rev = key[0] === "-", id = rev ? key.slice(1) : key, r = RX.find((x) => x.id === id);
+    if (!r || !rev) return r;
+    return Object.assign({}, r, { rev: true, name: id === "hidrolisis" ? "Esterifikasi gliserol (kebalikan hidrolisis)" : r.name + " (arah balik)",
+      eq: r.eq && r.eq.slice().reverse(), st: r.st && r.st.slice().reverse(), word: swapSide(r.word), f: swapSide(r.f), fx: swapSide(r.fx) });
+  }
+  const MOLNAME = (id) => { const m = window.MOL3D && MOL3D.MOLS.find((x) => x.id === id); return m ? m.name.replace(/\s*\(.*\)$/, "") + " " + m.f : id; };
+  function m3Section(id) {
+    const mols = RXMOL[id] || [];
+    return mols.length ? `<div class="rxb-3d"><p class="rx-f"><span class="rx-lab">Model 3D</span></p><div class="chips-row">${mols.map((m) => `<button type="button" class="btn small" data-m3open="${m}" aria-pressed="false">${esc(MOLNAME(m))}</button>`).join("")}</div><div class="card mol3d rxb-stage" hidden></div></div>` : "";
+  }
+  function rxBlock(key, o = {}) {
+    const r = rxGet(key); if (!r) return "";
+    return `<div class="rxb" data-rxid="${r.id}">
+      <p class="rxb-h"><b>${esc(r.name)}</b><span class="rx-dir d${r.dir}">${DIR[r.dir][0]} ${DIR[r.dir][1]}</span><a class="rxb-link" href="#rx-${r.id}">katalog reaksi</a></p>
+      ${r.eq ? `<div class="rx-pic">${equation(r.eq, { aria: r.word })}</div>` : ""}
+      <p class="rx-word">${esc(r.word)}</p>
+      ${r.f ? `<p class="rx-f"><span class="rx-lab">Rumus</span>${esc(r.f)}</p>` : ""}
+      ${r.fx ? `<p class="rx-f rx-fx"><span class="rx-lab">Contoh</span>${esc(r.fx)}</p>` : ""}
+      ${r.st ? `<div class="rxb-st"><p class="rx-f"><span class="rx-lab">Struktur Lewis</span></p><div class="rx-st-pic">${structEq(r.st, r.f)}</div></div>` : ""}
+      ${m3Section(r.id)}
+    </div>`;
+  }
+  function rxFold(list) {
+    const names = list.map((x) => rxGet(x)).filter(Boolean).map((r) => r.name);
+    return `<details class="proc-deep proc-rx"><summary>Reaksi kimianya: ${esc(names.join(", "))}</summary><p class="small muted rxb-sub">Rumus, struktur Lewis, dan model 3D tiap molekul.</p>${list.map((x) => rxBlock(x)).join("")}</details>`;
+  }
+  function procRx(k) {
+    const list = PROC_RX[k]; if (!list) return "";
+    const [first, ...rest] = list;
+    return rxFold(list);
+  }
+  function fillRx(root) {
+    root.querySelectorAll("[data-procrx]:not([data-done])").forEach((el) => { el.dataset.done = "1"; el.innerHTML = procRx(el.dataset.procrx); });
+    root.querySelectorAll("[data-rxblock]:not([data-done])").forEach((el) => { el.dataset.done = "1"; el.innerHTML = rxFold(el.dataset.rxblock.split(",")); });
+  }
+  document.addEventListener("click", (e) => {
+    const b = e.target.closest("[data-m3open]"); if (!b || !window.MOL3D) return;
+    const box = b.closest("[data-rxid]"), stage = box.querySelector(".rxb-stage");
+    const on = b.getAttribute("aria-pressed") === "true";
+    box.querySelectorAll("[data-m3open]").forEach((x) => x.setAttribute("aria-pressed", "false"));
+    if (on) { stage.hidden = true; return; }
+    b.setAttribute("aria-pressed", "true");
+    stage.hidden = false;
+    const cmp = b.dataset.m3cmp ? b.dataset.m3cmp.split(",") : null;
+    const api = MOL3D.mount(stage, { ids: RXMOL[box.dataset.rxid], start: cmp ? null : b.dataset.m3open, cmp });
+    if (cmp && api.compare) api.compare(cmp[0], cmp[1]);
+  });
+  /* ---------- rumus & 3D di bawah gambar yang memperlihatkan reaksi atau molekul ---------- */
+  RXMOL["fig-asamlemak"] = ["stearat", "oleat", "elaidat", "linoleat", "palmitat", "laurat"];
+  RXMOL["fig-profil"] = ["palmitat", "oleat", "linoleat", "stearat", "miristat", "laurat"];
+  RXMOL["fig-lewis"] = ["air", "metanol", "co2", "amonia"];
+  RXMOL["fig-polar"] = ["air", "gliserol", "fame", "hvo", "sabun"];
+  const FIG_RX = { trigliserida: "-hidrolisis", transtahap: "transesterifikasi" };
+  const FIG_3D = {
+    asamlemak: { cmp: "stearat,oleat", lab: "Bandingkan 3D: jenuh (C18:0) vs tak jenuh (C18:1 cis)", f: [["Pola", "asam lemak jenuh CₙH₂ₙO₂; tiap ikatan rangkap C=C mengurangi 2 H"], ["Contoh", "asam stearat C18:0 = C₁₈H₃₆O₂ · asam oleat C18:1 = C₁₈H₃₄O₂ · asam linoleat C18:2 = C₁₈H₃₂O₂"]] },
+    profil: { f: [["Pola", "semua asam lemak di grafik ini mengikuti CₙH₂ₙ₋₂dO₂ (n = jumlah karbon, d = jumlah ikatan rangkap)"]] },
+    lewis: {}, polar: {}
+  };
+  function rxBrief(key) {
+    const r = rxGet(key); if (!r) return "";
+    return `<div class="rxb rxb-fig" data-rxid="${r.id}">
+      ${r.f ? `<p class="rx-f"><span class="rx-lab">Rumus</span>${esc(r.f)}</p>` : ""}
+      ${r.fx ? `<p class="rx-f rx-fx"><span class="rx-lab">Contoh</span>${esc(r.fx)}</p>` : ""}
+      <details class="rxb-more"><summary>Struktur Lewis &amp; model 3D</summary>
+        ${r.st ? `<div class="rx-st-pic">${structEq(r.st, r.f)}</div>` : ""}
+        ${m3Section(r.id)}
+      </details>
+    </div>`;
+  }
+  function figBrief(k, o) {
+    const id = "fig-" + k, mols = RXMOL[id] || [];
+    const btns = (o.cmp ? `<button type="button" class="btn small" data-m3open="${o.cmp.split(",")[0]}" data-m3cmp="${o.cmp}" aria-pressed="false">${esc(o.lab)}</button>` : "") +
+      mols.map((m) => `<button type="button" class="btn small" data-m3open="${m}" aria-pressed="false">${esc(MOLNAME(m))}</button>`).join("");
+    return `<div class="rxb rxb-fig" data-rxid="${id}">
+      ${(o.f || []).map(([l, t]) => `<p class="rx-f"><span class="rx-lab">${esc(l)}</span>${esc(t)}</p>`).join("")}
+      <details class="rxb-more"><summary>Model 3D molekulnya</summary><div class="rxb-3d"><div class="chips-row">${btns}</div><div class="card mol3d rxb-stage" hidden></div></div></details>
+    </div>`;
+  }
+  document.querySelectorAll("figure[data-illus]").forEach((f) => {
+    const k = f.dataset.illus;
+    if (FIG_RX[k]) f.insertAdjacentHTML("beforeend", rxBrief(FIG_RX[k]));
+    else if (FIG_3D[k]) f.insertAdjacentHTML("beforeend", figBrief(k, FIG_3D[k]));
+  });
+
   if (cat) renderRx(cat, RX);
-  window.ILUS = { equation, RX, renderRx };
+  const mainEl = document.getElementById("main");
+  if (mainEl) { fillRx(mainEl); new MutationObserver(() => fillRx(mainEl)).observe(mainEl, { childList: true, subtree: true }); }
+
+  window.ILUS = { equation, RX, renderRx, structEq, S, rxBlock, procRx };
 })();

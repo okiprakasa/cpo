@@ -82,7 +82,7 @@
     if (current !== id) {
       pages.forEach((p) => { p.hidden = p.id !== id; });
       current = id;
-      document.title = (id === "mulai" ? "" : P.short.replace(/&amp;/g, "&") + " · ") + "Pohon Industri Sawit";
+      document.title = (id === "mulai" ? "" : P.short.replace(/&amp;/g, "&") + " · ") + "Peta Produk Sawit";
       $$("a[data-page]", side).forEach((a) => a.classList.toggle("active", a.dataset.page === id));
       if (!visited.has(id)) { visited.add(id); saveVisited(); drawSide(); $$("a[data-page]", side).forEach((a) => a.classList.toggle("active", a.dataset.page === id)); }
       drawPager();
@@ -145,6 +145,11 @@
     const DESC = {
       bahan: "Daging buah vs inti, isi setetes CPO, mutu CPO.",
       pks: "Delapan stasiun PKS, neraca 100 kg TBS, OER, limbah cair.",
+      pabrikpeta: "Semua jenis pabrik di rantai sawit dan bagaimana mereka saling memasok.",
+      pabrikkcp: "Inti sawit dipres menjadi minyak inti dan bungkil pakan.",
+      pabrikref: "CPO dimurnikan dan dipisah menjadi minyak goreng, olein, stearin, PFAD.",
+      pabrikbio: "Dari minyak dan metanol menjadi biodiesel, gliserin, dan fatty matter.",
+      pabrikoleo: "Fat splitting, distilasi, alkohol lemak, gliserin murni, sabun dan surfaktan.",
       kimia: "Asam lemak, trigliserida, ester, dan semua reaksi penting: mana yang bolak-balik, mana yang searah.",
       pohon: "9 klaster, ±170 produk, 33 proses: pangan, oleokimia, energi, fitonutrien, biomassa.",
       peta: "Satu cabang energi dibahas rinci: bagan, tahap, animasi reaksi, produk samping.",
@@ -152,16 +157,18 @@
       kamus: "Dari kode ke arti dan produk yang masuk.",
       tabel: "Semua produk dan kodenya, bisa dicari.",
       fatty: "Produk samping biodiesel: satu nama, beberapa barang.",
+      olahan: "Produk ekspor terbesar: pungutan ekspor, bea keluar, EUDR, dan 3-MCPD.",
       residu: "Produk samping PKS: POME oil, HAPOR, EFB oil & uji kewajaran jumlah.",
       permenperin: "Pendapat pribadi penyusun tentang perbedaan kode HS.",
+      latihan: "Ratusan soal: pilihan ganda, benar/salah, mengurutkan, menjodohkan, isian angka.",
       fokus: "Semua tentang satu produk dalam satu layar.",
-      hitung: "Neraca massa biodiesel & campuran B-xx.",
+      hitung: "Rantai produk maju-mundur dari TBS sampai produk akhir, neraca biodiesel, campuran B-xx.",
       glosarium: "Daftar semua istilah.",
       sumber: "Rujukan & batasan.",
       ketentuan: "Penafian, tanggung jawab pengguna & hak cipta."
     };
     const PARTNOTE = {
-      "D · Contoh pendalaman": "Opsional. Tiga contoh yang menerapkan bab-bab sebelumnya pada satu kasus nyata, dari proses sampai kode HS.",
+      "D · Pendalaman & isu hangat": "Opsional. Pendalaman per produk dan isu terkini yang menerapkan bab-bab sebelumnya, dari proses sampai kode HS.",
       "Lampiran": "Rujukan, catatan penyusun, dan ketentuan penggunaan."
     };
     const groups = {};
@@ -182,6 +189,60 @@
     return `<button type="button" class="chip ${it.cat}" data-item="${id}">${esc(label || it.short || it.name)}</button>`;
   }
 
+  /* ---------------- stasiun pabrik (PKS, biodiesel, oleokimia) ---------------- */
+  function stationsHTML(list) {
+    const rows = (arr) => arr.map(([id, label]) => D.items[id] ? `<div class="st-out-row">${chip(id, id === "bunch-ash" ? "Abu boiler" : undefined)}<span class="small muted">${esc(label)}</span></div>` : `<div class="st-out-row"><span class="small">${esc(label)}</span></div>`).join("");
+    return list.map((s, i) => `
+      <article class="station" id="st-${s.id}">
+        <div class="st-rail"><span class="st-n">${i + 1}</span></div>
+        <div class="st-body">
+          <h3>${esc(s.name)}</h3>
+          <p>${esc(s.what)}</p>
+          ${s.cond ? `<div class="st-cond">${s.cond.map((c) => `<span>${esc(c)}</span>`).join("")}</div>` : ""}
+          ${s.why ? `<details class="more mini"><summary>Kenapa perlu?</summary><ul class="tight">${s.why.map((w) => `<li>${esc(w)}</li>`).join("")}</ul>${s.side ? `<p class="small st-side"><b>Efek samping:</b> ${esc(s.side.replace(/^Efek samping[^:]*: /, ""))}</p>` : ""}</details>` : ""}
+          ${s.inp && s.inp.length ? `<div class="st-out st-in"><span class="io-label">Masuk</span>${rows(s.inp)}</div>` : ""}
+          ${s.out && s.out.length ? `<div class="st-out"><span class="io-label">Keluar</span>${rows(s.out)}</div>` : ""}
+        </div>
+      </article>`).join("");
+  }
+
+  /* ---------------- bab pabrik biodiesel & oleokimia ---------------- */
+  if (D.pabrik) {
+    const mlabel = (id, label) => id && D.items[id] ? `<button type="button" class="link-btn" data-item="${id}">${esc(label)}</button>` : esc(label);
+    const fmt = (v) => nf(v % 1 ? 1 : 0).format(v);
+    const stack = (arr, tot) => `<div class="mass-stack">${arr.map(([id, label, v, cat]) => `<div class="ms ${cat}" style="flex:${v}" title="${esc(label)} ${fmt(v)} kg">${v / tot >= 0.06 ? `<span>${fmt(v)}</span>` : ""}</div>`).join("")}</div>`;
+    const legend = (arr) => `<div class="mass-legend">${arr.map(([id, label, v, cat]) => `<div class="ml ${cat}"><i></i>${mlabel(id, label)}<b>${fmt(v)} kg</b></div>`).join("")}</div>`;
+    document.querySelectorAll("[data-stations]").forEach((el) => { const P = D.pabrik[el.dataset.stations]; if (P) el.innerHTML = stationsHTML(P.stations); });
+    document.querySelectorAll("[data-massio]").forEach((el) => {
+      const P = D.pabrik[el.dataset.massio]; if (!P) return;
+      el.innerHTML = P.mass.map((m) => {
+        const ti = m.inp.reduce((a, x) => a + x[2], 0), to = m.out.reduce((a, x) => a + x[2], 0);
+        return `<div class="card massio">
+          <h3 class="h-card">${esc(m.t)}</h3>
+          <p class="mio-lab">Masuk <b>${fmt(ti)} kg</b></p>${stack(m.inp, ti)}${legend(m.inp)}
+          <p class="mio-lab">Keluar <b>${fmt(to)} kg</b></p>${stack(m.out, to)}${legend(m.out)}
+          <p class="small muted">${esc(m.note)}</p>
+        </div>`;
+      }).join("");
+    });
+    document.querySelectorAll("[data-mutu]").forEach((el) => {
+      const P = D.pabrik[el.dataset.mutu]; if (!P) return;
+      const h = P.mutuHead || (el.dataset.mutu === "bio" ? ["Parameter", "Batas", "Dikendalikan di tahap"] : ["Yang diukur", "Artinya", "Dikendalikan di tahap"]);
+      el.innerHTML = `<thead><tr>${h.map((x) => `<th>${x}</th>`).join("")}</tr></thead><tbody>${P.mutu.map((r) => `<tr><td>${esc(r[0])}</td><td><b>${esc(r[1])}</b></td><td class="muted">${esc(r[2])}</td></tr>`).join("")}</tbody>`;
+    });
+    document.querySelectorAll("[data-hsout]").forEach((el) => {
+      const P = D.pabrik[el.dataset.hsout]; if (!P) return;
+      const first = (t) => String(t || "").split(/(?<=\.)\s/)[0];
+      el.innerHTML = `<thead><tr><th>Produk</th><th>Kode HS</th><th>Alasan singkat</th></tr></thead><tbody>${P.hs.filter((id) => D.items[id]).map((id) => { const it = D.items[id]; return `<tr><td>${chip(id)}</td><td class="mono">${esc(it.hs || "–")}</td><td class="small">${esc(first(it.hsNote))}</td></tr>`; }).join("")}</tbody>`;
+    });
+    document.querySelectorAll("[data-mutunote]").forEach((el) => { const P = D.pabrik[el.dataset.mutunote]; if (P && P.mutuNote) el.textContent = P.mutuNote; else el.remove(); });
+    if ($("#plantMap") && D.pabrikPeta) $("#plantMap").innerHTML = D.pabrikPeta.map((x) => `<a href="${x.h}"><b>${esc(x.n)}</b><span>${esc(x.d)}</span><em>${x.ch ? "Bab tersendiri →" : "Lihat produknya di Pohon industri →"}</em></a>`).join("");
+    document.querySelectorAll("[data-faq]").forEach((el) => {
+      const P = D.pabrik[el.dataset.faq]; if (!P) return;
+      el.innerHTML = P.faq.map(([q, a]) => `<details class="more"><summary>${esc(q)}</summary><p>${a}</p></details>`).join("");
+    });
+  }
+
   /* ---------------- Bab 1: mutu CPO ---------------- */
   if ($("#cpoQuality") && D.pks) {
     $("#cpoQuality").innerHTML = `<thead><tr><th>Parameter</th><th>CPO Indonesia</th><th>Acuan</th><th>Standar</th></tr></thead><tbody>${D.pks.quality.map(([p, v, s, r, ok]) => `<tr class="${ok === "low" ? "row-warn" : ""}"><td>${esc(p)}</td><td><b>${esc(v)}</b></td><td>${esc(s)}</td><td class="muted">${esc(r)}</td></tr>`).join("")}</tbody>`;
@@ -190,17 +251,7 @@
   /* ---------------- Bab 2: PKS ---------------- */
   if ($("#pksStations") && D.pks) {
     const P = D.pks;
-    $("#pksStations").innerHTML = P.stations.map((s, i) => `
-      <article class="station" id="st-${s.id}">
-        <div class="st-rail"><span class="st-n">${i + 1}</span></div>
-        <div class="st-body">
-          <h3>${esc(s.name)}</h3>
-          <p>${esc(s.what)}</p>
-          ${s.cond ? `<div class="st-cond">${s.cond.map((c) => `<span>${esc(c)}</span>`).join("")}</div>` : ""}
-          ${s.why ? `<details class="more mini"><summary>Kenapa perlu?</summary><ul class="tight">${s.why.map((w) => `<li>${esc(w)}</li>`).join("")}</ul>${s.side ? `<p class="small st-side"><b>Efek samping:</b> ${esc(s.side.replace(/^Efek samping[^:]*: /, ""))}</p>` : ""}</details>` : ""}
-          ${s.out && s.out.length ? `<div class="st-out"><span class="io-label">Keluar</span>${s.out.map(([id, label]) => D.items[id] ? `<div class="st-out-row">${chip(id, id === "bunch-ash" ? "Abu boiler" : undefined)}<span class="small muted">${esc(label)}</span></div>` : `<div class="st-out-row"><span class="small">${esc(label)}</span></div>`).join("")}</div>` : ""}
-        </div>
-      </article>`).join("");
+    $("#pksStations").innerHTML = stationsHTML(P.stations);
 
     const tot = P.mass.reduce((a, m) => a + m[2], 0);
     $("#pksMass").innerHTML = P.mass.map(([id, label, v, cat]) => `<div class="ms ${cat}" style="flex:${v}" title="${esc(label)} ${nf(1).format(v)} kg">${v >= 5 ? `<span>${nf(v % 1 ? 1 : 0).format(v)}</span>` : ""}</div>`).join("");
@@ -255,7 +306,7 @@
         <h3>${esc(it.short || it.name)}</h3>
         <p class="fam-src"><b>Asal:</b> ${esc(src)}</p>
         <p class="small">${esc(ciri)}</p>
-        <div class="fam-hs"><span class="code-pill">${esc(it.hs)}</span>${it.perm && it.perm !== "—" && it.perm !== "belum dicek" ? `<span class="small muted">Permenperin (pembanding): ${esc(it.perm)}</span>` : ""}</div>
+        <div class="fam-hs"><span class="code-pill">${esc(it.hs)}</span>${it.perm && it.perm !== "–" && it.perm !== "belum dicek" ? `<span class="small muted">Permenperin (pembanding): ${esc(it.perm)}</span>` : ""}</div>
         <button type="button" class="btn small" data-item="${id}">Detail &amp; alasan kode</button>
       </article>`;
     }).join("");
@@ -285,7 +336,7 @@
         </div>
         <div class="verdict ${over ? "warn" : ""}">
           ${over
-            ? `<span class="big">${nf(1).format(ex / hi)}–${nf(1).format(ex / Math.max(lo, 1e-9))}×</span><b>potensi teoretisnya</b><span class="small">Volume yang dilaporkan melampaui minyak yang secara fisik mungkin dikutip dari POME. Selisihnya patut diduga berasal dari minyak lain (mis. CPO mutu rendah, EFB oil, minyak brondolan) atau campuran/turunan — perlu pemeriksaan asal-usul dan uji lab.</span>`
+            ? `<span class="big">${nf(1).format(ex / hi)}–${nf(1).format(ex / Math.max(lo, 1e-9))}×</span><b>potensi teoretisnya</b><span class="small">Volume yang dilaporkan melampaui minyak yang secara fisik mungkin dikutip dari POME. Selisihnya patut diduga berasal dari minyak lain (mis. CPO mutu rendah, EFB oil, minyak brondolan) atau campuran/turunan, perlu pemeriksaan asal-usul dan uji lab.</span>`
             : `<span class="big">≤ potensi</span><b>masih dalam kisaran teoretis</b><span class="small">Volume ini masih mungkin berasal dari POME, tetapi tetap perlu dicocokkan dengan karakter hasil uji lab.</span>`}
         </div>`;
     };
@@ -340,7 +391,10 @@
       ev.preventDefault(); if (!items.length) return;
       sel = (sel + (ev.key === "ArrowDown" ? 1 : -1) + items.length) % items.length;
       items.forEach((b, i) => b.classList.toggle("sel", i === sel));
-      items[sel].scrollIntoView({ block: "nearest" });
+      // gulir di dalam daftar saja; scrollIntoView ikut menggeser halaman bila daftar terpotong layar
+      const it = items[sel], top = it.offsetTop, bot = top + it.offsetHeight;
+      if (top < gOut.scrollTop) gOut.scrollTop = top - 30;
+      else if (bot > gOut.scrollTop + gOut.clientHeight) gOut.scrollTop = bot - gOut.clientHeight + 6;
     } else if (ev.key === "Enter") { ev.preventDefault(); choose(sel); }
     else if (ev.key === "Escape") { gOut.hidden = true; gIn.blur(); }
   });
@@ -352,6 +406,23 @@
   document.addEventListener("keydown", (ev) => {
     if (ev.key === "/" && !/input|textarea|select/i.test(document.activeElement.tagName) && !(document.activeElement.isContentEditable)) { ev.preventDefault(); gIn.focus(); }
   });
+
+  // tinggi layar yang benar-benar terlihat (di ponsel berkurang saat papan ketik muncul)
+  const vv = window.visualViewport;
+  const setVvh = () => document.documentElement.style.setProperty("--vvh", (vv ? vv.height : innerHeight) + "px");
+  setVvh(); (vv || window).addEventListener("resize", setVvh);
+
+  /* Kolom saring di dalam bab: daftar di bawahnya memendek saat diketik. Bila pembaca sudah
+     menggulir jauh, halaman yang memendek membuat browser menarik posisi gulir ke atas.
+     Tahan tinggi bab selama menyaring; lepas saat pindah bab. */
+  const mainEl = $("#main");
+  document.addEventListener("input", (e) => {
+    const t = e.target;
+    if (!t.matches || !t.matches('input[type="search"], input[type="text"], input:not([type])') || !mainEl.contains(t)) return;
+    const h = mainEl.offsetHeight;
+    if (h > (parseFloat(mainEl.style.minHeight) || 0)) mainEl.style.minHeight = h + "px";
+  }, true);
+  window.addEventListener("hashchange", () => { mainEl.style.minHeight = ""; });
 
   window.APP = { show, route, PAGE, ORDER, current: () => current };
   route();

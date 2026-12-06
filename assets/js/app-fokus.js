@@ -1,5 +1,5 @@
 /* =========================================================
-   FOKUS PRODUK — satu produk, semua informasinya di satu tempat:
+   FOKUS PRODUK: satu produk, semua informasinya di satu tempat:
    asal-usul (bagan), proses per langkah (alasan & parameter),
    parameter mutu, kode HS (BTKI + Catatan Penjelasan/EN), pembanding,
    dan produk lanjutannya. Juga: glosarium lengkap & tambahan dialog.
@@ -105,11 +105,12 @@
         <div class="note">${esc(it.hsNote)}</div>
         <div class="basis"><b>Dasar (BTKI/KUMHS):</b> ${esc(it.basis)}</div>
       </div>
-      ${keys.length ? `<h5>Uraian pos tarif BTKI 2022 (parafrase)</h5><ul class="btki-list">${keys.map((k) => `<li><button type="button" class="hs-link" data-hs="${esc(k)}">${esc(k)}</button> ${esc(D.hsDict[k].desc)}${D.hsDict[k].note ? ` <span class="muted">— ${esc(D.hsDict[k].note)}</span>` : ""}</li>`).join("")}</ul>` : ""}
-      ${en ? `<h5>Catatan Penjelasan (EN) WCO & Catatan Bab</h5>${en}` : `<p class="small muted">Belum ada ringkasan EN khusus untuk pos ini — klasifikasi mengikuti teks pos & KUMHS di atas.</p>`}
+      ${window.HSKAJIAN ? window.HSKAJIAN(id, true) : ""}
+      ${keys.length ? `<h5>Uraian pos tarif BTKI 2022 (parafrase)</h5><ul class="btki-list">${keys.map((k) => `<li><button type="button" class="hs-link" data-hs="${esc(k)}">${esc(k)}</button> ${esc(D.hsDict[k].desc)}${D.hsDict[k].note ? ` <span class="muted">(${esc(D.hsDict[k].note)})</span>` : ""}</li>`).join("")}</ul>` : ""}
+      ${en ? `<h5>Catatan Penjelasan (EN) WCO & Catatan Bab</h5>${en}` : `<p class="small muted">Belum ada ringkasan EN khusus untuk pos ini, klasifikasi mengikuti teks pos & KUMHS di atas.</p>`}
       ${dtPath(id) ? `<h5>Jalur pohon keputusan (disederhanakan)</h5>${dtPath(id)}` : ""}
       <h5>Pembanding Permenperin 32/2024</h5>
-      <div class="fk-perm"><span class="code-pill">${esc(it.perm || "—")}</span>${it.cmp && it.cmp !== "na" ? ` <span class="cmp ${it.cmp}">${UI.CMP[it.cmp]}</span>` : ""}${why ? `<p>${esc(why)}</p>` : ""}</div>
+      <div class="fk-perm"><span class="code-pill">${esc(it.perm || "–")}</span>${it.cmp && it.cmp !== "na" ? ` <span class="cmp ${it.cmp}">${UI.CMP[it.cmp]}</span>` : ""}${why ? `<p>${esc(why)}</p>` : ""}</div>
       <p class="small muted">Pos tarif 8 digit wajib dicocokkan dengan BTKI 2022 resmi; untuk kepastian, ajukan penetapan klasifikasi ke DJBC.</p>`;
   }
   function specBlock(id, title) {
@@ -131,7 +132,7 @@
     const sel = $("#fkSelect"), inp = $("#fkSearch"), dl = $("#fkList"), out = $("#fkOut");
     const ORDER = Object.keys(D.clusters);
     const byName = new Map();
-    sel.innerHTML = `<option value="">— pilih produk —</option>` + ORDER.map((k) => {
+    sel.innerHTML = `<option value="">Pilih produk…</option>` + ORDER.map((k) => {
       const ids = Object.keys(D.items).filter((id) => D.items[id].cluster === k).sort((a, b) => name(a).localeCompare(name(b), "id"));
       return `<optgroup label="${esc(D.clusters[k].icon + " " + D.clusters[k].name)}">${ids.map((id) => `<option value="${id}">${esc(name(id))}</option>`).join("")}</optgroup>`;
     }).join("");
@@ -199,7 +200,7 @@
             <div class="fk-bigcode">${esc(it.hs)}</div>
             <div class="conf"><i class="dot ${it.conf}"></i>Keyakinan: ${UI.CONF[it.conf]}</div>
             <div class="fk-label" style="margin-top:10px">Permenperin 32/2024</div>
-            <div class="mono small">${esc(it.perm || "—")}</div>
+            <div class="mono small">${esc(it.perm || "–")}</div>
           </div>
         </article>
         <nav class="fk-toc" aria-label="Isi fokus">
@@ -211,13 +212,13 @@
           <p class="small muted swipe-hint">Geser bagan ke samping →</p>
           <div class="diagram-wrap"><div class="diagram" id="fkDiagram"></div></div>
           <p class="small muted">Kotak bergaris tebal = produk yang difokuskan. Ketuk kotak <b>proses</b> untuk melompat ke penjelasannya di bawah; ketuk kotak <b>produk</b> untuk ringkasannya. Bila satu proses punya beberapa bahan masuk, artinya produk ini bisa dibuat dari salah satu jalur tersebut (atau campurannya).</p>`
-          : `<p class="muted">Produk ini adalah bahan awal/bahan penolong — tidak dibuat dari produk sawit lain di situs ini.</p>`}
+          : `<p class="muted">Produk ini adalah bahan awal/bahan penolong, tidak dibuat dari produk sawit lain di situs ini.</p>`}
 
-        <h4 class="fk-h" id="fkProses">② Bagaimana dibuat? — ${stepList.length} proses berurutan</h4>
+        <h4 class="fk-h" id="fkProses">② Bagaimana dibuat?: ${stepList.length} proses berurutan</h4>
         ${stepList.length ? `<div class="fk-steps">${stepList.map((s, i) => stepCard(s, i + 1, id)).join("")}</div>` : `<p class="muted">Tidak ada proses pembuatan di dalam pohon industri (bahan dari luar/bahan alam).</p>`}
 
         <h4 class="fk-h" id="fkParam">③ Parameter mutu produk</h4>
-        ${specBlock(id, "") || `<p class="muted small">Spesifikasi khas belum dicantumkan untuk produk ini. Lihat tabel perubahan parameter pada proses di atas — kolom "Keluar" menunjukkan nilai khas hasil proses.</p>`}
+        ${specBlock(id, "") || `<p class="muted small">Spesifikasi khas belum dicantumkan untuk produk ini. Lihat tabel perubahan parameter pada proses di atas, kolom "Keluar" menunjukkan nilai khas hasil proses.</p>`}
 
         <h4 class="fk-h" id="fkHs">④ Kode HS &amp; kenapa kode itu</h4>
         ${hsBlock(id, true)}
@@ -227,7 +228,7 @@
           const grp = new Map();
           ds.forEach((p, x) => { const k = p || ""; if (!grp.has(k)) grp.set(k, []); grp.get(k).push(x); });
           return `<div class="fk-down-list">${[...grp.entries()].map(([p, xs]) => `<div class="fk-down"><div class="io-label">${p ? `lewat ${esc(D.processes[p].name)}` : "Langsung menjadi / dicampur ke"}</div><div class="chips-row">${xs.map((x) => `${chip(x)}<button type="button" class="linklike small" data-fk="${x}" aria-label="Fokus ke ${esc(name(x))}">fokus</button>`).join("")}</div></div>`).join("")}</div>`;
-        })() : `<p class="muted small">Produk akhir — tidak diolah lagi menjadi produk lain di situs ini.</p>`}
+        })() : `<p class="muted small">Produk akhir: tidak diolah lagi menjadi produk lain di situs ini.</p>`}
       `;
       if (spec) {
         G.renderDiagram($("#fkDiagram"), spec, mode);
@@ -243,15 +244,15 @@
       return `<article class="card proc-card fk-step" id="fk-${s.k}">
         <header class="proc-head"><div><p class="eyebrow">Langkah ${n} · Proses</p><h4>${esc(p.name)}</h4></div></header>
         <div class="proc-io">
-          <div class="io-col"><div class="io-label">Masuk</div><div class="chips-row">${[...s.ins].map(chip).join("") || `<span class="small muted">—</span>`}</div></div>
+          <div class="io-col"><div class="io-label">Masuk</div><div class="chips-row">${[...s.ins].map(chip).join("") || `<span class="small muted">–</span>`}</div></div>
           <div class="io-mid">${T.glyph(p.glyph)}</div>
           <div class="io-col"><div class="io-label">Keluar</div><div class="chips-row">${[...s.outs].map((x) => x === target ? chip(x).replace('class="chip', 'class="chip is-focus') : chip(x)).join("")}</div></div>
         </div>
         <div class="d-analogy">${esc(p.an)}</div>
         <p>${esc(p.what)}</p>
-        ${p.eq ? `<div class="proc-eq">${esc(p.eq)}</div>` : ""}
+        ${p.eq ? `<div class="proc-eq">${esc(p.eq)}</div>` : ""}<div data-procrx="${s.k}"></div>
         <div class="proc-cols"><div><h5>Kondisi khas</h5><ul class="proc-cond">${p.cond.map((c) => `<li>${esc(c)}</li>`).join("")}</ul></div>
-          <div><h5>Produk lain dari proses ini</h5><div class="chips-row">${p.outs.filter((x) => !s.outs.has(x)).slice(0, 10).map(chip).join("") || `<span class="small muted">—</span>`}</div></div></div>
+          <div><h5>Produk lain dari proses ini</h5><div class="chips-row">${p.outs.filter((x) => !s.outs.has(x)).slice(0, 10).map(chip).join("") || `<span class="small muted">–</span>`}</div></div></div>
         ${T.procDeep(s.k, true)}
         <p class="small muted proc-src">Angka kira-kira, berbeda antar pabrik. Rujukan: ${esc(p.src)}</p>
       </article>`;

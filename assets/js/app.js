@@ -30,7 +30,7 @@
     const it = D.items[id];
     if (!it) return "";
     let short = "";
-    if (showHs && it.hs && !it.hs.startsWith("—")) {
+    if (showHs && it.hs && !it.hs.startsWith("–")) {
       const parts = it.hs.split(" ");
       short = it.conf === "uji" ? "uji lab" : parts[0] === "ex" ? parts.slice(0, 2).join(" ") : parts[0];
     }
@@ -68,7 +68,7 @@
       const cond = !(v.p || []).includes(id);
       return `<button type="button" class="hs-link ${cond ? "cond" : ""}" data-hs="${esc(k)}">${esc(k)}${cond ? " <small>bersyarat</small>" : ""}</button>`;
     }).join("")}</div></div>` : "";
-    const permBlock = it.perm && it.perm !== "—"
+    const permBlock = it.perm && it.perm !== "–"
       ? `<div class="d-perm"><b>Permenperin 32/2024</b> <span class="muted">(pembanding)</span>: ${it.perm.split(" · ").map((c) => `<span class="code-pill">${esc(c)}</span>`).join(" ")}${it.cmp !== "na" ? ` <span class="cmp ${it.cmp}">${CMP[it.cmp]}</span>` : ""}</div>`
       : `<div class="d-perm muted">Tidak tercantum di Permenperin 32/2024.</div>`;
     const procs = [].concat(it.proc || []).filter((p) => D.processes && D.processes[p]);
@@ -92,6 +92,7 @@
           <div class="note">${esc(it.hsNote)}</div>
           <div class="basis"><b>Dasar:</b> ${esc(it.basis)}</div>
         </div>
+        ${window.HSKAJIAN ? window.HSKAJIAN(id, false) : ""}
         ${window.FAME_EXTRA ? window.FAME_EXTRA(id) : ""}
         ${relBlock}
         ${permBlock}
@@ -130,6 +131,7 @@
   const MOL = {
     tg: {
       title: "Trigliserida + 3 metanol → 3 FAME + gliserol",
+      f: "C₃H₅(OCOR)₃ + 3 CH₃OH ⇌ C₃H₅(OH)₃ + 3 R–COOCH₃  ·  contoh: tripalmitin C₅₁H₉₈O₆ + 3 CH₄O ⇌ gliserol C₃H₈O₃ + 3 metil palmitat C₁₇H₃₄O₂",
       cap0: "Satu molekul minyak (trigliserida): tulang gliserol (kuning) dengan tiga ekor asam lemak (oranye). Di kanan: tiga molekul metanol (biru).",
       cap1: "Metanol memotong ketiga ekor. Gugus metil (CH₃) menempel di ujung ekor → 3 FAME. Hidrogen (merah) dari metanol menempel ke tulang gliserol → gliserol bebas (gliserin).",
       build(svg) {
@@ -156,6 +158,7 @@
     },
     ffa: {
       title: "Asam lemak bebas + metanol → FAME + air",
+      f: "R–COOH + CH₃OH ⇌ R–COOCH₃ + H₂O  ·  contoh: asam palmitat C₁₆H₃₂O₂ + CH₄O ⇌ metil palmitat C₁₇H₃₄O₂ + H₂O",
       cap0: "Asam lemak bebas (ALB): ekor yang sudah lepas dari gliserol, ujungnya gugus asam (–COOH).",
       cap1: "Dengan katalis asam, metil menggantikan H pada ujung asam → FAME. H dan OH bergabung menjadi air. Tidak ada gliserin yang terbentuk.",
       build(svg) {
@@ -211,6 +214,7 @@
     },
     gly: {
       title: "Asidulasi fasa gliserin → fatty matter",
+      f: "R–COONa + HCl → R–COOH + NaCl  (atau 2 R–COONa + H₂SO₄ → 2 R–COOH + Na₂SO₄)",
       cap0: "Fasa gliserin coklat berisi gliserol, sabun, metanol, dan sisa katalis.",
       cap1: "Asam ditambahkan: sabun pecah menjadi asam lemak yang mengapung (fatty matter). Metanol diuapkan untuk dipakai lagi. Tersisa gliserin kasar ±80%.",
       build(svg) {
@@ -258,6 +262,7 @@
     reacted = false;
     applyReact(svg, false);
     $("#molCaption").textContent = m.cap0;
+    const mf = $("#molFormula"); if (mf) { mf.hidden = !m.f; mf.innerHTML = m.f ? `<span class="rx-lab">Rumus</span>${m.f}` : ""; }
     $("#reactBtn").textContent = "Jalankan reaksi";
   }
   function applyReact(svg, on) {
@@ -299,16 +304,16 @@
   const FM = [
     { id: "fatty-matter", tag: "Dari fasa gliserin", cat: "samping",
       text: "Terbentuk saat fasa gliserin diasamkan: sabun pecah menjadi asam lemak yang mengapung. Biasanya didominasi asam lemak bebas." },
-    { id: "light-end", tag: "Dari distilasi FAME — atas", cat: "samping",
+    { id: "light-end", tag: "Dari distilasi FAME: atas", cat: "samping",
       text: "Fraksi paling ringan yang menguap duluan di kolom distilasi. Biasanya didominasi metil ester rantai pendek–menengah." },
-    { id: "heavy-end", tag: "Dari distilasi FAME — bawah", cat: "residu",
+    { id: "heavy-end", tag: "Dari distilasi FAME: bawah", cat: "residu",
       text: "Sisa di dasar kolom: gliserida, ester terpolimerisasi, sterol, sabun, dan sebagian FAME. Gelap dan kental." }
   ];
   $("#fmCards").innerHTML = FM.map((f) => {
     const it = D.items[f.id];
     return `<article class="fm-card ${f.cat}">
       <span class="tag">${esc(f.tag)}</span>
-      <h3>${esc(it.name.replace("Fatty Matter — ", "").replace(" (dari fasa gliserin)", ""))}</h3>
+      <h3>${esc(it.name.replace("Fatty Matter: ", "").replace(" (dari fasa gliserin)", ""))}</h3>
       <p>${esc(f.text)}</p>
       <div class="codes">
         <div>Analisis: <span class="code-pill">${esc(it.hs)}</span></div>
@@ -378,7 +383,7 @@
       reasons.push(p.fame > 98 ? "Kadar alkil ester di atas 98% → subpos 8 digit .22." : "Kadar alkil ester 96,5%–98% → subpos 8 digit .21.");
       reasons.push("Bila bukan dari sawit (mis. jelantah campuran) → 3826.00.90.");
     } else {
-      if (fuel) { warn = true; reasons.push("⚠ Ditandai memenuhi spesifikasi bahan bakar, tetapi kadar metil ester < 96,5% — tidak konsisten. Dianalisis sebagai campuran biasa."); }
+      if (fuel) { warn = true; reasons.push("⚠ Ditandai memenuhi spesifikasi bahan bakar, tetapi kadar metil ester < 96,5%, tidak konsisten. Dianalisis sebagai campuran biasa."); }
       const ranked = ["fame", "ffa", "gly", "oth"].sort((a, b) => p[b] - p[a]);
       const [a, b] = ranked;
       const gap = p[a] - p[b];
@@ -397,7 +402,7 @@
       if (pick === "fame") extra = "Jika produk ini jelas merupakan jenis yang digunakan sebagai bahan bakar (meski off-spec), pertimbangkan 3826.00.90.";
       if (pick === "ffa" && p.ffa >= 90) extra = "Jika kemurnian satu jenis asam lemak ≥90% (oleat ≥85%) berat kering → Bab 29 (2915/2916).";
       if (pick === "oth") warn = true;
-      if (Math.max(p.fame, p.ffa, p.gly, p.oth) < 50) { reasons.push("Tidak ada komponen yang melebihi 50% — karakter utama lemah; lampirkan hasil uji lengkap saat mengajukan penetapan klasifikasi."); warn = true; }
+      if (Math.max(p.fame, p.ffa, p.gly, p.oth) < 50) { reasons.push("Tidak ada komponen yang melebihi 50%, karakter utama lemah; lampirkan hasil uji lengkap saat mengajukan penetapan klasifikasi."); warn = true; }
     }
 
     $("#clsResult").innerHTML = `
@@ -455,8 +460,8 @@
     rows.push(["Produk utama", dist ? "dfame" : "fame", dist ? "Distilled FAME" : "FAME (B100)", fame]);
     rows.push(["Produk samping", "crude-glycerin", "Gliserin kasar (±80%)", glyPure / 0.8]);
     rows.push(["Produk samping", "fatty-matter", "Fatty matter (asidulasi)", fm]);
-    if (dist) rows.push(["Produk samping", "light-end", "Fatty matter — light end", light]);
-    if (dist) rows.push(["Residu", "heavy-end", "Fatty matter — heavy end", heavy]);
+    if (dist) rows.push(["Produk samping", "light-end", "Fatty matter: light end", light]);
+    if (dist) rows.push(["Residu", "heavy-end", "Fatty matter: heavy end", heavy]);
     if (water) rows.push(["Residu", null, "Air hasil esterifikasi", water]);
 
     const GO = ["Masuk", "Pemurnian (refinery)", "Produk utama", "Produk samping", "Residu"];
@@ -489,7 +494,7 @@
     $("#blendFame").style.width = wF * 100 + "%";
     let code, txt;
     if (B === 0) { code = "2710.19"; txt = "Solar murni (minyak bumi), tanpa biodiesel."; }
-    else if (B === 100) { code = "3826.00.21/.22"; txt = "B100 — biodiesel murni (metil ester sawit)."; }
+    else if (B === 100) { code = "3826.00.21/.22"; txt = "B100: biodiesel murni (metil ester sawit)."; }
     else if (petro >= 0.7) { code = "2710.20"; txt = "Minyak bumi ≥70% berat yang mengandung biodiesel."; }
     else { code = "3826.00.90"; txt = "Campuran biodiesel dengan minyak bumi <70% berat."; }
     $("#blendOut").innerHTML = `
@@ -548,7 +553,7 @@
   const WHY = {
     "fatty-matter": "Lampiran mencantumkan fatty matter pada pos residu 15.22. Catatan Bab 15 mengecualikan asam lemak dan produk kimia Bagian VI dari Bab 15, sedangkan fatty matter hasil asidulasi umumnya didominasi asam lemak → pos 38.23.",
     "light-end": "Light end umumnya didominasi metil ester. Metil ester adalah produk kimia (38.24) atau biodiesel (38.26), bukan 'residu zat lemak' pos 15.22.",
-    "heavy-end": "Bisa sejalan (ex 1522.00.90) bila dominan gliserida/polimer, tetapi tidak otomatis — jika FAME masih dominan → 3824.99.99. Penentunya uji lab.",
+    "heavy-end": "Bisa sejalan (ex 1522.00.90) bila dominan gliserida/polimer, tetapi tidak otomatis, jika FAME masih dominan → 3824.99.99. Penentunya uji lab.",
     "pome-oil": "Pos 23.06 untuk bungkil & residu PADAT ekstraksi minyak. POME oil berupa minyak. Sutartib & Purwana (2025): dominan minyak → 1511.10, dominan ALB → 3823.19 (KUMHS 3(b)/3(c)).",
     "sbe-oil": "Pos 15.18 untuk minyak yang dimodifikasi kimia (dioksidasi, dipolimerisasi, dll.) atau campuran tak dapat dimakan dari minyak yang berbeda. Minyak sawit hasil ekstraksi SBE yang tidak dimodifikasi tetap 15.11, atau 38.23 bila dominan ALB.",
     "oleic-acid": "Asam oleat adalah asam TAK JENUH → pos 29.16 (subpos 2916.15), bukan 29.15 yang khusus asam jenuh. Mutu industri → 3823.12.",

@@ -1,5 +1,5 @@
 /*
- * DATA TAMBAHAN — produk turunan & proses lanjutan
+ * DATA TAMBAHAN: produk turunan & proses lanjutan
  * ------------------------------------------------------------
  * Dimuat setelah data-proses.js. Format produk sama dengan data-turunan.js
  * (n, a, k, g, s, an, w, u, pr, hs, hn, b, cf, pm, cm, why, dk, dc).
@@ -8,7 +8,7 @@
 (function () {
   const D = window.FAME_DATA;
   const AOCS = "Lai, Tan & Akoh (eds.), Palm Oil: Production, Processing, Characterization, and Uses (AOCS Press, 2012)";
-  const NT = "— (tidak tercantum)";
+  const NT = "– (tidak tercantum)";
 
   /* ================= PRODUK BARU ================= */
   const NEW = {
@@ -21,10 +21,10 @@
       b: "KUMHS 1 & 6. EN subpos 1507.10 (dipakai sebagai analogi untuk minyak nabati lain): minyak yang hanya di-degumming tetap tergolong 'kasar'. Pemucatan tidak disebut sebagai perlakuan yang masih 'kasar'.", cf: "sedang",
       pm: NT, cm: "na", dk: [], dc: ["1511.90.20", "1511.10.00"] },
     npo: { n: "Minyak Sawit Netral (NPO / NBDPO)", a: "Neutralised Palm Oil · Neutralised Bleached Deodorised Palm Oil", k: "antara", g: "rafinasi", s: "NPO / NBDPO",
-      an: "Minyak yang ALB-nya 'disabunkan' dengan soda lalu dibuang — jalur rafinasi kimia.",
+      an: "Minyak yang ALB-nya 'disabunkan' dengan soda lalu dibuang: jalur rafinasi kimia.",
       w: "Hasil rafinasi KIMIA: ALB dinetralkan NaOH dan dipisah sebagai soap stock, lalu minyak netral (NPO) dicuci, dipucatkan, dan dideodorisasi pada suhu lebih rendah → NBDPO. Mutu akhirnya setara RBDPO.",
       u: "Minyak goreng & bahan pangan bila CPO bermutu khusus atau pembeli meminta rafinasi kimia; bahan lemak bayi (suhu deodorisasi lebih rendah → 3-MCPD/GE lebih rendah).", pr: "neutral",
-      hs: "1511.90.20", hn: "Minyak sawit yang dimurnikan (cara kimia atau fisik tidak membedakan pos).", b: "KUMHS 1 & 6 — teks pos 15.11 'dimurnikan maupun tidak, tetapi tidak dimodifikasi secara kimia'. Netralisasi hanya membuang ALB; trigliseridanya tidak diubah.", cf: "tinggi",
+      hs: "1511.90.20", hn: "Minyak sawit yang dimurnikan (cara kimia atau fisik tidak membedakan pos).", b: "KUMHS 1 & 6: teks pos 15.11 'dimurnikan maupun tidak, tetapi tidak dimodifikasi secara kimia'. Netralisasi hanya membuang ALB; trigliseridanya tidak diubah.", cf: "tinggi",
       pm: NT, cm: "na", dk: ["1511.90.20"] },
 
     /* ---------- INTI ---------- */
@@ -32,7 +32,7 @@
       an: "Ampas inti sawit yang minyaknya sudah 'dicuci habis' dengan pelarut.",
       w: "Bungkil hasil ekstraksi heksana atas PKE atau inti yang sudah dipres. Sisa minyak tinggal ±1–2% (PKE expeller ±8–10%), protein sedikit lebih tinggi.",
       u: "Pakan ternak (ruminansia, unggas dalam porsi terbatas), bahan bakar biomassa.", pr: "kernel",
-      hs: "2306.60 (8 digit: cek BTKI)", hn: "Bungkil & residu PADAT ekstraksi minyak inti sawit — sama dengan PKE; cara ekstraksi tidak mengubah pos.", b: "KUMHS 1 & 6 — teks pos 23.06; EN 23.06 mencakup bungkil hasil pengempaan, ekstraksi pelarut, atau sentrifugasi.", cf: "tinggi",
+      hs: "2306.60 (8 digit: cek BTKI)", hn: "Bungkil & residu PADAT ekstraksi minyak inti sawit, sama dengan PKE; cara ekstraksi tidak mengubah pos.", b: "KUMHS 1 & 6: teks pos 23.06; EN 23.06 mencakup bungkil hasil pengempaan, ekstraksi pelarut, atau sentrifugasi.", cf: "tinggi",
       pm: "ex 2306.60.10 (PKE/PKM)", cm: "sama", dk: ["2306.60"] },
 
     /* ---------- PANGAN ---------- */
@@ -49,11 +49,11 @@
       w: "Biasanya olein + stearin sawit (atau RBDPO) dengan titik leleh ±33–40 °C, sering ditambah antioksidan (TBHQ) dan antibusa. Stabil terhadap oksidasi karena lemak jenuh tinggi.",
       u: "Penggorengan mi instan, keripik, makanan ringan, restoran cepat saji.", pr: "blend",
       hs: "1511.90.3x / 1511.90.20 · 1517.90.90", hn: "Bila hanya campuran fraksi minyak sawit (olein + stearin) → tetap 1511.90 (fraksi minyak yang SAMA). Bila dicampur minyak lain/lemak terhidrogenasi → 1517.90.",
-      b: "Teks pos 15.17 hanya menyebut campuran 'fraksi lemak/minyak yang BERBEDA'. Bahan tambahan sedikit (antioksidan) tidak mengubah karakter minyak — KUMHS 3(b).", cf: "sedang",
-      pm: "ex 1517.90.90 (Functional Fats: Frying Fat)", cm: "beda", why: "Lemak goreng berbasis sawit umumnya hanya campuran olein + stearin sawit. Menurut teks pos 15.17, campuran fraksi dari minyak yang SAMA tidak masuk 15.17 — tetap 1511.90.",
+      b: "Teks pos 15.17 hanya menyebut campuran 'fraksi lemak/minyak yang BERBEDA'. Bahan tambahan sedikit (antioksidan) tidak mengubah karakter minyak, KUMHS 3(b).", cf: "sedang",
+      pm: "ex 1517.90.90 (Functional Fats: Frying Fat)", cm: "beda", why: "Lemak goreng berbasis sawit umumnya hanya campuran olein + stearin sawit. Menurut teks pos 15.17, campuran fraksi dari minyak yang SAMA tidak masuk 15.17: tetap 1511.90.",
       dk: [], dc: ["1511.90.20", "1517.90.90"] },
     "coating-fat": { n: "Lemak Coating, Filling & Es Krim (berbasis inti sawit)", a: "Lauric coating fat, filling fat, ice cream fat", k: "utama", g: "pangan", s: "Lemak coating",
-      an: "Lemak yang keras-renyah di suhu ruang tetapi langsung lumer di mulut — rahasia lapisan cokelat es krim.",
+      an: "Lemak yang keras-renyah di suhu ruang tetapi langsung lumer di mulut, rahasia lapisan cokelat es krim.",
       w: "Lemak laurik (PKO, PK stearin, terhidrogenasi/IE) atau campurannya dengan kurva leleh curam (titik leleh ±30–37 °C). Untuk lapisan cokelat, isian wafer/biskuit, es krim, dan whipping cream nabati.",
       u: "Coating cokelat compound, isian biskuit & wafer, es krim nabati (frozen dessert), krim kocok.", pr: "blend",
       hs: "1517.90.90 · 1516.20.35 / .47 · 1513.29.91", hn: "Campuran beberapa lemak (mis. PK stearin + PKO terhidrogenasi) → 1517.90. Satu lemak terhidrogenasi saja → 1516.20. Satu fraksi inti sawit tanpa modifikasi → 1513.29.",
@@ -64,7 +64,7 @@
       an: "Lemak sawit 'ditata ulang' supaya susunannya meniru lemak ASI.",
       w: "Trigliserida dengan asam palmitat di posisi tengah (sn-2) dan asam oleat di kedua ujung, seperti lemak air susu ibu. Dibuat dari stearin sawit kaya tripalmitin + asam oleat dengan lipase spesifik posisi 1,3 (asidolisis enzimatis), lalu dimurnikan.",
       u: "Susu formula bayi (penyerapan lemak & kalsium lebih baik, feses lebih lunak).", pr: "interest",
-      hs: "1516.20 (ex 1516.20.54 — cek BTKI)", hn: "Lemak yang diinteresterifikasi/re-esterifikasi secara enzimatis → 1516.20.", b: "EN 15.16: lemak yang diinteresterifikasi atau direesterifikasi, dimurnikan maupun tidak, tetapi tidak diolah lebih lanjut.", cf: "tinggi",
+      hs: "1516.20 (ex 1516.20.54, cek BTKI)", hn: "Lemak yang diinteresterifikasi/re-esterifikasi secara enzimatis → 1516.20.", b: "EN 15.16: lemak yang diinteresterifikasi atau direesterifikasi, dimurnikan maupun tidak, tetapi tidak diolah lebih lanjut.", cf: "tinggi",
       pm: "ex 1516.20.54 (Inter-esterified Oil and Fats)", cm: "sama", dk: ["1516.20"] },
     "filled-milk": { n: "Susu Bubuk Berlemak Nabati (Fat-Filled Milk Powder)", a: "Fat-filled milk powder (FFMP)", k: "utama", g: "pangan", s: "Susu berlemak nabati",
       an: "Susu skim yang lemak susunya diganti minyak sawit, lalu dikeringkan.",
@@ -73,25 +73,25 @@
       hs: "1901.90", hn: "Olahan pangan dari produk susu yang lemak susunya diganti lemak lain.", b: "EN 04.02 & 19.01: susu yang lemak susunya diganti lemak nabati bukan lagi produk Bab 4 → olahan pangan 19.01.", cf: "sedang",
       pm: NT, cm: "na", dk: ["1901.90"] },
     "compound-choc": { n: "Cokelat Compound", a: "Compound chocolate / compound coating", k: "utama", g: "pangan", s: "Cokelat compound",
-      an: "'Cokelat' yang lemak kakaonya diganti lemak inti sawit — tidak perlu tempering.",
+      an: "'Cokelat' yang lemak kakaonya diganti lemak inti sawit, tidak perlu tempering.",
       w: "Campuran CBS/CBR, bubuk kakao, gula, susu bubuk, dan emulsifier (lesitin) yang digiling halus lalu di-conching. Tidak perlu tempering seperti cokelat asli, sehingga cocok untuk pelapis industri.",
       u: "Pelapis biskuit, wafer, es krim, kue; cokelat batangan ekonomis.", pr: "formula",
-      hs: "1806.20 / 1806.90", hn: "Olahan pangan mengandung kakao. Curah > 2 kg (blok, cair) → 1806.20; batangan/eceran → 1806.3x/1806.90.", b: "Teks pos 18.06 & EN 18.06: cokelat dan olahan pangan lain yang mengandung kakao — termasuk yang lemak kakaonya diganti lemak lain.", cf: "tinggi",
+      hs: "1806.20 / 1806.90", hn: "Olahan pangan mengandung kakao. Curah > 2 kg (blok, cair) → 1806.20; batangan/eceran → 1806.3x/1806.90.", b: "Teks pos 18.06 & EN 18.06: cokelat dan olahan pangan lain yang mengandung kakao, termasuk yang lemak kakaonya diganti lemak lain.", cf: "tinggi",
       pm: NT, cm: "na", dk: ["1806.20", "1806.90"] },
 
     /* ---------- OLEOKIMIA DASAR ---------- */
     "myristic-acid": { n: "Asam Miristat (C14)", a: "Myristic acid · tetradecanoic acid", k: "utama", g: "oleo", s: "Asam miristat",
-      an: "Asam lemak 'tengah' dari minyak inti sawit — sumber busa lembut di sabun & sampo.",
+      an: "Asam lemak 'tengah' dari minyak inti sawit: sumber busa lembut di sabun & sampo.",
       w: "Fraksi C14 hasil fraksinasi asam lemak inti sawit (PKO mengandung ±15–17% C14). Dijual murni ≥ 95–99%.",
       u: "Sabun & pembersih wajah, IPM (isopropil miristat), kosmetik, perisa.", pr: "fadist",
       hs: "2915.90 / 3823.19.90", hn: "Kemurnian ≥ 90% (berat kering) → asam monokarboksilat jenuh lain 2915.90. Di bawah itu → asam lemak industri 3823.19.90.",
       b: "EN 38.23: asam lemak dengan kemurnian ≥ 90% dikecualikan dari 38.23 → Bab 29. Teks subpos 2915.90.", cf: "tinggi",
       pm: "ex 2915.90.20 (Lauric-based Fatty Acid)", cm: "sama", dk: [], dc: ["2915.90", "3823.19.90"] },
     ech: { n: "Epiklorohidrin Bio (dari Gliserin)", a: "Bio-epichlorohydrin · 1-kloro-2,3-epoksipropana", k: "utama", g: "oleo", s: "Epiklorohidrin",
-      an: "Gliserin diubah menjadi bahan baku resin epoksi — dulu hanya dibuat dari propilena minyak bumi.",
+      an: "Gliserin diubah menjadi bahan baku resin epoksi, dulu hanya dibuat dari propilena minyak bumi.",
       w: "Dibuat dengan proses GTE (glycerol-to-epichlorohydrin): gliserin + HCl → diklorohidrin, lalu ditutup cincinnya dengan NaOH. Secara kimia identik dengan epiklorohidrin fosil.",
       u: "Resin epoksi (cat, perekat, komposit), resin penukar ion, bahan kimia kertas.", pr: "glyderiv",
-      hs: "2910.30", hn: "Senyawa tunggal yang tersebut namanya di subpos.", b: "KUMHS 1 & 6 — teks subpos 2910.30 '1-kloro-2,3-epoksipropana (epiklorohidrin)'; asal bahan tidak berpengaruh.", cf: "tinggi",
+      hs: "2910.30", hn: "Senyawa tunggal yang tersebut namanya di subpos.", b: "KUMHS 1 & 6: teks subpos 2910.30 '1-kloro-2,3-epoksipropana (epiklorohidrin)'; asal bahan tidak berpengaruh.", cf: "tinggi",
       pm: NT, cm: "na", why: "Tidak tercantum; Permenperin hanya punya kelompok umum 'Bio Fine Chemical' (ex 3824.99.99), padahal epiklorohidrin adalah senyawa tunggal Bab 29.", dk: ["2910.30"] },
     "bio-pg": { n: "Propilena Glikol Bio (1,2-Propanadiol)", a: "Bio-propylene glycol · MPG", k: "utama", g: "oleo", s: "Propilena glikol",
       an: "Gliserin 'dilepas' satu oksigennya dengan hidrogen → cairan pelarut serbaguna.",
@@ -114,7 +114,7 @@
       hs: "2917.13 · 2915.90", hn: "Asam azelat, garam & esternya → 2917.13. Asam pelargonat → 2915.90.", b: "Teks subpos 2917.13 (asam azelat, asam sebasat, garam & esternya); Catatan 1 Bab 29.", cf: "tinggi",
       pm: NT, cm: "na", dk: ["2917.13"], dc: ["2915.90"] },
     sles: { n: "SLES (Natrium Lauril Eter Sulfat)", a: "Sodium laureth sulfate · AES", k: "utama", g: "turunan", s: "SLES",
-      an: "SLS yang 'dilembutkan' dengan rantai etilena oksida — busa melimpah tapi lebih ramah kulit.",
+      an: "SLS yang 'dilembutkan' dengan rantai etilena oksida: busa melimpah tapi lebih ramah kulit.",
       w: "Alkohol lemak C12–14 dietoksilasi (2–3 mol EO) lalu disulfasi SO₃ dan dinetralkan NaOH. Dijual sebagai pasta ±70% atau larutan ±28%.",
       u: "Sampo, sabun cair, sabun cuci piring, deterjen cair.", pr: "surfak",
       hs: "3402.39", hn: "Zat aktif permukaan organik anionik selain LAS.", b: "Catatan 3 Bab 34 (definisi zat aktif permukaan); teks subpos 3402.39 (HS 2022: 3402.31 khusus LAS).", cf: "tinggi",
@@ -134,18 +134,18 @@
     capb: { n: "Betain Amfoterik (CAPB / LAPB)", a: "Cocamidopropyl / lauramidopropyl betaine", k: "utama", g: "turunan", s: "Betain (CAPB)",
       an: "Surfaktan 'dua muatan' yang menenangkan iritasi dari surfaktan lain.",
       w: "Asam laurat/asam lemak inti sawit + DMAPA → amidoamina, lalu direaksikan dengan natrium monokloroasetat → betain. Dijual sebagai larutan ±30%.",
-      u: "Sampo, sabun mandi cair, pasta gigi — sebagai surfaktan sekunder pengental & pelembut.", pr: "amina",
+      u: "Sampo, sabun mandi cair, pasta gigi, sebagai surfaktan sekunder pengental & pelembut.", pr: "amina",
       hs: "3402.49", hn: "Zat aktif permukaan organik lain (amfoterik).", b: "Catatan 3 Bab 34; teks subpos 3402.49.", cf: "tinggi",
       pm: "3402.49.90 (Biosurfactant)", cm: "sama", dk: ["3402.49"] },
     sorbitan: { n: "Ester Sorbitan & Polisorbat (Span / Tween)", a: "Sorbitan monostearate/oleate · polysorbate 60/80", k: "utama", g: "turunan", s: "Span / Tween",
-      an: "Pengemulsi 'pasangan': Span suka minyak, Tween suka air — dicampur agar emulsi stabil.",
+      an: "Pengemulsi 'pasangan': Span suka minyak, Tween suka air, dicampur agar emulsi stabil.",
       w: "Asam lemak (stearat, oleat, laurat) diesterifikasi dengan sorbitol → ester sorbitan (Span). Bila dietoksilasi lagi → polisorbat (Tween).",
       u: "Emulsifier pangan (es krim, roti), kosmetik, farmasi, agrokimia.", pr: "ester",
       hs: "3402.42 / 3824.99.99", hn: "Bila memenuhi uji zat aktif permukaan Catatan 3 Bab 34 (umumnya Tween) → non-ionik 3402.42. Span yang sangat lipofilik bisa tidak lolos uji → 3824.99.",
       b: "Catatan 3 Bab 34 menetapkan uji: larutan 0,5% pada 20 °C harus membentuk larutan/emulsi stabil dan menurunkan tegangan permukaan air hingga ≤ 4,5 × 10⁻² N/m.", cf: "uji",
       pm: NT, cm: "na", dk: [], dc: ["3402.42", "3824.99.99"] },
     "metallic-soap": { n: "Sabun Logam (Kalsium, Seng, Magnesium Stearat)", a: "Metallic stearates", k: "utama", g: "turunan", s: "Sabun logam",
-      an: "'Sabun' yang tidak berbusa dan tidak larut air — dipakai sebagai pelicin bubuk.",
+      an: "'Sabun' yang tidak berbusa dan tidak larut air, dipakai sebagai pelicin bubuk.",
       w: "Garam asam stearat/palmitat dengan logam selain natrium/kalium (Ca, Zn, Mg, Al). Berupa bubuk putih halus, licin, tidak larut air.",
       u: "Pelumas & penstabil PVC, pelepas cetakan karet, pelicin tablet farmasi, aditif kosmetik bedak, kedap air beton.", pr: "logam",
       hs: "2915.70.30 / 3824.99.99", hn: "Dari asam stearat/palmitat murni (≥ 90%) → garam asam palmitat/stearat 2915.70. Dari campuran asam lemak teknis → produk kimia 3824.99. BUKAN sabun 34.01.",
@@ -154,7 +154,7 @@
     "bypass-fat": { n: "Lemak Bypass Rumen (Kalsium Sabun Sawit / Prill Palmitat)", a: "Rumen bypass fat · calcium salts of palm fatty acids (CSPFA)", k: "utama", g: "turunan", s: "Lemak bypass",
       an: "Lemak 'berbaju besi' yang lolos dari perut pertama sapi lalu dicerna di usus.",
       w: "Dua jenis: (1) sabun kalsium dari PFAD (lemak ±82–85%, Ca ±8–9%); (2) prill asam palmitat atau lemak terhidrogenasi (C16 tinggi, titik leleh ±58–62 °C). Tidak larut di rumen sehingga tidak mengganggu bakteri pencerna serat.",
-      u: "Pakan sapi perah & potong — menaikkan energi, produksi & lemak susu.", pr: "logam",
+      u: "Pakan sapi perah & potong: menaikkan energi, produksi & lemak susu.", pr: "logam",
       hs: "2309.90 / 3824.99.99 / 3823.19.90", hn: "Diformulasikan & dikemas khusus pakan (mis. ditambah vitamin/mineral) → olahan pakan 2309.90. Sabun kalsium asam lemak tanpa tambahan → produk kimia 3824.99. Prill asam lemak/asam palmitat → 3823.1x atau 2915.70 bila ≥ 90%.",
       b: "EN 23.09 (olahan untuk makanan hewan); EN 34.01 (sabun logam non-alkali dikecualikan); Catatan 1(e) Bab 15 (asam lemak keluar dari Bab 15).", cf: "uji",
       pm: NT, cm: "na", dk: [], dc: ["2309.90", "3824.99.99", "3823.19.90"] },
@@ -168,7 +168,7 @@
       an: "Lilin yang dibuat dari stearin sawit terhidrogenasi, bukan parafin minyak bumi.",
       w: "Stearin/lilin sawit (palm wax) dicampur aditif, dilelehkan, lalu dicetak atau dituang ke wadah dengan sumbu. Membentuk kristal 'feathering' yang khas.",
       u: "Lilin hias, aromaterapi, keagamaan, penerangan darurat.", pr: "formula",
-      hs: "3406.00", hn: "Lilin batang, lilin kecil dan sejenisnya.", b: "Teks pos 34.06 — barang jadi (lilin bersumbu), bahan bakunya tidak berpengaruh.", cf: "tinggi",
+      hs: "3406.00", hn: "Lilin batang, lilin kecil dan sejenisnya.", b: "Teks pos 34.06: barang jadi (lilin bersumbu), bahan bakunya tidak berpengaruh.", cf: "tinggi",
       pm: NT, cm: "na", dk: ["3406.00"] },
     "liquid-soap": { n: "Sabun Mandi Cair & Sampo", a: "Liquid soap, body wash, shampoo", k: "utama", g: "turunan", s: "Sabun cair",
       an: "Campuran surfaktan sawit + pelembut + pewangi dalam botol.",
@@ -194,7 +194,7 @@
       an: "Alkohol bahan bakar dari 'gula' yang terkunci di serat tankos.",
       w: "Glukosa (dan xilosa) hasil hidrolisis selulosa tankos difermentasi ragi menjadi etanol, lalu didistilasi dan didehidrasi menjadi etanol bahan bakar ≥ 99,5%.",
       u: "Campuran bensin (E5–E10), pelarut, bahan kimia (etilena bio).", pr: "lignosel",
-      hs: "2207.10 / 2207.20", hn: "Etanol tidak didenaturasi ≥ 80% vol → 2207.10. Didenaturasi (umum untuk bahan bakar) → 2207.20.", b: "Teks pos 22.07 — etanol diklasifikasikan menurut kadar & denaturasi, bukan asal bahan bakunya.", cf: "tinggi",
+      hs: "2207.10 / 2207.20", hn: "Etanol tidak didenaturasi ≥ 80% vol → 2207.10. Didenaturasi (umum untuk bahan bakar) → 2207.20.", b: "Teks pos 22.07: etanol diklasifikasikan menurut kadar & denaturasi, bukan asal bahan bakunya.", cf: "tinggi",
       pm: NT, cm: "na", dk: ["2207.10", "2207.20"] },
 
     /* ---------- BIOMASSA ---------- */
@@ -203,7 +203,7 @@
       w: "Batang setinggi ±10–15 m dari peremajaan kebun. Bagian luar lebih padat, bagian dalam lunak & sangat basah (kadar air dapat > 300% basis kering), kaya pati dan nira.",
       u: "Kayu lapis, papan, mebel, MDF, nira/gula & etanol, kompos/mulsa di kebun.", pr: "kayu",
       hs: "4403.99 / 1404.90 (uji)", hn: "Batang utuh/gelondong → praktik umum 'kayu bulat' 4403.99. Cacahan/serpih untuk energi/kompos → bisa diperlakukan sebagai produk nabati lain 1404.90. Belum ada keputusan WCO khusus batang sawit.",
-      b: "EN Bab 44 (kayu & bahan berkayu); EN 14.04 (produk nabati tidak dirinci di tempat lain). Batang sawit adalah monokotil — bukan kayu sejati secara botani.", cf: "uji",
+      b: "EN Bab 44 (kayu & bahan berkayu); EN 14.04 (produk nabati tidak dirinci di tempat lain). Batang sawit adalah monokotil, bukan kayu sejati secara botani.", cf: "uji",
       pm: NT, cm: "na", dk: [], dc: ["4403.99", "1404.90"] },
     "palm-plywood": { n: "Kayu Lapis & Panel Batang Sawit", a: "Oil palm plywood · OPT veneer · laminated lumber", k: "utama", g: "biomassa", s: "Kayu lapis sawit",
       an: "Lembaran tipis batang sawit yang direkatkan berlapis seperti kayu lapis biasa.",
@@ -215,10 +215,10 @@
       an: "Serat tankos/batang 'dilem' dan dipres menjadi papan seperti MDF kayu.",
       w: "Serat tandan kosong, pelepah, atau batang dimasak uap, digiling menjadi serat (atau dicacah menjadi partikel), dicampur resin, lalu dikempa panas.",
       u: "Mebel, panel dinding, pintu, lantai.", pr: "kayu",
-      hs: "4411 / 4410", hn: "Papan serat → 44.11; papan partikel → 44.10. Kedua pos tegas mencakup 'bahan berkayu lainnya' — serat sawit termasuk.", b: "Teks pos 44.10 & 44.11 ('dari kayu atau bahan berkayu lainnya').", cf: "tinggi",
+      hs: "4411 / 4410", hn: "Papan serat → 44.11; papan partikel → 44.10. Kedua pos tegas mencakup 'bahan berkayu lainnya': serat sawit termasuk.", b: "Teks pos 44.10 & 44.11 ('dari kayu atau bahan berkayu lainnya').", cf: "tinggi",
       pm: NT, cm: "na", dk: ["4411", "4410"] },
     "efb-pulp": { n: "Pulp Tandan Kosong", a: "EFB pulp · non-wood pulp", k: "utama", g: "biomassa", s: "Pulp tankos",
-      an: "Serat tankos 'dimasak' sampai tinggal selulosanya — bahan kertas & kemasan cetak.",
+      an: "Serat tankos 'dimasak' sampai tinggal selulosanya: bahan kertas & kemasan cetak.",
       w: "Serat tankos dimasak dengan soda/kraft untuk melarutkan lignin, dicuci, dan (opsional) diputihkan. Seratnya pendek, cocok untuk kertas tulis & kemasan cetak (molded pulp).",
       u: "Kertas, karton, kemasan cetak (wadah telur, nampan), bahan MCC.", pr: "lignosel",
       hs: "4706.92 / 4706.93", hn: "Pulp dari bahan berserat selulosa lain (bukan kayu): proses kimia → 4706.92; kombinasi mekanis-kimia → 4706.93.", b: "Teks pos 47.06 (pulp dari serat kertas daur ulang atau bahan berserat selulosa lainnya).", cf: "tinggi",
@@ -253,10 +253,10 @@
       w: "Biomassa sawit dikeringkan (kadar air ≤ 10–12%), digiling, lalu dipres menjadi pelet berdiameter ±6–8 mm. Kadar kalium/klorin tinggi sehingga mutu bakarnya di bawah pelet kayu.",
       u: "Bahan bakar boiler & PLTU (co-firing), ekspor ke Jepang/Korea.", pr: "biomassa",
       hs: "ex 1404.90 (praktik) / 4401.39 (uji)", hn: "Pelet KAYU masuk 4401.31. Pelet dari bahan nabati bukan kayu umumnya diperlakukan sebagai produk nabati lain 1404.90. Sebagian importir memakai 4401.39.",
-      b: "Teks subpos 4401.31 (pelet kayu); EN 14.04; Permenperin mendefinisikan cangkang 'belum diproses menjadi pelet' — pelet diperlakukan berbeda.", cf: "uji",
+      b: "Teks subpos 4401.31 (pelet kayu); EN 14.04; Permenperin mendefinisikan cangkang 'belum diproses menjadi pelet': pelet diperlakukan berbeda.", cf: "uji",
       pm: NT, cm: "na", dk: [], dc: ["1404.90"] },
     "bunch-ash": { n: "Abu Tandan & Abu Boiler", a: "Bunch ash · boiler ash", k: "residu", g: "biomassa", s: "Abu tandan",
-      an: "Abu sisa pembakaran tankos/serat — kaya kalium seperti pupuk KCl alami.",
+      an: "Abu sisa pembakaran tankos/serat, kaya kalium seperti pupuk KCl alami.",
       w: "Abu dari insinerator tankos atau boiler PKS. Kaya K₂O (abu tandan bisa ±30–40%) dan bersifat basa.",
       u: "Pupuk kalium & pengapuran di kebun, bahan semen/beton.", pr: "biomassa",
       hs: "2621.90", hn: "Terak & abu lainnya.", b: "Teks pos 26.21 (terak & abu lain, termasuk abu rumput laut). Pos 31.04 hanya mencakup pupuk kalium yang dirinci.", cf: "sedang",
@@ -274,7 +274,7 @@
   Object.entries(NEW).forEach(([id, x]) => {
     D.items[id] = {
       name: x.n, alias: x.a, cat: x.k, cluster: x.g, short: x.s, analogy: x.an, what: x.w, use: x.u, proc: x.pr,
-      hs: x.hs, hsNote: x.hn, basis: x.b, conf: x.cf, perm: x.pm || "—", cmp: x.cm || "na", why: x.why, dk: x.dk || [], dc: x.dc || []
+      hs: x.hs, hsNote: x.hn, basis: x.b, conf: x.cf, perm: x.pm || "–", cmp: x.cm || "na", why: x.why, dk: x.dk || [], dc: x.dc || []
     };
   });
   // penyesuaian produk lama
@@ -344,7 +344,7 @@
   D.processes.surfak.steps = ["Reaktor film jatuh SO₃ (MES, SLS)", "Netralisasi NaOH", "Etoksilasi (EO, katalis basa)", "Sulfasi etoksilat → SLES", "Glikosidasi alkohol lemak + glukosa → APG"];
   D.processes.biomassa.outs = D.processes.biomassa.outs.filter((x) => !["glucose", "xylose", "lignin"].includes(x));
   D.processes.biomassa.name = "Karbonisasi, Pembakaran, Pelet & Kompos";
-  D.processes.biomassa.what = "Cangkang dikarbonisasi (pirolisis tanpa udara) menjadi arang, lalu diaktivasi uap menjadi karbon aktif. Tankos & serat dicacah lalu dikompos (dengan limbah cair POME), dipirolisis menjadi biochar, dipadatkan menjadi pelet, atau dibakar di boiler/insinerator — abunya kaya kalium.";
+  D.processes.biomassa.what = "Cangkang dikarbonisasi (pirolisis tanpa udara) menjadi arang, lalu diaktivasi uap menjadi karbon aktif. Tankos & serat dicacah lalu dikompos (dengan limbah cair POME), dipirolisis menjadi biochar, dipadatkan menjadi pelet, atau dibakar di boiler/insinerator, abunya kaya kalium.";
   D.processes.biomassa.steps = ["Pencacahan & pengeringan", "Karbonisasi (±400–600 °C) → arang / biochar", "Aktivasi uap (±800–1.000 °C) → karbon aktif", "Pemadatan → pelet", "Pengomposan tankos + POME", "Pembakaran → energi + abu"];
   D.processes.fito.what += " Fenolik sawit diambil dari cairan vegetasi (air rebusan buah) PKS dengan membran dan evaporasi.";
   D.processes.fadist.what = D.processes.fadist.what.replace("pitch asam lemak. lalu difraksinasi", "pitch asam lemak. Distilat lalu difraksinasi");
@@ -395,13 +395,13 @@
 
   /* ================= KAMUS HS: bab & kode baru ================= */
   Object.assign(D.chapters, {
-    "13": { sec: "Bagian II — Produk nabati", short: "Getah & ekstrak nabati" },
-    "18": { sec: "Bagian IV — Olahan pangan", short: "Kakao & olahannya" },
-    "19": { sec: "Bagian IV — Olahan pangan", short: "Olahan serealia & susu" },
-    "22": { sec: "Bagian IV — Olahan pangan", short: "Minuman & etanol" },
-    "26": { sec: "Bagian V — Produk mineral", short: "Bijih, terak & abu" },
-    "33": { sec: "Bagian VI — Produk industri kimia", short: "Kosmetik & wewangian" },
-    "47": { sec: "Bagian X — Pulp & kertas", short: "Pulp" }
+    "13": { sec: "Bagian II: Produk nabati", short: "Getah & ekstrak nabati" },
+    "18": { sec: "Bagian IV: Olahan pangan", short: "Kakao & olahannya" },
+    "19": { sec: "Bagian IV: Olahan pangan", short: "Olahan serealia & susu" },
+    "22": { sec: "Bagian IV: Olahan pangan", short: "Minuman & etanol" },
+    "26": { sec: "Bagian V: Produk mineral", short: "Bijih, terak & abu" },
+    "33": { sec: "Bagian VI: Produk industri kimia", short: "Kosmetik & wewangian" },
+    "47": { sec: "Bagian X: Pulp & kertas", short: "Pulp" }
   });
   const H = D.hsDict;
   const add = {
@@ -437,7 +437,7 @@
     "4411": { desc: "Papan serat dari kayu atau bahan berkayu lainnya (termasuk MDF)" },
     "4412": { desc: "Kayu lapis, panel venir & kayu berlapis sejenis" },
     "47": { desc: "Pulp dari kayu atau bahan berserat selulosa lainnya; kertas bekas" }, "47.06": { desc: "Pulp dari serat kertas daur ulang atau bahan berserat selulosa lainnya" },
-    "4706.92": { desc: "Pulp bahan berserat selulosa lain — kimia" }, "4706.93": { desc: "Pulp bahan berserat selulosa lain — kombinasi mekanis & kimia" },
+    "4706.92": { desc: "Pulp bahan berserat selulosa lain, kimia" }, "4706.93": { desc: "Pulp bahan berserat selulosa lain, kombinasi mekanis & kimia" },
     "1404.90": { desc: "Lain-lain (produk nabati tidak dirinci)" }
   };
   Object.entries(add).forEach(([k, v]) => { if (v && !H[k]) H[k] = Object.assign({ p: [], c: [] }, v); });
@@ -457,7 +457,7 @@
   });
 
   D.sources.push(
-    ["Peraturan Menteri Perindustrian No. 32 Tahun 2024 — Lampiran rincian produk (pembanding)", "https://jdih.kemenperin.go.id/"],
-    ["WCO — Harmonized System Explanatory Notes (EN), edisi 2022 (Bab 13, 15, 18, 19, 23, 29, 33, 34, 38, 39, 44, 47)", "https://www.wcotradetools.org/en/harmonized-system"]
+    ["Peraturan Menteri Perindustrian No. 32 Tahun 2024: Lampiran rincian produk (pembanding)", "https://jdih.kemenperin.go.id/"],
+    ["WCO: Harmonized System Explanatory Notes (EN), edisi 2022 (Bab 13, 15, 18, 19, 23, 29, 33, 34, 38, 39, 44, 47)", "https://www.wcotradetools.org/en/harmonized-system"]
   );
 }());

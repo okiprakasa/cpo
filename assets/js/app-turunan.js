@@ -1,5 +1,5 @@
 /* =========================================================
-   POHON INDUSTRI SAWIT — klaster, bagan otomatis, kartu proses
+   POHON INDUSTRI SAWIT: klaster, bagan otomatis, kartu proses
    ========================================================= */
 (function () {
   const D = window.FAME_DATA;
@@ -209,7 +209,7 @@
       </div>
       <div class="d-analogy">${esc(p.an)}</div>
       <p>${esc(p.what)}</p>
-      ${p.eq ? `<div class="proc-eq">${esc(p.eq)}</div>` : ""}
+      ${p.eq ? `<div class="proc-eq">${esc(p.eq)}</div>` : ""}<div data-procrx="${k}"></div>
       <div class="proc-cols">
         <div><h5>Urutan langkah</h5><ol class="proc-steps">${p.steps.map((s) => `<li>${esc(s)}</li>`).join("")}</ol></div>
         <div><h5>Kondisi khas</h5><ul class="proc-cond">${p.cond.map((s) => `<li>${esc(s)}</li>`).join("")}</ul></div>

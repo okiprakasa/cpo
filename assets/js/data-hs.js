@@ -3,7 +3,7 @@
  * ------------------------------------------------------------
  * hsDict : kamus HS → produk. Kunci = kode (2 digit Bab, 4 digit Pos "xx.xx",
  *          6 digit Subpos "xxxx.xx", 8 digit Pos tarif "xxxx.xx.xx").
- *   desc : uraian ringkas (parafrase bahasa Indonesia — cek teks resmi BTKI 2022)
+ *   desc : uraian ringkas (parafrase bahasa Indonesia, cek teks resmi BTKI 2022)
  *   note : penjelasan awam
  *   ex   : contoh barang lain (di luar situs ini) yang juga masuk kode tsb
  *   p    : produk di situs ini yang MASUK kode ini
@@ -11,13 +11,13 @@
  */
 Object.assign(window.FAME_DATA, {
   chapters: {
-    "12": { sec: "Bagian II — Produk nabati", short: "Biji & buah berminyak" },
-    "15": { sec: "Bagian III — Lemak & minyak", short: "Lemak & minyak" },
-    "23": { sec: "Bagian IV — Olahan pangan & pakan", short: "Residu industri pangan" },
-    "27": { sec: "Bagian V — Produk mineral", short: "Bahan bakar mineral" },
-    "28": { sec: "Bagian VI — Produk industri kimia", short: "Kimia anorganik" },
-    "29": { sec: "Bagian VI — Produk industri kimia", short: "Kimia organik" },
-    "38": { sec: "Bagian VI — Produk industri kimia", short: "Berbagai produk kimia" }
+    "12": { sec: "Bagian II: Produk nabati", short: "Biji & buah berminyak" },
+    "15": { sec: "Bagian III: Lemak & minyak", short: "Lemak & minyak" },
+    "23": { sec: "Bagian IV: Olahan pangan & pakan", short: "Residu industri pangan" },
+    "27": { sec: "Bagian V: Produk mineral", short: "Bahan bakar mineral" },
+    "28": { sec: "Bagian VI: Produk industri kimia", short: "Kimia anorganik" },
+    "29": { sec: "Bagian VI: Produk industri kimia", short: "Kimia organik" },
+    "38": { sec: "Bagian VI: Produk industri kimia", short: "Berbagai produk kimia" }
   },
 
   hsDict: {
@@ -33,21 +33,21 @@ Object.assign(window.FAME_DATA, {
 
     /* ---------- BAB 15 ---------- */
     "15": { desc: "Lemak dan minyak hewani, nabati atau mikroba serta produk pemisahannya; lemak olahan yang dapat dimakan; malam hewani atau nabati",
-      note: "Rumah utama minyak sawit dan fraksinya. Catatan Bab 15 MENGECUALIKAN asam lemak, sabun, dan produk kimia Bagian VI — itu sebabnya asam lemak & metil ester tidak masuk sini." },
+      note: "Rumah utama minyak sawit dan fraksinya. Catatan Bab 15 MENGECUALIKAN asam lemak, sabun, dan produk kimia Bagian VI, itu sebabnya asam lemak & metil ester tidak masuk sini." },
     "15.11": { desc: "Minyak kelapa sawit dan fraksinya, dimurnikan maupun tidak, tetapi tidak dimodifikasi secara kimia",
-      note: "Khusus minyak dari DAGING buah sawit (mesokarp). Mentah, dimurnikan, maupun dipisah-pisah (fraksinasi) tetap di sini — asalkan tidak diubah secara kimia.",
+      note: "Khusus minyak dari DAGING buah sawit (mesokarp). Mentah, dimurnikan, maupun dipisah-pisah (fraksinasi) tetap di sini: asalkan tidak diubah secara kimia.",
       ex: ["Minyak sawit merah", "Super olein", "Palm mid fraction"] },
     "1511.10": { desc: "Minyak kasar", note: "Minyak sawit yang belum dimurnikan." },
     "1511.10.00": { desc: "Minyak kasar (crude palm oil)", note: "CPO, termasuk CPO mutu rendah selama masih didominasi trigliserida.",
       p: ["cpo"], c: ["pome-oil", "sbe-oil"] },
     "1511.90": { desc: "Lain-lain (minyak dimurnikan, fraksi minyak dimurnikan, fraksi minyak kasar)", note: "Semua minyak sawit yang bukan CPO." },
-    "1511.90.20": { desc: "Minyak dimurnikan (refined oil)", note: "RBDPO — CPO yang sudah dihilangkan getah, warna, dan baunya.", p: ["rbdpo"] },
-    "1511.90.3x": { desc: "Fraksi minyak dimurnikan — pos tarif 1511.90.31 s.d. 1511.90.39", note: "Olein (cair) dan stearin (padat) dari RBDPO. Digit ke-8 membedakan fraksi padat/cair, kemasan ≤25 kg, dan spesifikasi — cek BTKI.",
+    "1511.90.20": { desc: "Minyak dimurnikan (refined oil)", note: "RBDPO: CPO yang sudah dihilangkan getah, warna, dan baunya.", p: ["rbdpo"] },
+    "1511.90.3x": { desc: "Fraksi minyak dimurnikan: pos tarif 1511.90.31 s.d. 1511.90.39", note: "Olein (cair) dan stearin (padat) dari RBDPO. Digit ke-8 membedakan fraksi padat/cair, kemasan ≤25 kg, dan spesifikasi, cek BTKI.",
       p: ["olein", "stearin"], ex: ["Minyak goreng sawit kemasan", "Super olein"] },
-    "1511.90.4x": { desc: "Fraksi minyak tidak dimurnikan — pos tarif 1511.90.41 s.d. 1511.90.49", note: "Fraksi dari CPO tanpa pemurnian.", ex: ["Crude palm olein", "Crude palm stearin"] },
+    "1511.90.4x": { desc: "Fraksi minyak tidak dimurnikan, pos tarif 1511.90.41 s.d. 1511.90.49", note: "Fraksi dari CPO tanpa pemurnian.", ex: ["Crude palm olein", "Crude palm stearin"] },
     "15.13": { desc: "Minyak kelapa (kopra), minyak inti sawit atau minyak babassu dan fraksinya, dimurnikan maupun tidak, tetapi tidak dimodifikasi secara kimia",
-      note: "Minyak 'laurat' — dari inti sawit dan kelapa. Terpisah dari 15.11 karena sifatnya berbeda.", ex: ["Minyak kelapa", "RBD palm kernel olein"] },
-    "1513.21": { desc: "Minyak inti sawit atau minyak babassu — minyak kasar" },
+      note: "Minyak 'laurat': dari inti sawit dan kelapa. Terpisah dari 15.11 karena sifatnya berbeda.", ex: ["Minyak kelapa", "RBD palm kernel olein"] },
+    "1513.21": { desc: "Minyak inti sawit atau minyak babassu, minyak kasar" },
     "1513.21.10": { desc: "Minyak inti sawit kasar (CPKO)", note: "Cek uraian digit ke-8 di BTKI.", p: ["cpko"] },
     "15.16": { desc: "Lemak & minyak dan fraksinya yang dihidrogenasi sebagian atau seluruhnya, diinteresterifikasi, direesterifikasi atau dielaidinisasi",
       note: "Minyak yang sudah DIUBAH STRUKTURNYA secara kimia agar lebih padat/stabil.", ex: ["Hydrogenated palm stearin", "Lemak interesterifikasi untuk margarin"] },
@@ -69,14 +69,14 @@ Object.assign(window.FAME_DATA, {
     /* ---------- BAB 23 ---------- */
     "23": { desc: "Residu dan sisa dari industri makanan; makanan hewan olahan", note: "Ampas & sisa padat industri pangan, umumnya untuk pakan." },
     "23.06": { desc: "Bungkil dan residu padat lainnya hasil ekstraksi lemak/minyak nabati atau mikroba (selain pos 23.04 & 23.05)",
-      note: "Kata kuncinya PADAT — ampas setelah minyak diambil. Minyak (cair) tidak masuk sini.", ex: ["Bungkil kopra", "Bungkil biji kapas"] },
+      note: "Kata kuncinya PADAT: ampas setelah minyak diambil. Minyak (cair) tidak masuk sini.", ex: ["Bungkil kopra", "Bungkil biji kapas"] },
     "2306.60": { desc: "Dari biji atau inti kelapa sawit", p: ["pke"] },
 
     /* ---------- BAB 27 ---------- */
     "27": { desc: "Bahan bakar mineral, minyak mineral dan produk distilasinya; bahan mengandung bitumen; malam mineral", note: "Bahan bakar fosil." },
     "27.10": { desc: "Minyak bumi (selain minyak mentah) dan olahan yang mengandung minyak bumi ≥70% berat sebagai unsur utama",
       note: "Solar, bensin, pelumas dari minyak bumi. Solar yang dicampur sedikit biodiesel tetap di sini selama minyak buminya ≥70% berat." },
-    "2710.19": { desc: "Lain-lain — minyak sedang & berat (termasuk solar/minyak diesel) tanpa biodiesel", ex: ["Solar murni (B0)"] },
+    "2710.19": { desc: "Lain-lain: minyak sedang & berat (termasuk solar/minyak diesel) tanpa biodiesel", ex: ["Solar murni (B0)"] },
     "2710.20": { desc: "Minyak bumi ... mengandung biodiesel, selain sisa minyak", note: "Campuran solar + biodiesel dengan minyak bumi ≥70% berat (kira-kira ≤B29).", c: ["blend"] },
 
     /* ---------- BAB 28 ---------- */
@@ -116,7 +116,7 @@ Object.assign(window.FAME_DATA, {
       p: ["fatty-acid"], c: ["fatty-matter", "pome-oil", "sbe-oil", "light-end"] },
     "3823.70": { desc: "Alkohol lemak industri", p: ["fatty-alcohol"] },
     "38.24": { desc: "Pengikat olahan untuk cetakan/inti tuang; produk & olahan kimia dari industri kimia (termasuk campuran produk alami), tidak dirinci di pos lain",
-      note: "Pos 'serba ada' untuk campuran kimia yang tidak punya pos khusus — misalnya campuran metil ester yang bukan bahan bakar." },
+      note: "Pos 'serba ada' untuk campuran kimia yang tidak punya pos khusus, misalnya campuran metil ester yang bukan bahan bakar." },
     "3824.99": { desc: "Lain-lain" },
     "3824.99.99": { desc: "Lain-lain", note: "Campuran metil ester oleokimia; light end/heavy end yang dominan metil ester.",
       p: ["me-oleo"], c: ["light-end", "heavy-end", "fatty-matter"] },
@@ -210,17 +210,17 @@ Object.assign(window.FAME_DATA, {
   dtree: {
     questions: [
       { id: "q1", q: "Apakah berupa ampas/bungkil PADAT sisa pengepresan biji atau inti?", hint: "Contoh: bungkil inti sawit (PKE).",
-        yes: { code: "23.06", label: "Pos 23.06 — bungkil & residu padat" } },
+        yes: { code: "23.06", label: "Pos 23.06: bungkil & residu padat" } },
       { id: "q2", q: "Apakah biodiesel (metil ester spesifikasi bahan bakar), atau campurannya dengan solar yang minyak buminya < 70% berat?", hint: "Jika minyak bumi ≥ 70% berat → pos 27.10.",
-        yes: { code: "38.26", label: "Pos 38.26 — biodiesel" } },
-      { id: "q3", q: "Apakah senyawa tunggal dengan kemurnian tinggi?", hint: "Metanol; gliserol ≥95%; asam lemak ≥90% (oleat ≥85%); alkohol lemak ≥90% — dihitung atas berat kering.",
-        yes: { code: "29", label: "Bab 29 — 29.05 / 29.15 / 29.16" } },
+        yes: { code: "38.26", label: "Pos 38.26: biodiesel" } },
+      { id: "q3", q: "Apakah senyawa tunggal dengan kemurnian tinggi?", hint: "Metanol; gliserol ≥95%; asam lemak ≥90% (oleat ≥85%); alkohol lemak ≥90%: dihitung atas berat kering.",
+        yes: { code: "29", label: "Bab 29–29.05 / 29.15 / 29.16" } },
       { id: "q4", q: "Apakah gliserol kasar, air gliserin, atau lindi gliserin?", hint: "Gliserin kasar ±80% dari pabrik biodiesel.",
-        yes: { code: "15.20", label: "Pos 15.20 — gliserol kasar" } },
+        yes: { code: "15.20", label: "Pos 15.20: gliserol kasar" } },
       { id: "q5", q: "Apakah residu yang disebut tegas di Catatan Bab 15?", hint: "Soap-stock, oil foots & dregs, stearin pitch, glycerol pitch.",
-        yes: { code: "15.22", label: "Pos 15.22 — residu zat lemak" } },
+        yes: { code: "15.22", label: "Pos 15.22: residu zat lemak" } },
       { id: "q6", q: "Apakah minyak yang dimodifikasi kimia?", hint: "Dihidrogenasi, diinteresterifikasi, dioksidasi/ditiup, dipolimerisasi.",
-        yes: { code: "15.16", label: "Pos 15.16 / 15.18 — minyak dimodifikasi" } }
+        yes: { code: "15.16", label: "Pos 15.16 / 15.18: minyak dimodifikasi" } }
     ],
     final: {
       id: "q7", q: "Bahan campuran: komponen apa yang DOMINAN menurut uji lab?", hint: "KUMHS 3(b) karakter utama; bila seimbang, 3(c) pos dengan nomor terakhir.",
