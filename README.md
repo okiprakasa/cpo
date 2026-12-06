@@ -54,6 +54,7 @@ assets/js/istilah.js       ← kartu istilah melayang bertingkat
 assets/js/mindmap.js       ← peta pikiran
 assets/js/data-hsalasan.js ← kajian HS: penelusuran Bab → pos → subpos → pos tarif, alasan per pos, kenapa bukan pos lain, cabang kondisi
 assets/js/molekul3d.js     ← penampil molekul 3D (28 molekul, bisa dibandingkan berdampingan), tanpa pustaka luar
+assets/js/polarumus.js     ← kalkulator pola rumus: dari kode Cn:d ke rumus, massa molar, angka penyabunan dan yodium
 assets/js/ilustrasi.js     ← ilustrasi kimia, ikatan, struktur Lewis, alur pabrik, kode HS, KUMHS, neraca & campuran; katalog reaksi bergambar
 assets/js/kuis.js          ← soal "Cek pemahaman" di akhir bab
 assets/js/kalkulator.js    ← kalkulator rantai produk: dari bahan ke produk dan sebaliknya, dengan kisaran rendemen
