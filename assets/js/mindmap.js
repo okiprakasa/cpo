@@ -52,7 +52,7 @@
         { label: "Cara membaca & memilih", children: [G("Bab, Pos, Subpos & Pos tarif", "Bab · Pos · Subpos · Pos tarif"), G("KUMHS"), G("Karakter utama (KUMHS 3b)", "Karakter utama (3b)"), G("Catatan Penjelasan (EN)", "Catatan Penjelasan (EN)"), G("Senyawa tunggal (Bab 29)", "Senyawa tunggal (Bab 29)")] },
         { label: "Bab yang sering muncul", children: [["15", "Bab 15 · minyak & lemak"], ["23", "Bab 23 · bungkil & residu padat"], ["29", "Bab 29 · senyawa kimia tunggal"], ["34", "Bab 34 · sabun & surfaktan"], ["38", "Bab 38 · asam lemak industri, biodiesel"], ["44", "Bab 44 · kayu & arang"]].filter(([c]) => D.hsDict[c]).map(([c, l]) => ({ label: l, hs: c })) },
       ] },
-      { label: "Pendalaman & isu hangat", children: [{ label: "Biodiesel (FAME)", href: "#peta" }, { label: "Fatty matter", href: "#fatty" }, { label: "Minyak residu PKS", href: "#residu" }, { label: "Olein & RBDPO (ekspor terbesar)", href: "#olahan" }] }
+      { label: "Pendalaman", children: [{ label: "Biodiesel (FAME)", href: "#peta" }, { label: "Fatty matter", href: "#fatty" }, { label: "Minyak residu PKS", href: "#residu" }, { label: "Olein & RBDPO (ekspor terbesar)", href: "#olahan" }] }
     ] };
   }
   function klaster() {

@@ -133,4 +133,88 @@
     { t: "SME, RME, CME", a: "metil ester menurut bahan bakunya", c: "energi", v: ["SME", "RME", "CME", "PME"],
       d: "Singkatan biodiesel menurut minyak asalnya: SME dari kedelai (soybean), RME dari rapeseed, CME dari kelapa (coconut), PME dari sawit (palm). Kimianya sama-sama metil ester asam lemak, sehingga kodenya sama di 38.26; bedanya pada komposisi asam lemak, yang memengaruhi titik keruh dan stabilitas." }
   );
+
+  /* ---------- 3. audit lanjutan (garam, titrasi, dst.) ---------- */
+  const byV = (v) => D.glos.find((g) => g.t.toLowerCase() === v.toLowerCase() || (g.v || []).some((x) => String(x).toLowerCase() === v.toLowerCase()));
+  const moreBy = (v, vs) => { const g = byV(v); if (g) g.v = (g.v || []).concat(vs); };
+  more("Asam, basa & pH", ["asam", "bersifat asam", "basa", "alkali", "basa kuat", "asam kuat", "asam lemah"]);
+  more("Asam lemak jenuh, tak jenuh tunggal, tak jenuh ganda", ["jenuh", "tak jenuh", "tidak jenuh", "kejenuhan", "dijenuhkan"]);
+  more("Ikatan rangkap cis dan trans", ["cis", "isomer trans", "bentuk cis", "bentuk trans"]);
+  more("Polimorfisme kristal lemak", ["polimorf", "bentuk kristal"]);
+  more("Pelarut & ekstraksi pelarut", ["ekstraksi", "diekstraksi", "mengekstraksi"]);
+  more("Sludge & decanter", ["dekanter"]);
+  more("Residu vs limbah vs produk samping", ["residu", "limbah", "limbah cair", "limbah padat"]);
+  more("Tekanan atmosfer & vakum", ["tekanan", "bertekanan", "tekanan tinggi"]);
+  more("Boiler (ketel uap)", ["uap", "uap air", "uap bertekanan"]);
+  more("Natrium & kalium", ["kalium", "K₂O", "K2O", "natrium sulfat", "Na₂SO₄"]);
+  more("Permenperin 32/2024", ["Permenperin", "Permenperin No. 32 Tahun 2024"]);
+  more("KUMHS", ["KUMHS 1", "KUMHS 2", "KUMHS 4", "KUMHS 6"]);
+  moreBy("farmakope", ["farmasi", "mutu farmasi"]);
+  moreBy("APHA", ["Klett", "skala Klett"]);
+  D.glos.push(
+    { t: "Garam (kimia)", c: "kimia", v: ["garam", "garam dapur", "NaCl", "natrium klorida", "garam logam", "garam katalis", "di-garam"],
+      d: "Senyawa yang terbentuk ketika asam bereaksi dengan basa; airnya ikut terbentuk sebagai hasil samping. Garam dapur (NaCl) hanyalah satu contoh. Sabun pun secara kimia adalah garam, yaitu garam natrium atau kalium dari asam lemak. Di industri sawit, garam muncul sebagai sisa katalis yang dinetralkan (NaCl atau natrium sulfat di gliserin kasar), sebagai penyebab kadar abu, dan sebagai bahan pengatur kekerasan sabun.",
+      x: "NaOH + HCl → NaCl + H₂O. Gliserin kasar biodiesel berisi ±4–7% garam (dihitung sebagai abu)." },
+    { t: "Titrasi", c: "mutu", v: ["titrasi", "dititrasi", "titran", "titrasi asam-basa"],
+      d: "Cara mengukur kadar zat dengan meneteskan larutan yang kadarnya sudah diketahui sampai reaksi tepat habis, ditandai perubahan warna indikator atau perubahan listrik. Murah dan cepat, karena itu dipakai untuk ALB, angka asam, angka penyabunan, angka yodium, dan kadar air (Karl Fischer).",
+      x: "ALB: minyak dilarutkan dalam alkohol, ditetesi NaOH 0,1 N sampai fenolftalein berwarna merah muda." },
+    { t: "Karl Fischer", a: "titrasi kadar air", c: "mutu", v: ["Karl Fischer", "KF", "titrasi Karl Fischer"],
+      d: "Titrasi khusus air: pereaksi yodium-sulfur hanya bereaksi dengan molekul air, sehingga kadar air sampai tingkat ppm bisa diukur. Dipakai untuk biodiesel, minyak dimurnikan, dan gliserin, yang batas airnya terlalu kecil untuk diukur dengan cara dikeringkan." },
+    { t: "Mikroba", c: "lingkungan", v: ["mikroba", "mikroorganisme", "bakteri", "mikrobial"],
+      d: "Makhluk hidup renik: bakteri, ragi, dan jamur. Di industri sawit perannya dua arah. Mikroba yang merugikan tumbuh di air dasar tangki biodiesel dan membentuk lendir penyumbat filter. Mikroba yang menguntungkan dipakai untuk mengolah POME menjadi biogas, membuat kompos, dan memfermentasi gula menjadi etanol." },
+    { t: "Gasifikasi", c: "proses", v: ["gasifikasi", "gasifier", "syngas", "gas sintesis"],
+      d: "Pemanasan biomassa (cangkang, tandan kosong) pada suhu tinggi dengan oksigen terbatas sehingga berubah menjadi gas mudah terbakar (syngas: karbon monoksida dan hidrogen). Berbeda dengan pembakaran yang memakai oksigen berlebih, dan dengan pirolisis yang tanpa oksigen." },
+    { t: "SOx & NOx", c: "lingkungan", v: ["SOx", "NOx", "sulfur oksida", "nitrogen oksida"],
+      d: "Gas pencemar dari pembakaran. SOx berasal dari sulfur dalam bahan bakar dan memicu hujan asam; NOx terbentuk dari nitrogen udara pada suhu nyala tinggi. Biodiesel dan HVO hampir bebas sulfur sehingga SOx-nya sangat rendah." },
+    { t: "EN 14112 (metode Rancimat)", c: "mutu", v: ["EN 14112", "EN 15751"],
+      d: "Standar Eropa untuk mengukur stabilitas oksidasi biodiesel dengan alat Rancimat: sampel dipanaskan ±110 °C sambil dialiri udara, lalu dicatat waktu sampai uap asam hasil oksidasi melonjak. EN 15751 adalah versinya untuk campuran biodiesel-solar. SNI biodiesel memakai cara yang sama." },
+    { t: "Karsinogen", c: "lingkungan", v: ["karsinogen", "karsinogenik", "dicurigai karsinogen", "pemicu kanker"],
+      d: "Zat yang dapat memicu kanker. Badan riset kanker WHO (IARC) mengelompokkannya menurut kekuatan bukti: pasti (grup 1), kemungkinan besar (2A), mungkin (2B). Contoh yang dibahas di situs ini: aflatoksin, glisidol dari glisidil ester, 1,4-dioksan, dan formaldehida." },
+    { t: "Iritan", c: "lingkungan", v: ["iritan", "iritasi"],
+      d: "Zat yang menimbulkan rasa perih, gatal, atau kemerahan saat mengenai kulit, mata, atau saluran napas, tanpa merusak jaringan secara permanen. Sisa alkali bebas di sabun dan uap formaldehida dari papan adalah contohnya." },
+    { t: "Ruminansia & monogastrik", c: "bahan", v: ["ruminansia", "monogastrik", "hewan ruminansia", "rumen", "memamah biak"],
+      d: "Ruminansia (sapi, kambing, domba) memiliki lambung bertingkat dengan rumen berisi mikroba yang mampu mencerna serat. Monogastrik (ayam, babi, ikan) berlambung tunggal dan sulit mencerna serat. Karena itu bungkil inti sawit yang berserat tinggi lebih banyak dipakai untuk ruminansia, dan lemak bypass dibuat agar tidak dicerna di rumen." },
+    { t: "Pakan ternak", c: "bahan", v: ["pakan", "pakan ternak", "ternak", "unggas", "ransum"],
+      d: "Makanan hewan peliharaan produksi (sapi, ayam, ikan). Produk sawit yang masuk pakan antara lain bungkil inti sawit (protein dan serat), PFAD dan lemak bypass (sumber energi), serta gliserin dalam jumlah terbatas. Mutunya diatur SNI pakan dan dibatasi kadar aflatoksinnya." },
+    { t: "Winnowing", a: "penampian", c: "proses", v: ["winnowing", "penampian", "kolom penampi"],
+      d: "Pemisahan dengan hembusan udara: pecahan cangkang yang ringan dan pipih terbang, inti yang lebih berat jatuh. Di PKS dipakai setelah biji dipecah di ripple mill, sebelum pemisahan basah dengan hidrosiklon atau clay bath." },
+    { t: "Clay bath", a: "bak lumpur", c: "proses", v: ["clay bath", "bak lumpur", "kolam lumpur"],
+      d: "Bak berisi larutan tanah liat (kaolin) yang berat jenisnya diatur di antara berat jenis inti dan cangkang. Inti mengapung, cangkang tenggelam. Cara lama tetapi masih dipakai di sebagian PKS sebagai alternatif hidrosiklon." },
+    { t: "Terminal BBM", a: "TBBM", c: "energi", v: ["terminal BBM", "TBBM", "depo BBM"],
+      d: "Fasilitas penimbunan dan penyaluran BBM milik badan usaha BBM. Di sinilah biodiesel B100 dari pabrik dicampur dengan solar menjadi B40 sebelum dikirim ke SPBU dan pelanggan industri." },
+    { t: "Penetapan klasifikasi sebelum ekspor/impor", a: "advance ruling", c: "hs", v: ["advance ruling", "penetapan klasifikasi", "PKBSI", "penetapan klasifikasi barang"],
+      d: "Layanan DJBC yang memberikan keputusan resmi kode HS suatu barang sebelum barang itu diimpor atau diekspor. Pemohon menyerahkan uraian, spesifikasi, dan bila perlu contoh barang. Keputusannya mengikat untuk barang yang sama, sehingga mengurangi risiko sengketa klasifikasi." },
+    { t: "Daya hantar listrik", a: "konduktivitas", c: "mutu", v: ["daya hantar listrik", "konduktivitas", "konduktometri"],
+      d: "Kemampuan larutan menghantarkan listrik, naik bila ada ion (asam, garam) di dalamnya. Pada uji Rancimat, asam hasil oksidasi biodiesel ditangkap air; begitu daya hantar air melonjak, berarti bahan mulai rusak cepat." },
+    { t: "Miliekuivalen (meq)", c: "mutu", v: ["miliekuivalen", "meq", "meq O₂/kg", "mEq"],
+      d: "Satuan jumlah zat yang dihitung menurut daya reaksinya, bukan beratnya. Bilangan peroksida dinyatakan dalam miliekuivalen oksigen aktif per kg minyak; minyak goreng segar umumnya di bawah 10 meq/kg, SNI minyak goreng sawit membatasi lebih rendah lagi." },
+    { t: "Panjang gelombang", a: "nm", c: "mutu", v: ["panjang gelombang", "nanometer", "nm"],
+      d: "Jarak antarpuncak gelombang cahaya, dinyatakan dalam nanometer (nm). Setiap zat menyerap cahaya pada panjang gelombang tertentu, jadi alat spektrofotometer bisa mengukur kadarnya: karoten menyerap kuat di ±446 nm (jingga), hasil oksidasi minyak di ±233 dan 269 nm (ultraungu)." },
+    { t: "Mikron (µm)", c: "mutu", v: ["mikron", "mikrometer", "µm"],
+      d: "Seperseribu milimeter. Butiran di atas ±25 µm terasa berpasir di lidah, sehingga cokelat dan krimer digiling lebih halus dari itu. Filter bahan bakar umumnya menahan partikel beberapa mikron." },
+    { t: "Bilangan kappa", c: "mutu", v: ["bilangan kappa", "kappa number"],
+      d: "Ukuran sisa lignin di dalam pulp, dihitung dari banyaknya kalium permanganat yang dihabiskan. Makin rendah, makin sedikit lignin, makin mudah pulp diputihkan." },
+    { t: "Rasio C/N", c: "lingkungan", v: ["rasio C/N", "C/N", "rasio karbon-nitrogen"],
+      d: "Perbandingan karbon terhadap nitrogen dalam bahan organik. Tandan kosong segar sangat tinggi (±45–60); setelah dikomposkan turun ke ±15–20. Kompos dengan C/N terlalu tinggi masih 'merebut' nitrogen tanah dari tanaman." },
+    { t: "Abu (kadar abu)", c: "mutu", v: ["abu", "kadar abu", "sisa pijar", "berabu"],
+      d: "Sisa mineral yang tertinggal setelah bahan dibakar habis pada suhu tinggi. Pada gliserin, abu menunjukkan sisa garam katalis; pada bahan bakar biomassa, abu tinggi menurunkan nilai kalor dan membentuk kerak di boiler; abu tandan sendiri kaya kalium dan bisa menjadi pupuk." },
+    { t: "Emisi", c: "lingkungan", v: ["emisi", "gas buang", "beremisi"],
+      d: "Zat yang dilepas ke udara dari pembakaran atau proses: CO₂, metana, SOx, NOx, partikel, dan formaldehida. Dihitung untuk izin lingkungan dan untuk jejak gas rumah kaca produk, misalnya dalam sertifikasi keberlanjutan biodiesel." },
+    { t: "1,4-dioksan", c: "kimia", v: ["dioksan", "1,4-dioksan", "1,4-dioxane"],
+      d: "Hasil samping yang terbentuk sedikit saat etilena oksida ditambahkan pada pembuatan SLES dan etoksilat. Dicurigai karsinogen, sehingga kadarnya dibatasi ketat pada sampo dan kosmetik dan dihilangkan dengan stripping vakum." },
+    { t: "Pulp", c: "bahan", v: ["pulp", "bubur kertas", "pulp kertas"],
+      d: "Serat selulosa yang sudah dipisahkan dari lignin, bahan baku kertas, karton, dan turunan selulosa. Tandan kosong sawit bisa dijadikan pulp walaupun seratnya lebih pendek daripada serat kayu. Pulp masuk Bab 47." },
+    { t: "Pupuk", c: "lingkungan", v: ["pupuk", "pupuk organik", "pupuk kalium", "pemupukan"],
+      d: "Bahan yang menambah unsur hara tanah. Kebun sawit memakai banyak pupuk nitrogen, fosfor, dan kalium. Tandan kosong, kompos, abu tandan, dan lumpur POME dikembalikan ke kebun untuk mengurangi pupuk kimia." },
+    { t: "Produk antara", c: "bahan", v: ["produk antara", "bahan antara", "intermediate"],
+      d: "Bahan yang terbentuk di tengah proses dan langsung diolah lagi, biasanya tidak dijual, misalnya FAME kasar sebelum dimurnikan atau fasa gliserin sebelum diasamkan. Di situs ini dipakai sebagai salah satu kategori produk; kode HS-nya tetap ditentukan bila ternyata diperdagangkan." },
+    { t: "Bahan penolong", c: "bahan", v: ["bahan penolong", "bahan pembantu", "bahan kimia penolong"],
+      d: "Bahan yang dipakai dalam proses tetapi bukan bahan baku utama dan sebagian besar tidak ikut menjadi produk: metanol, katalis, asam fosfat, tanah pemucat, soda kaustik, hidrogen. Di situs ini menjadi satu kategori tersendiri karena kode HS-nya di luar Bab 15." },
+    { t: "Curah vs kemasan", c: "hs", v: ["curah", "dalam kemasan", "kemasan", "minyak goreng curah", "bulk"],
+      d: "Curah berarti dijual tanpa kemasan eceran (di tangki, drum, atau flexibag). Pembedaan ini berpengaruh di pos tarif: olein sawit dimurnikan dalam kemasan berat bersih ≤ 25 kg masuk 1511.90.36, yang lebih besar masuk baris lain. Kebijakan dalam negeri, misalnya harga eceran minyak goreng, juga membedakan keduanya." },
+    { t: "Injektor", c: "energi", v: ["injektor", "nosel injektor", "penyemprot bahan bakar"],
+      d: "Bagian mesin diesel yang menyemprotkan bahan bakar bertekanan tinggi menjadi kabut halus ke ruang bakar. Lubangnya sangat kecil, sehingga kekentalan, endapan, dan air dalam biodiesel sangat menentukan umur injektor." },
+    { t: "Brix", c: "mutu", v: ["Brix", "°Brix", "derajat Brix"],
+      d: "Ukuran kadar padatan terlarut (terutama gula) dalam larutan: 1 °Brix ≈ 1 gram padatan per 100 gram larutan. Diukur dengan refraktometer. Lampiran Permenperin 32/2024 memakainya untuk glukosa, xilosa, dan lignin pekat dari biomassa sawit." }
+  );
 })();

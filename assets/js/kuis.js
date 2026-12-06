@@ -121,7 +121,7 @@
         const pg = P[page] || {}, sec = document.getElementById(page);
         const title = (pg.short || sec.dataset.short || page);
         return `<details class="more cek-bab" id="cek-${page}">
-          <summary>${pg.n ? `<span class="cek-n">Bab ${pg.n}</span>` : ""}${title}<span class="cek-c">${qs.length} soal</span></summary>
+          <summary>${pg.ch ? `<span class="cek-n">Bab ${pg.n}</span>` : ""}${title}<span class="cek-c">${qs.length} soal</span></summary>
           ${qs.map((x, i) => `<div class="qz" data-a="${x.a}">
             <p class="qz-q"><span class="qz-n">${i + 1}</span><span>${esc(x.q)}</span></p>
             <div class="qz-o">${x.o.map((o, j) => `<button type="button" data-j="${j}">${esc(o)}</button>`).join("")}</div>

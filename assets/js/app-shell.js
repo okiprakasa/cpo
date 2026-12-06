@@ -19,8 +19,9 @@
     const part = p.dataset.part || "";
     // bab di bagian berhuruf (A, B, C, …) dinomori berurutan sesuai urutan di HTML,
     // jadi memindah atau menghapus satu bab otomatis menggeser nomor sesudahnya
+    // semua halaman bernomor urut di menu; kata "Bab" hanya untuk halaman di bagian berhuruf
     const numbered = /^[A-Z] ·/.test(part);
-    PAGE[p.id] = { id: p.id, el: p, part, short: p.dataset.short || $("h1", p).textContent, title: $("h1", p).textContent, n: numbered ? ++num : null };
+    PAGE[p.id] = { id: p.id, el: p, part, short: p.dataset.short || $("h1", p).textContent, title: $("h1", p).textContent, n: ++num, ch: numbered };
     const eb = $(".eyebrow[data-auto-eb]", p);
     if (eb && numbered) eb.textContent = `Bagian ${part.charAt(0)} · Bab ${num}`;
   });
@@ -164,8 +165,8 @@
       ketentuan: "Penafian, tanggung jawab pengguna & hak cipta."
     };
     const PARTNOTE = {
-      "D · Pendalaman & isu hangat": "Opsional. Pendalaman per produk dan isu terkini yang menerapkan bab-bab sebelumnya, dari proses sampai kode HS.",
-      "Lampiran": "Rujukan, catatan penyusun, dan ketentuan penggunaan."
+      "D · Pendalaman": "Opsional. Pendalaman per produk dan isu terkini yang menerapkan bab-bab sebelumnya, dari proses sampai kode HS.",
+      "Appendix": "Rujukan, catatan penyusun, dan ketentuan penggunaan."
     };
     const groups = {};
     ORDER.filter((id) => id !== "mulai" && id !== "mindmap").forEach((id) => { (groups[PAGE[id].part] = groups[PAGE[id].part] || []).push(id); });
@@ -224,7 +225,7 @@
     document.querySelectorAll("[data-mutu]").forEach((el) => {
       const P = D.pabrik[el.dataset.mutu]; if (!P) return;
       const h = P.mutuHead || (el.dataset.mutu === "bio" ? ["Parameter", "Batas", "Dikendalikan di tahap"] : ["Yang diukur", "Artinya", "Dikendalikan di tahap"]);
-      el.innerHTML = `<thead><tr>${h.map((x) => `<th>${x}</th>`).join("")}</tr></thead><tbody>${P.mutu.map((r) => `<tr><td>${esc(r[0])}</td><td><b>${esc(r[1])}</b></td><td class="muted">${esc(r[2])}</td></tr>`).join("")}</tbody>`;
+      el.innerHTML = `<thead><tr>${h.map((x) => `<th>${x}</th>`).join("")}</tr></thead><tbody>${P.mutu.map((r) => `<tr><td>${esc(r[0])}${window.PWHY ? window.PWHY(r[0], "M:" + el.dataset.mutu) : ""}</td><td><b>${esc(r[1])}</b></td><td class="muted">${esc(r[2])}</td></tr>`).join("")}</tbody>`;
     });
     document.querySelectorAll("[data-hsout]").forEach((el) => {
       const P = D.pabrik[el.dataset.hsout]; if (!P) return;
@@ -244,7 +245,7 @@
 
   /* ---------------- Bab 1: mutu CPO ---------------- */
   if ($("#cpoQuality") && D.pks) {
-    $("#cpoQuality").innerHTML = `<thead><tr><th>Parameter</th><th>CPO Indonesia</th><th>Acuan</th><th>Standar</th></tr></thead><tbody>${D.pks.quality.map(([p, v, s, r, ok]) => `<tr class="${ok === "low" ? "row-warn" : ""}"><td>${esc(p)}</td><td><b>${esc(v)}</b></td><td>${esc(s)}</td><td class="muted">${esc(r)}</td></tr>`).join("")}</tbody>`;
+    $("#cpoQuality").innerHTML = `<thead><tr><th>Parameter</th><th>CPO Indonesia</th><th>Acuan</th><th>Standar</th></tr></thead><tbody>${D.pks.quality.map(([p, v, s, r, ok]) => `<tr class="${ok === "low" ? "row-warn" : ""}"><td>${esc(p)}${window.PWHY ? window.PWHY(p, "Q:cpo") : ""}</td><td><b>${esc(v)}</b></td><td>${esc(s)}</td><td class="muted">${esc(r)}</td></tr>`).join("")}</tbody>`;
   }
 
   /* ---------------- Bab 2: PKS ---------------- */
@@ -358,6 +359,7 @@
       IDX.push({ g: "Tanya-jawab", label: q, sub: PAGE[pg.id].short.replace(/&amp;/g, "&"), key: norm(q + " " + ans), act: () => { d.open = true; if (location.hash === "#" + d.id) route(); else location.hash = "#" + d.id; } });
     });
   });
+  (window.LAB_IDX || []).forEach((x) => IDX.push(Object.assign({}, x, { key: norm(x.key) })));
   Object.entries(D.hsDict || {}).forEach(([k, v]) => IDX.push({ g: "Kode HS", label: k, sub: v.desc || "", key: norm(k + " " + k.replace(/\./g, "") + " " + (v.desc || "")), act: () => window.openHS && window.openHS(k, true) }));
   let hits = [], sel = 0;
   function search() {
@@ -374,7 +376,7 @@
     scored.sort((a, b) => a[0] - b[0] || a[1].label.length - b[1].label.length);
     const per = {}; hits = [];
     scored.forEach(([, e]) => { per[e.g] = (per[e.g] || 0) + 1; if (per[e.g] <= 5 && hits.length < 22) hits.push(e); });
-    const GO = ["Bab", "Produk", "Istilah", "Tanya-jawab", "Proses", "Kode HS"];
+    const GO = ["Bab", "Produk", "Istilah", "Tanya-jawab", "Proses", "Uji lab", "Kode HS"];
     hits.sort((a, b) => GO.indexOf(a.g) - GO.indexOf(b.g));
     sel = 0;
     let g = "";

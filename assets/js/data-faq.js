@@ -1,5 +1,5 @@
 /*
- * TANYA-JAWAB: KENAPA?
+ * TANYA-JAWAB: KENAPA, APA, BAGAIMANA, KAPAN, DI MANA
  * ------------------------------------------------------------
  * D.faq[idBab] = [[pertanyaan, jawaban], ...] untuk bab yang tidak punya data pabrik,
  * ditambah pertanyaan tambahan untuk empat bab pabrik (D.pabrik[k].faq).
@@ -34,6 +34,7 @@
 
     /* ---------------- B · Pengolahan & produk ---------------- */
     kimia: [
+      ["Apa bedanya lemak dengan asam lemak?", "Lemak (dan minyak) adalah trigliserida: satu molekul gliserol yang mengikat tiga asam lemak lewat ikatan ester. Asam lemak hanyalah satu rantai karbon panjang dengan gugus asam (–COOH) di ujungnya, yaitu 'potongan' dari lemak. Lemak netral, tidak terasa asam, dan tidak bereaksi dengan soda pada suhu ruang; asam lemak bersifat asam lemah, bisa langsung dinetralkan menjadi sabun, dan berbau tajam bila rantainya pendek. Lemak dipecah menjadi asam lemak lewat hidrolisis: perlahan di dalam buah yang rusak (hasilnya disebut ALB, asam lemak bebas, tanda mutu turun) atau sengaja di pabrik oleokimia (fat splitting). Karena itu pula kodenya berbeda: lemak dan minyak masuk Bab 15, sedangkan asam lemak industri masuk pos 38.23 atau Bab 29 bila sudah murni."],
       ["Kenapa minyak yang ikatan rangkapnya banyak lebih cair?", "Ikatan rangkap cis membuat rantai bengkok. Rantai bengkok tidak bisa tersusun rapat, sehingga tarikan antarmolekulnya lemah dan minyak tetap cair pada suhu rendah. Rantai jenuh yang lurus bisa saling menempel rapat dan mudah memadat."],
       ["Kenapa minyak bisa menjadi tengik?", "Ada dua jalan. Hidrolisis memecah trigliserida menjadi asam lemak bebas, yang baunya tajam terutama pada minyak laurik. Oksidasi terjadi ketika oksigen menyerang ikatan rangkap dan menghasilkan aldehida dan keton yang berbau tengik. Panas, cahaya, air, dan logam mempercepat keduanya."],
       ["Kenapa hidrogenasi parsial menghasilkan lemak trans?", "Di permukaan katalis nikel, ikatan rangkap bisa lepas dan menempel lagi tanpa sempat dijenuhkan. Saat menempel kembali, sebagian berubah dari bentuk cis menjadi trans yang lebih stabil. Pada hidrogenasi penuh semua ikatan rangkap habis, sehingga lemak trans hampir tidak ada."],
@@ -71,7 +72,7 @@
       ["Bagaimana bila produk yang dicari tidak ada di tabel?", "Cari produk yang proses dan komposisinya paling mirip, lalu telusuri dengan <a href=\"#hs\">pohon keputusan</a> di bab Dasar kode HS. Setelah itu cocokkan teks pos dan Catatannya di BTKI."]
     ],
 
-    /* ---------------- D · Pendalaman & isu hangat ---------------- */
+    /* ---------------- D · Pendalaman ---------------- */
     peta: [
       ["Kenapa transesterifikasi berlangsung tiga tahap?", "Trigliserida melepas asam lemaknya satu per satu: menjadi digliserida, lalu monogliserida, lalu gliserol. Setiap tahap bolak-balik, sehingga bila reaksi kurang tuntas masih tersisa mono- dan digliserida di dalam biodiesel."],
       ["Kenapa batas monogliserida di biodiesel sawit ketat?", "Monogliserida jenuh, seperti monopalmitin, titik lelehnya tinggi. Pada suhu dingin ia mengkristal dan menyumbat filter bahan bakar. Biodiesel sawit kaya palmitat, sehingga reaksi harus tuntas supaya sisa monogliseridanya kecil."],
@@ -123,4 +124,92 @@
     ]
   };
   Object.entries(more).forEach(([k, list]) => { if (D.pabrik && D.pabrik[k]) D.pabrik[k].faq = (D.pabrik[k].faq || []).concat(list); });
+
+  /* pertanyaan apa, bagaimana, kapan, di mana, berapa: melengkapi pertanyaan "kenapa" */
+  const ragam = {
+    bahan: [
+      ["Apa saja bagian buah sawit yang menghasilkan minyak?", "Ada dua. Daging buah (mesokarp) menghasilkan minyak sawit mentah (CPO), yang berwarna jingga karena karoten. Inti (kernel) di dalam cangkang keras menghasilkan minyak inti sawit (CPKO), yang pucat dan bersifat laurik. Dari 100 kg TBS biasanya didapat sekitar 20–23 kg CPO dan 4–6 kg inti; inti itu sendiri berisi kira-kira separuh minyak."],
+      ["Bagaimana cara sederhana menilai mutu CPO?", "Lihat tiga angka di sertifikat analisis: ALB (makin rendah makin baik; kontrak dagang umumnya ≤ 5%, CPO premium < 3%), kadar air dan kotoran (≤ 0,25% gabungan), dan DOBI (≥ 2,3 dianggap baik). Ketiganya menggambarkan kesegaran buah, kebersihan pengolahan, dan kemudahan dimurnikan."],
+      ["Kapan buah sawit siap dipanen?", "Saat kulit buah berubah dari ungu kehitaman menjadi jingga kemerahan dan beberapa buah (brondolan) mulai lepas sendiri dari tandan. Pohon mulai berbuah sekitar 30 bulan setelah tanam dan produktif sampai sekitar 25 tahun, lalu diremajakan."],
+      ["Di mana sawit Indonesia paling banyak ditanam?", "Sebagian besar di Sumatra dan Kalimantan. Provinsi dengan kebun terluas antara lain Riau, Kalimantan Barat, Kalimantan Tengah, Sumatera Utara, dan Sumatera Selatan. Karena itu PKS paling rapat ada di provinsi-provinsi tersebut."]
+    ],
+    pabrikpeta: [
+      ["Bagaimana urutan pabrik dari kebun sampai produk jadi?", "Kebun → PKS (CPO dan inti) → pabrik minyak inti (CPKO dan bungkil) → refinery dan fraksinasi (RBDPO, olein, stearin, PFAD) → pabrik pangan (minyak goreng, margarin), pabrik biodiesel (FAME), dan pabrik oleokimia (asam lemak, alkohol lemak, gliserin). Setiap langkah menaikkan nilai sekaligus sering mengubah kode HS."],
+      ["Bagaimana CPO dibawa dari PKS ke refinery?", "Dengan truk tangki untuk jarak dekat, lalu tongkang atau kapal untuk jarak jauh. Selama disimpan dan diangkut, CPO dijaga hangat (sekitar 40–55 °C) agar tetap cair dan mudah dipompa, tetapi tidak terlalu panas supaya tidak cepat teroksidasi."],
+      ["Di mana refinery dan pabrik oleokimia biasanya berada?", "Di kawasan industri dekat pelabuhan ekspor, misalnya Dumai (Riau), Belawan, Kuala Tanjung, dan Sei Mangkei (Sumatera Utara), serta Gresik (Jawa Timur). Di sana bahan baku dari banyak PKS bisa dikumpulkan dan produk langsung dimuat ke kapal."]
+    ],
+    pks: [
+      ["Apa itu OER dan KER?", "OER (oil extraction rate) adalah CPO yang didapat dibagi berat TBS yang diolah, biasanya sekitar 20–23%. KER (kernel extraction rate) adalah inti dibagi berat TBS, sekitar 4–6%. Keduanya ukuran utama efisiensi PKS dan sangat dipengaruhi kematangan buah."],
+      ["Bagaimana inti dipisahkan dari cangkang?", "Biji dipecah di ripple mill. Campuran inti dan pecahan cangkang lalu dipisah dua kali: hembusan udara (winnowing) membuang pecahan ringan, kemudian hidrosiklon atau bak lumpur (clay bath) memisahkan menurut berat jenis, karena cangkang lebih berat daripada inti."],
+      ["Berapa kapasitas PKS pada umumnya?", "Kapasitas dinyatakan dalam ton TBS per jam, umumnya 30, 45, atau 60 ton/jam. PKS 60 ton/jam yang bekerja 20 jam sehari mengolah sekitar 1.200 ton TBS dan menghasilkan sekitar 250 ton CPO per hari."]
+    ],
+    kcp: [
+      ["Apa bedanya PKE dan PKM?", "Keduanya bungkil inti sawit. PKE (palm kernel expeller) adalah ampas pengepresan, masih berisi sekitar 8–10% minyak. PKM (palm kernel meal) adalah ampas ekstraksi pelarut, minyaknya tinggal di bawah 2%. Keduanya masuk pos 23.06 dan dipakai sebagai pakan."],
+      ["Di mana pabrik minyak inti biasanya dibangun?", "Ada yang menyatu dengan PKS sehingga inti langsung diolah, ada pula yang berdiri sendiri di dekat refinery atau pelabuhan dan membeli inti dari banyak PKS. Pabrik ekstraksi pelarut biasanya lebih besar karena butuh skala agar ekonomis."]
+    ],
+    ref: [
+      ["Apa saja tahap rafinasi fisik?", "Tiga tahap: degumming (asam fosfat mengikat getah), bleaching (tanah pemucat menyerap warna dan logam), lalu deodorisasi (uap air pada vakum dan sekitar 240–260 °C). Deodorisasi sekaligus menguapkan ALB, yang ditampung sebagai PFAD."],
+      ["Bagaimana olein dan stearin dibedakan di laboratorium?", "Dengan angka yodium dan titik keruh. Olein sawit dimurnikan umumnya beryodium sekitar 56 atau lebih dan tetap jernih sampai sekitar 10 °C; stearin beryodium lebih rendah (sekitar 48 ke bawah) dan meleleh pada suhu lebih tinggi. Angka yodium juga dipakai pos tarif untuk memisahkan baris olein dan stearin."],
+      ["Apa itu PFAD dan ke mana perginya?", "PFAD (Palm Fatty Acid Distillate) adalah ALB yang menguap saat deodorisasi, sekitar 3–5% dari CPO. Karena kaya asam lemak, PFAD dipakai pabrik oleokimia, sabun, pakan ternak, dan bahan bakar nabati. Kodenya 3823.19.20, sudah keluar dari Bab 15."]
+    ],
+    bio: [
+      ["Apa arti B40?", "Campuran 40% biodiesel (FAME) dan 60% solar fosil. Angka di belakang huruf B menunjukkan persen biodiesel. Indonesia menerapkan B40 secara wajib sejak 2025 setelah sebelumnya B30 dan B35."],
+      ["Bagaimana biodiesel dibuat secara singkat?", "Minyak (biasanya RBDPO atau CPO yang sudah diolah) direaksikan dengan metanol dan katalis natrium metoksida pada sekitar 60 °C. Hasilnya metil ester (biodiesel) dan gliserol. Keduanya dipisah, lalu biodiesel dicuci atau dimurnikan dan dikeringkan."],
+      ["Di mana biodiesel dicampur dengan solar?", "Di terminal BBM milik badan usaha BBM, bukan di SPBU. Biodiesel B100 dikirim dari pabrik ke terminal, dicampur dengan solar dalam takaran yang ditetapkan, baru kemudian campurannya disalurkan ke SPBU dan konsumen industri."]
+    ],
+    oleo: [
+      ["Apa saja produk utama pabrik oleokimia?", "Asam lemak (dari splitting), metil ester (dari transesterifikasi), alkohol lemak (dari hidrogenasi metil ester), gliserin (hasil samping semua proses itu), dan soap noodle. Produk-produk ini menjadi bahan sabun, deterjen, kosmetik, pelumas, dan bahan kimia lain."],
+      ["Bagaimana asam lemak dipisahkan menurut panjang rantainya?", "Dengan distilasi fraksinasi pada vakum tinggi. Rantai pendek lebih mudah menguap, sehingga C8–C10 keluar paling atas, lalu C12–C14, kemudian C16–C18. Vakum dipakai agar suhu cukup rendah dan asam lemak tidak rusak."],
+      ["Ke mana saja gliserin dipakai?", "Gliserin murni dipakai di farmasi (sirop, salep), kosmetik dan pasta gigi (pelembap), pangan, resin, serta bahan baku kimia seperti epiklorohidrin dan propilena glikol. Gliserin kasar biasanya dimurnikan dulu atau dipakai sebagai bahan bakar dan pakan dalam jumlah terbatas."]
+    ],
+    kimia: [
+      ["Bagaimana cara membaca kode seperti C18:1?", "Angka sebelum titik dua adalah jumlah atom karbon, angka sesudahnya jumlah ikatan rangkap. C16:0 adalah asam palmitat (16 karbon, jenuh), C18:1 asam oleat (18 karbon, satu ikatan rangkap), C18:2 asam linoleat. Kode ini cara singkat menggambarkan bentuk dan sifat asam lemak."],
+      ["Apa bedanya minyak dengan lemak?", "Secara kimia sama-sama trigliserida. Bedanya hanya wujud pada suhu ruang: minyak cair, lemak padat. Wujud itu ditentukan oleh komposisi asam lemaknya; makin banyak asam lemak jenuh, makin padat. Itulah sebabnya CPO setengah padat, olein cair, dan stearin padat."],
+      ["Kapan asam lemak bebas (ALB) terbentuk dan bagaimana mencegahnya?", "ALB terbentuk ketika trigliserida bertemu air dan dibantu enzim lipase atau panas: di buah yang memar, di TBS yang menunggu lama, atau di minyak yang basah dan disimpan terlalu panas. Pencegahannya: olah TBS cepat, keringkan minyak sampai kadar air rendah, dan simpan pada suhu secukupnya."]
+    ],
+    pohon: [
+      ["Apa beda produk utama, produk samping, dan residu?", "Produk utama adalah tujuan sebuah proses (misalnya RBDPO di refinery). Produk samping keluar bersamaan dan tetap laku dijual (misalnya PFAD). Residu adalah sisa yang nilainya rendah atau masih perlu diolah (misalnya tanah pemucat bekas). Pembagian ini membantu membaca pohon industri, tetapi tidak menentukan kode HS."],
+      ["Berapa banyak produk turunan sawit?", "Lampiran Permenperin 32/2024 mencantumkan 121 komoditas turunan dalam lima kelompok (I sampai V). Situs ini memuat 173 produk karena juga memasukkan bahan penolong, produk antara, dan produk hilir yang tidak dirinci di lampiran itu."],
+      ["Bagaimana cara memakai pohon industri di bab ini?", "Mulailah dari bahan di kiri atau atas (TBS, CPO, inti), ikuti panah ke proses, lalu ke produk. Ketuk produk untuk melihat penjelasan, parameter mutu, dan kode HS-nya. Pilih klaster bila hanya ingin melihat satu jalur, misalnya oleokimia atau biodiesel."]
+    ],
+    hs: [
+      ["Apa itu BTKI 2022?", "Buku Tarif Kepabeanan Indonesia 2022: daftar pos tarif 8 digit yang dipakai di Indonesia. Enam digit pertamanya mengikuti HS 2022 dari WCO, digit ke-7 dan ke-8 mengikuti AHTN (ASEAN). Berlaku sejak 1 April 2022."],
+      ["Bagaimana urutan menentukan kode HS?", "Ikuti Ketentuan Umum Menginterpretasi (KUMHS) secara berurutan: (1) baca teks pos dan Catatan Bagian/Bab; bila belum selesai, (2) barang belum lengkap atau campuran; (3) pilih uraian paling spesifik, sifat utama, atau pos terakhir; (4) barang paling mirip. KUMHS 6 dipakai untuk memilih subpos dengan cara yang sama."],
+      ["Di mana bisa meminta kepastian kode HS?", "Ke Direktorat Jenderal Bea dan Cukai melalui permohonan penetapan klasifikasi sebelum impor atau ekspor (advance ruling). Tarif dan ketentuan per pos dapat dicek di portal INSW."],
+      ["Kapan sistem HS berubah?", "WCO memperbarui HS kira-kira tiap lima tahun. Edisi yang berlaku sekarang HS 2022; edisi berikutnya, HS 2028, dijadwalkan berlaku 1 Januari 2028, dan BTKI akan menyesuaikan."]
+    ],
+    kamus: [
+      ["Bagaimana mencari produk dari sebuah kode?", "Ketik 4, 6, atau 8 digit kode di kotak pencarian kanan atas atau di kamus ini. Hasilnya menunjukkan uraian pos dan produk sawit yang masuk ke sana."],
+      ["Apa arti 'lain-lain' pada uraian pos?", "Baris 'lain-lain' menampung semua barang dalam pos itu yang tidak cocok dengan baris lain di atasnya. Karena itu barang baru atau tidak lazim sering jatuh ke baris ini."]
+    ],
+    tabel: [
+      ["Bagaimana cara mengurutkan tabel?", "Klik judul kolom untuk mengurutkan, klik sekali lagi untuk membalik arah. Kolom 'No.' menyimpan urutan awal dari hulu ke hilir; tombol 'Kembali ke urutan hulu → hilir' mengembalikannya. Filter kategori, klaster, dan pencarian tetap berlaku saat diurutkan."],
+      ["Apa arti nomor seperti III.05 di kolom komoditas Permenperin?", "Angka Romawi adalah kelompok komoditas turunan di lampiran Permenperin 32/2024 (I: hasil olahan TBS dan biomassa, sampai V: produk pangan kemasan dan turunan lanjut). Angka di belakangnya adalah nomor urut baris. III.05, misalnya, adalah PKFAD."],
+      ["Kolom mana yang dipakai untuk urusan resmi?", "Untuk hal yang diatur Permenperin 32/2024, lampirannya adalah ketentuan yang sah dan mengikat. Kolom analisis HS di situs ini adalah bacaan penyusun terhadap BTKI dan dimaksudkan untuk belajar. Penetapan kode HS untuk kepabeanan tetap dilakukan oleh DJBC."]
+    ],
+    peta: [
+      ["Apa beda biodiesel (FAME) dengan diesel hijau (HVO)?", "FAME adalah ester hasil reaksi minyak dengan metanol; masih mengandung oksigen dan masuk pos 38.26. HVO dibuat dengan mereaksikan minyak dengan hidrogen sehingga menjadi hidrokarbon murni seperti solar; masuk pos 27.10 dan bisa dipakai 100% tanpa campuran."],
+      ["Bagaimana mutu biodiesel diawasi?", "Biodiesel harus memenuhi SNI 7182 dan spesifikasi yang ditetapkan Dirjen EBTKE, misalnya kadar ester, monogliserida, air, dan stabilitas oksidasi. Sampel diuji di pabrik dan saat diterima di terminal BBM sebelum dicampur."],
+      ["Kapan biodiesel mudah bermasalah?", "Saat cuaca dingin (ester jenuh mengkristal dan menyumbat filter), saat disimpan terlalu lama (teroksidasi), dan saat tangki kemasukan air (mikroba tumbuh). Karena itu batas monogliserida, air, dan stabilitas oksidasi makin ketat pada campuran yang lebih tinggi."]
+    ],
+    fatty: [
+      ["Apa itu fatty matter?", "Bahan berlemak yang terpisah saat biodiesel atau gliserin dimurnikan: campuran asam lemak bebas, metil ester, dan sedikit gliserida. Di lampiran Permenperin 32/2024 tercantum sebagai Fatty Matter (IV.32)."],
+      ["Di mana fatty matter terbentuk di pabrik biodiesel?", "Terutama di dua tempat: saat fasa gliserin diasamkan (sabun berubah menjadi asam lemak yang mengapung) dan saat metil ester didistilasi (bagian ringan dan bagian berat yang dibuang, disebut light end dan heavy end)."],
+      ["Bagaimana fatty matter dimanfaatkan?", "Diolah kembali menjadi biodiesel lewat esterifikasi, dijadikan bahan sabun atau asam lemak teknis, atau dibakar sebagai bahan bakar boiler. Pilihannya bergantung pada komposisi dan kadar pengotornya."]
+    ],
+    residu: [
+      ["Apa saja yang termasuk minyak residu PKS?", "Minyak yang dikutip dari limbah cair (POME oil), minyak asam tinggi dari sisa pengolahan (HAPOR), dan minyak yang diperas dari tandan kosong (EFB oil). Ketiganya ber-ALB tinggi dan tidak layak pangan."],
+      ["Bagaimana minyak residu dikumpulkan?", "POME oil dikutip dari permukaan kolam atau bak penangkap minyak (fat pit), lalu dipanaskan dan diendapkan. EFB oil didapat dengan mencacah dan mengepres tandan kosong. Hasilnya ditampung terpisah dari CPO."],
+      ["Ke mana minyak residu biasanya dijual?", "Banyak yang diekspor sebagai bahan baku biodiesel dan diesel hijau. Di beberapa negara, bahan baku yang tergolong limbah atau residu mendapat insentif dalam aturan energi terbarukan, sehingga harganya bisa menarik."]
+    ],
+    olahan: [
+      ["Apa beda RBDPO dengan RBD olein?", "RBDPO adalah minyak sawit utuh yang sudah dimurnikan dan masih setengah padat. RBD olein adalah fraksi cairnya setelah RBDPO difraksinasi. Olein inilah yang dijual sebagai minyak goreng."],
+      ["Bagaimana minyak goreng kemasan dibuat dari olein?", "RBD olein diberi vitamin A sesuai SNI, kadang dicampur antioksidan, lalu dikemas. Dalam kemasan berat bersih ≤ 25 kg, olein dimurnikan masuk pos tarif 1511.90.36; dalam curah masuk baris lain di subpos yang sama."],
+      ["Kapan olein disebut super olein?", "Bila difraksinasi sekali lagi sehingga lebih cair, dengan angka yodium sekitar 60 atau lebih dan titik keruh lebih rendah. Super olein lebih tahan keruh di daerah sejuk dan banyak dicari untuk ekspor."]
+    ]
+  };
+  Object.entries(ragam).forEach(([k, list]) => {
+    if (D.faq[k]) D.faq[k] = D.faq[k].concat(list);
+    else if (D.pabrik && D.pabrik[k]) D.pabrik[k].faq = (D.pabrik[k].faq || []).concat(list);
+  });
 })();

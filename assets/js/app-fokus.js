@@ -117,7 +117,7 @@
     const s = D.specs && D.specs[id];
     if (!s) return "";
     return `${title ? `<h5>${title}</h5>` : ""}<div class="pt-wrap"><table class="param-table spec-table"><thead><tr><th scope="col">Parameter</th><th scope="col">Nilai</th><th scope="col">Sumber / catatan</th></tr></thead>
-      <tbody>${s.map(([p, v, n]) => `<tr><th scope="row">${esc(p)}</th><td data-l="Nilai"><b>${esc(v)}</b></td><td data-l="Catatan">${esc(n)}</td></tr>`).join("")}</tbody></table></div>`;
+      <tbody>${s.map(([p, v, n]) => `<tr><th scope="row">${esc(p)}${window.PWHY ? window.PWHY(p, "S:" + id) : ""}</th><td data-l="Nilai"><b>${esc(v)}</b></td><td data-l="Catatan">${esc(n)}</td></tr>`).join("")}</tbody></table></div>`;
   }
 
   /* ---------------- tambahan di dialog detail produk ---------------- */
@@ -298,14 +298,22 @@
     tools.innerHTML = `<input type="search" id="glosQ" placeholder="Cari istilah: DOBI, deodorisasi, EN, 3-MCPD…" aria-label="Cari istilah glosarium">
       <div class="chips" role="group" aria-label="Kategori glosarium"><button type="button" class="fchip" data-gc="semua" aria-pressed="true">Semua (${D.glos.length})</button>${Object.entries(D.glosCat).map(([k, v]) => `<button type="button" class="fchip" data-gc="${k}" aria-pressed="false">${esc(v)} (${D.glos.filter((g) => g.c === k).length})</button>`).join("")}</div>`;
     const refChip = (r) => D.items[r] ? chip(r) : D.processes[r] ? `<button type="button" class="chip proc-chip" data-proc="${r}">${esc(D.processes[r].name)}</button>` : "";
+    const AZ = ["#"].concat("ABCDEFGHIJKLMNOPQRSTUVWXYZ".split(""));
+    const letterOf = (t) => { const c = String(t).normalize("NFD").charAt(0).toUpperCase(); return /[A-Z]/.test(c) ? c : "#"; };
+    const letterId = (L) => "glos-" + (L === "#" ? "angka" : L.toLowerCase());
+    window.GLOS_AZ = AZ;
     function drawGlos() {
       const q = ($("#glosQ").value || "").trim().toLowerCase();
       const list = D.glos.filter((g) => (gcat === "semua" || g.c === gcat) && (!q || [g.t, g.a, g.d, g.x].join(" ").toLowerCase().includes(q)))
         .sort((a, b) => a.t.localeCompare(b.t, "id"));
-      gl.innerHTML = list.length ? list.map((g) => `<details class="glos-item"${q ? " open" : ""}>
+      // kelompokkan per huruf awal, supaya bisa lompat langsung (A–Z)
+      let last = "";
+      const letters = [...new Set(list.map((g) => letterOf(g.t)))];
+      const bar = `<nav class="glos-az no-term" aria-label="Lompat ke huruf">${AZ.map((L) => letters.includes(L) ? `<a href="#${letterId(L)}">${L}</a>` : `<span aria-hidden="true">${L}</span>`).join("")}</nav>`;
+      gl.innerHTML = list.length ? bar + list.map((g) => { const L = letterOf(g.t); const h = L !== last ? `<h3 class="glos-letter no-term" id="${letterId(L)}">${L}</h3>` : ""; last = L; return h + `<details class="glos-item"${q ? " open" : ""}>
         <summary><span class="glos-t">${esc(g.t)}</span>${g.a ? `<span class="glos-a">${esc(g.a)}</span>` : ""}<span class="glos-c">${esc(D.glosCat[g.c])}</span></summary>
         <div class="glos-body"><p>${esc(g.d)}</p>${g.x ? `<p class="glos-x"><b>Angka/contoh:</b> ${esc(g.x)}</p>` : ""}${(g.r || []).length ? `<div class="chips-row">${g.r.map(refChip).join("")}</div>` : ""}</div>
-      </details>`).join("") : `<p class="muted">Tidak ada istilah yang cocok.</p>`;
+      </details>`; }).join("") : `<p class="muted">Tidak ada istilah yang cocok.</p>`;
       $("#glosCount").textContent = `${list.length} istilah`;
     }
     tools.addEventListener("input", drawGlos);

@@ -13,11 +13,14 @@
   const slug = (s) => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/&amp;/g, "dan").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 48);
   const partName = (p) => p.replace(/&amp;/g, "&").replace(/^([A-Z]) · /, "$1. ");
   // tiap bagian punya warna sendiri: dipakai di menu, jejak lokasi, judul, dan daftar isi
-  const partKey = (p) => { const m = /^([A-Z]) ·/.exec(p); return m ? m[1].toLowerCase() : p.toLowerCase().replace(/[^a-z]+/g, ""); };
+  const PK_ALIAS = { overview: "mulai", tools: "alat", appendix: "lampiran" };
+  const partKey = (p) => { const m = /^([A-Z]) ·/.exec(p); if (m) return m[1].toLowerCase(); const k = p.toLowerCase().replace(/[^a-z]+/g, ""); return PK_ALIAS[k] || k; };
+  const pgLabel = (P) => (P.ch ? "Bab " + P.n + " · " : P.n + " · ");
   const TOPH = () => (parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--top-h")) || 56) + 24;
 
   /* ---------- daftar isi di kanan (layar lebar) ---------- */
   const layout = $(".layout");
+  const topNav = document.getElementById("topNav");
   const toc = document.createElement("aside");
   toc.className = "toc no-term";
   toc.setAttribute("aria-label", "Di halaman ini");
@@ -32,12 +35,42 @@
 
   const built = new Set();
   let heads = [];
+  const ic = (d) => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
 
   function headsOf(pg) {
     // judul bagian bab (h2) yang terlihat; bukan judul di dalam kartu, dialog, atau lipatan tertutup
     return $$("h2", pg).filter((h) => !h.closest(".tip-layer, dialog, details:not([open]), [hidden]") && h.offsetParent !== null);
   }
-  function textOf(h) { const c = h.cloneNode(true); $$(".h-anchor", c).forEach((a) => a.remove()); return c.textContent.replace(/\s+/g, " ").trim(); }
+  function textOf(h) { const c = h.cloneNode(true); $$(".h-anchor, .sec-tog", c).forEach((a) => a.remove()); return c.textContent.replace(/\s+/g, " ").trim(); }
+
+  /* ---------- tiap bagian (h2) bisa disembunyikan / ditampilkan ---------- */
+  function sibs(h) {
+    const out = []; let n = h.nextElementSibling;
+    while (n && n.tagName !== "H2" && !n.matches(".pager, .page-foot")) { out.push(n); n = n.nextElementSibling; }
+    return out;
+  }
+  function setFold(h, folded) {
+    h.classList.toggle("folded", folded);
+    const b = $(".sec-tog", h);
+    if (b) { b.setAttribute("aria-expanded", String(!folded)); b.setAttribute("aria-label", folded ? "Tampilkan bagian ini" : "Sembunyikan bagian ini"); }
+    sibs(h).forEach((n) => { n.classList.toggle("sec-fold", folded); if (folded) n.dataset.foldBy = h.id; else delete n.dataset.foldBy; });
+  }
+  // buka lipatan yang menutupi sebuah target sebelum digulir ke sana
+  function reveal(el) {
+    let f, guard = 0;
+    if (el && el.matches && el.matches("h2.folded")) setFold(el, false);
+    while (el && (f = el.closest(".sec-fold")) && guard++ < 6) { const h = document.getElementById(f.dataset.foldBy); if (!h) break; setFold(h, false); }
+  }
+  const byHash = (h) => { try { return h && h.length > 1 ? document.getElementById(decodeURIComponent(h.slice(1))) : null; } catch (e) { return null; } };
+  document.addEventListener("click", (e) => {
+    const a = e.target.closest && e.target.closest('a[href^="#"]');
+    if (a) reveal(byHash(a.getAttribute("href")));
+    const h = !a && e.target.closest && e.target.closest("h2.foldable");
+    if (h) { e.preventDefault(); setFold(h, !h.classList.contains("folded")); }
+  }, true);
+  addEventListener("hashchange", () => reveal(byHash(location.hash)));
+  const route0 = A.route;
+  if (route0) A.route = function () { reveal(byHash(location.hash)); return route0.apply(this, arguments); };
 
   function prepare(pg) {
     const P = A.PAGE[pg.id];
@@ -49,7 +82,7 @@
         const nav = document.createElement("nav");
         nav.className = "crumbs no-term"; nav.setAttribute("aria-label", "Lokasi halaman");
         const first = A.ORDER.find((id) => A.PAGE[id].part === P.part);
-        nav.innerHTML = `<a href="#mulai">Beranda</a><span aria-hidden="true">/</span>${first && first !== pg.id ? `<a href="#${first}">${esc(partName(P.part))}</a>` : `<span>${esc(partName(P.part))}</span>`}<span aria-hidden="true">/</span><span aria-current="page">${P.n ? "Bab " + P.n + " · " : ""}${P.short}</span>`;
+        nav.innerHTML = `<a href="#mulai">Beranda</a><span aria-hidden="true">/</span>${first && first !== pg.id ? `<a href="#${first}">${esc(partName(P.part))}</a>` : `<span>${esc(partName(P.part))}</span>`}<span aria-hidden="true">/</span><span aria-current="page">${pgLabel(P)}${P.short}</span>`;
         head.prepend(nav);
         head.classList.add("has-crumbs");
       }
@@ -60,11 +93,13 @@
       const min = Math.max(2, Math.round(words / 180));
       meta.innerHTML = `<span>± ${min} menit baca</span><span>Diperbarui Desember 2026</span>`;
       head.appendChild(meta);
-      // daftar isi ringkas untuk layar sempit
-      const box = document.createElement("details");
-      box.className = "toc-inline no-term";
-      box.innerHTML = `<summary>Di halaman ini</summary><ol></ol>`;
-      head.after(box);
+      // daftar isi ringkas untuk layar sempit (glosarium memakai baris huruf A–Z miliknya sendiri)
+      if (pg.id !== "glosarium") {
+        const box = document.createElement("details");
+        box.className = "toc-inline no-term";
+        box.innerHTML = `<summary>Di halaman ini</summary><ol></ol>`;
+        head.after(box);
+      }
     }
     // tautan pada judul
     headsOf(pg).forEach((h) => {
@@ -74,6 +109,10 @@
         h.id = id;
       }
       if (!$(".h-anchor", h)) h.insertAdjacentHTML("beforeend", `<a class="h-anchor" href="#${h.id}" aria-label="Tautan ke bagian ini">#</a>`);
+      if (!$(".sec-tog", h) && sibs(h).length) {
+        h.classList.add("foldable");
+        h.insertAdjacentHTML("beforeend", `<button type="button" class="sec-tog" aria-expanded="true" aria-label="Sembunyikan bagian ini" title="Sembunyikan / tampilkan"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10l5 5 5-5"/></svg></button>`);
+      }
     });
   }
 
@@ -82,21 +121,35 @@
     if (!pg) return;
     prepare(pg);
     document.body.dataset.part = partKey(A.PAGE[id].part.replace(/&amp;/g, "&"));
-    heads = headsOf(pg);
-    const list = heads.map((h) => `<li><a href="#${h.id}" data-toc="${h.id}">${esc(textOf(h))}</a></li>`).join("");
-    const show = heads.length >= 2;
-    document.body.classList.toggle("has-toc", show);
-    // tombol < dan > ke bab sebelum/sesudah, di samping "kembali ke atas"
+    // glosarium: daftar isi berupa huruf A–Z, bukan judul bagian
+    const az = id === "glosarium";
+    heads = az ? $$(".glos-letter", pg).filter((h) => h.offsetParent !== null) : headsOf(pg);
+    let list = heads.map((h) => `<li><a href="#${h.id}" data-toc="${h.id}">${esc(textOf(h))}</a></li>`).join("");
+    if (az) {
+      const byL = {};
+      heads.forEach((h) => { byL[h.textContent.trim()] = h.id; });
+      list = (window.GLOS_AZ || []).map((L) => byL[L]
+        ? `<li><a href="#${byL[L]}" data-toc="${byL[L]}">${L}</a></li>`
+        : `<li><span aria-hidden="true">${L}</span></li>`).join("");
+    }
+    // halaman tanpa judul bagian tetap mendapat daftar isi berisi judul halaman
+    if (!list) list = `<li><a href="#${id}" data-toc="${id}" class="on">${esc(textOf($("h1", pg) || pg))}</a></li>`;
+    document.body.classList.toggle("toc-az", az);
+    // tombol bab sebelumnya, ke atas, ke bawah, bab berikutnya; juga tombol < ^ v > di papan ketik
     const i = A.ORDER.indexOf(id), prev = A.ORDER[i - 1], next = A.ORDER[i + 1];
-    const nm = (k) => { const P = A.PAGE[k]; return (P.n ? "Bab " + P.n + " · " : "") + String(P.short).replace(/&amp;/g, "&"); };
-    const step = (k, cls, sym, lab) => k
-      ? `<a class="toc-step ${cls}" href="#${k}" title="${lab}: ${esc(nm(k))}" aria-label="${lab}: ${esc(nm(k))}">${sym}</a>`
-      : `<span class="toc-step ${cls}" aria-hidden="true">${sym}</span>`;
-    const navRow = `<div class="toc-nav">${step(prev, "prev", "‹", "Bab sebelumnya")}<a class="toc-top" href="#${id}">↑ Kembali ke atas</a>${step(next, "next", "›", "Bab berikutnya")}</div>`
-      + `<p class="toc-near">${prev ? `<a href="#${prev}"><span>‹ Sebelumnya</span>${esc(nm(prev))}</a>` : ""}${next ? `<a href="#${next}"><span>Berikutnya ›</span>${esc(nm(next))}</a>` : ""}</p>`;
-    toc.innerHTML = show ? `<p class="toc-h">Di halaman ini</p><ol>${list}</ol>${navRow}` : "";
+    const nm = (k) => { const P = A.PAGE[k]; return pgLabel(P) + String(P.short).replace(/&amp;/g, "&"); };
+    const step = (k, cls, d, lab, key) => k
+      ? `<a class="toc-step ${cls}" href="#${k}" title="${lab}: ${esc(nm(k))} (tombol ${key})" aria-label="${lab}: ${esc(nm(k))}">${ic(d)}</a>`
+      : `<span class="toc-step ${cls}" aria-hidden="true">${ic(d)}</span>`;
+    if (topNav) topNav.innerHTML = `<div class="toc-nav">${step(prev, "prev", "M14.5 6l-6 6 6 6", "Bab sebelumnya", "&lt;")}<i class="toc-sep"></i>`
+      + `<a class="toc-step toc-top" href="#${id}" title="Kembali ke atas (tombol ^)" aria-label="Kembali ke atas">${ic("M6 5h12M7.5 14.5l4.5-4.5 4.5 4.5")}</a>`
+      + `<a class="toc-step toc-bottom" href="#${id}" title="Ke paling bawah (tombol v)" aria-label="Ke paling bawah">${ic("M6 19h12M7.5 9.5l4.5 4.5 4.5-4.5")}</a>`
+      + `<i class="toc-sep"></i>${step(next, "next", "M9.5 6l6 6-6 6", "Bab berikutnya", "&gt;")}</div>`;
+    // daftar isi di kolom kanan (layar lebar) dan lipatan di bawah judul (layar sempit), di semua halaman
+    document.body.classList.add("has-toc");
+    toc.innerHTML = `<p class="toc-h">${az ? "Lompat ke huruf" : "Di halaman ini"}</p><ol${az ? ' class="toc-letters"' : ""}>${list}</ol>`;
     const box = pg.querySelector(":scope > .toc-inline");
-    if (box) { box.hidden = !show; box.querySelector("ol").innerHTML = list; }
+    if (box) box.querySelector("ol").innerHTML = list;
     spy();
   }
 
@@ -112,6 +165,16 @@
       if (r.top < t.top + 40 || r.bottom > t.bottom - 40) toc.scrollTop += r.top - t.top - t.height / 2;
     }
   }
+  // papan ketik: < bab sebelumnya, ^ kembali ke atas, v ke paling bawah, > bab berikutnya
+  document.addEventListener("keydown", (e) => {
+    if (e.ctrlKey || e.metaKey || e.altKey || e.defaultPrevented) return;
+    const t = e.target;
+    if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return;
+    const k = e.key === "Dead" && e.code === "Digit6" ? "^" : e.key;
+    const sel = k === "<" ? ".toc-step.prev" : k === ">" ? ".toc-step.next" : k === "^" ? ".toc-top" : k === "v" || k === "V" ? ".toc-bottom" : "";
+    const b = sel && topNav && topNav.querySelector("a" + sel);
+    if (b) { e.preventDefault(); b.click(); }
+  });
   let raf = 0;
   addEventListener("scroll", () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; spy(); }); }, { passive: true });
 
@@ -125,6 +188,7 @@
     const t = e.target.closest(".toc-inline a");
     if (t) t.closest("details").open = false;
     if (e.target.closest(".toc-top")) { e.preventDefault(); window.scrollTo({ top: 0, behavior: "smooth" }); }
+    if (e.target.closest(".toc-bottom")) { e.preventDefault(); window.scrollTo({ top: document.documentElement.scrollHeight, behavior: "smooth" }); }
   });
 
   // judul yang dibuat belakangan (mis. isi klaster, fokus produk) ikut masuk daftar isi

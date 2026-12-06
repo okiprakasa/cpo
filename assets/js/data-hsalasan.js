@@ -460,14 +460,140 @@
     uji: "Kodenya bergantung komposisi atau sifat barang. Tanpa hasil uji laboratorium, kode tidak bisa dipastikan."
   };
 
+
+  /* ---------- bagian uraian yang dipakai ----------
+     USE[kode] = frasa (atau daftar frasa) dalam uraian yang berlaku.
+     "bab|pos" = khusus bila pos itu yang dipakai. UI[produk][kode] menimpa.
+     Bagian uraian yang dipisah ";" dan tidak memuat frasa itu ditampilkan pudar. */
+  const USE = {
+    "12": "Biji dan buah mengandung minyak", "12.07": "buah mengandung minyak", "1207.10": "inti kelapa sawit",
+    "13": "sari dan ekstrak nabati lainnya", "13.02": "ekstrak nabati",
+    "14": "produk nabati tidak dirinci atau termasuk di tempat lain",
+    "15": ["Lemak dan minyak", "nabati"], "15|15.17": "lemak olahan yang dapat dimakan", "15|15.20": ["nabati", "produk pemisahannya"],
+    "15|15.22": ["Lemak dan minyak", "nabati"],
+    "15.11": ["Minyak kelapa sawit", "tidak dimodifikasi secara kimia"], "1511.90": "minyak dimurnikan",
+    "15.13": ["minyak inti sawit", "tidak dimodifikasi secara kimia"], "1513.21": "Minyak inti sawit", "1513.29": "minyak inti sawit/kelapa dimurnikan",
+    "15.16": "dihidrogenasi sebagian atau seluruhnya", "1516.20": ["nabati", "dihidrogenasi"],
+    "1516.20.34": "asal buah kelapa sawit", "1516.20.35": "asal inti sawit",
+    "15.17": "campuran atau olahan pangan dari lemak/minyak", "1517.10": "Margarin",
+    "15.18": "dimodifikasi kimia lainnya",
+    "15.20": "Gliserol, kasar", "1520.00": "Gliserol kasar", "1520.00.90": "air gliserol",
+    "15.22": "residu hasil pengolahan zat lemak", "1522.00": "residu hasil pengolahan zat lemak", "1522.00.90": "residu pengolahan zat lemak",
+    "17": "Gula", "17.02": "Gula lain", "1702.30": "sirup glukosa",
+    "18": "olahan kakao", "18.06": "Cokelat", "1806.20": "blok/batang > 2 kg",
+    "19": "susu", "19.01": "olahan pangan dari produk pos 04.01–04.04",
+    "22": "alkohol", "22.07": "Etil alkohol tidak didenaturasi ≥ 80% vol",
+    "23": "Residu dan sisa dari industri makanan", "23|23.09": "makanan hewan olahan", "23.06": "Bungkil", "2306.60": "inti kelapa sawit",
+    "2306.90": "residu padat lainnya",
+    "26": "abu", "26.21": "abu lainnya",
+    "27": "Bahan bakar mineral, minyak mineral dan produk distilasinya", "27.10": null,
+    "2710.12": "bensin", "2710.19": "minyak sedang & berat (termasuk solar/minyak diesel)",
+    "28": "Bahan kimia anorganik", "28.06": "Hidrogen klorida (asam klorida)", "28.07": "Asam sulfat", "2807.00.00": "Asam sulfat",
+    "28.09": "asam fosfat", "2809.20": "Asam fosfat",
+    "29.05": "Alkohol asiklik", "2905.19.00": "alkoholat logam, mis. natrium metoksida",
+    "29.10": "Epoksida", "29.15": "Asam monokarboksilat asiklik JENUH", "2915.70": "Asam palmitat", "2915.70.10": "Asam palmitat",
+    "2915.70.30": "ester asam stearat", "2915.90": "asam laurat",
+    "29.16": "Asam monokarboksilat asiklik TAK JENUH", "2916.15": ["Asam oleat", "esternya"],
+    "29.17": "Asam polikarboksilat", "2917.13": "Asam azelat",
+    "29.36": ["vitamin, alami atau sintetis", "konsentrat alami"], "2906.13": "Sterol",
+    "31.01": "nabati", "32": "pewarna", "32.03": "nabati", "3203.00": "konsentrat karotenoid alami",
+    "33": "kosmetik atau olahan perawatan diri", "33.04": "perawatan kulit",
+    "34": "zat aktif permukaan organik", "34|34.01": "Sabun", "34.01": "Sabun",
+    "3401.11": "batangan", "3401.20": "soap noodles", "3401.30": "cair atau krim",
+    "34.02": "Zat aktif permukaan organik (selain sabun)", "3402.49": "amfoterik",
+    "35": "enzim",
+    "38.02": "Karbon aktif", "3802.90": "tanah liat yang diaktifkan",
+    "38.23": "Asam lemak monokarboksilat industri", "3823.19": "asam lemak industri lainnya",
+    "38.24": "produk & olahan kimia dari industri kimia (termasuk campuran produk alami), tidak dirinci di pos lain",
+    "38.26": "Biodiesel", "3826.00": "Biodiesel", "3826.00.90": "campuran biodiesel dengan solar",
+    "39": "Plastik", "39.07": "poliester", "39.12": "Selulosa",
+    "44": "arang kayu", "44.02": "arang tempurung atau biji", "4402.20": "tempurung",
+    "47": "bahan berserat selulosa lainnya", "47.06": "bahan berserat selulosa lainnya"
+  };
+  // catatan singkat kenapa bagian itu yang dipakai
+  const USE_NOTE = {
+    "15|15.22": "Residu 15.22 masuk Bab 15 sebagai sisa pengolahan lemak dan minyak nabati.",
+    "15.18": "Minyak sudah diubah secara kimia (epoksidasi, metatesis, oksidasi, atau polimerisasi karena panas), di luar proses yang disebut pos 15.16.",
+    "15.17": "Campuran beberapa jenis lemak/minyak atau fraksinya yang diolah untuk pangan.",
+    "27.10": "Bukan minyak bumi, tetapi molekulnya hidrokarbon yang identik dengan fraksi minyak bumi; banyak negara memakai pos ini (lihat bagian kenapa bukan pos lain).",
+    "29.15": "Ester dan garam diklasifikasikan bersama asam pembentuknya (Catatan 5 Bab 29), jadi tetap pos asam monokarboksilat jenuh.",
+    "29.16": "Ester dan garam diklasifikasikan bersama asam pembentuknya (Catatan 5 Bab 29).",
+    "38.24": "Bagian pertama (pengikat cetakan/inti tuang untuk pengecoran logam) tidak berlaku. Barang ini masuk bagian kedua: produk kimia atau campuran yang tidak disebut di pos lain mana pun.",
+    "3824.99": "Sisa di pos 38.24: bukan pengikat cetakan (3824.10), karbida logam (3824.30), aditif semen (3824.40), mortar (3824.50), sorbitol (3824.60), atau campuran turunan halogen dan zat tertentu (3824.71 s.d. 3824.92).",
+    "38.26": "Biodiesel menurut Catatan 7 Bab 38: mono-alkil ester asam lemak, berjenis dipakai sebagai bahan bakar."
+  };
+  const UI = {};
+  const setU = (ids, map) => ids.split(" ").forEach((id) => { UI[id] = Object.assign(UI[id] || {}, map); });
+  setU("tbs", { "12.07": "buah mengandung minyak" });
+  setU("pk", { "12.07": "Biji" });
+  setU("olein stearin super-olein pmf super-hard-stearin cooking-oil red-edible-oil frying-fat", { "15.11": ["fraksinya", "tidak dimodifikasi secara kimia"], "1511.90": "fraksi minyak dimurnikan" });
+  setU("crude-olein crude-stearin", { "15.11": ["fraksinya", "tidak dimodifikasi secara kimia"], "1511.90": "fraksi minyak kasar" });
+  setU("crude-pk-olein crude-pk-stearin pk-olein pk-stearin super-pk-olein pk-mid", { "15.13": ["minyak inti sawit", "fraksinya"], "1513.29": "fraksinya" });
+  setU("interesterified opo", { "15.16": "diinteresterifikasi", "1516.20": ["nabati", "diinteresterifikasi"] });
+  setU("re-esterified mct", { "15.16": "direesterifikasi", "1516.20": ["nabati", "direesterifikasi"] });
+  setU("margarine", { "15.17": "Margarin" });
+  setU("uco", { "15.18": ["direbus", "dioksidasi", "dipolimerisasi dengan panas", "campuran/olahan tidak dapat dimakan dari lemak/minyak yang berbeda"] });
+  setU("glycerine-water", { "15.20": "air gliserol", "1520.00": "air gliserol" });
+  setU("glucose", { "17.02": "glukosa" });
+  setU("decanter-solid", { "23.06": "residu padat lainnya" });
+  setU("pke pkm", { "23.06": "Bungkil" });
+  setU("green-gasoline", { "2710.12": "bensin" });
+  setU("saf", { "2710.19": "minyak sedang" });
+  setU("gms egds", { "2915.70": ["asam stearat", "esternya"], "2915.70.30": "ester asam stearat" });
+  setU("metallic-soap", { "2915.70": ["asam stearat", "garam"], "2915.70.30": "Garam" });
+  setU("gml", { "2915.90": ["asam laurat", "esternya"] });
+  setU("myristic-acid", { "2915.90": "miristat" });
+  setU("alkyl-ester", { "2915.90": ["miristat", "esternya"] });
+  setU("acid-oil", { "38.23": "acid oil dari pemurnian", "3823.19": "acid oil dari pemurnian" });
+  setU("fatty-alcohol foh-residue", { "38.23": "alkohol lemak industri" });
+  setU("blend", { "38.26": "campurannya", "3826.00": "campurannya" });
+  setU("alkyd", { "39.07": "resin alkid" });
+  setU("bleaching-earth", { "38.02": "produk mineral alami yang diaktifkan" });
+  setU("opt", { "44": "Kayu" });
+  setU("palm-plywood fibreboard", { "44": "barang dari kayu" });
+  setU("biochar", { "44.02": "Arang kayu" });
+  setU("liquid-soap", { "34.01": "produk & olahan aktif permukaan organik untuk dipakai sebagai sabun" });
+  setU("soap-noodle soap-bar", { "34": "Sabun" });
+  setU("detergent", { "34": "olahan pencuci", "34.02": "olahan aktif permukaan & pencuci" });
+  setU("candle", { "34": null });
+
+  const ESC_RE = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  // pecah uraian di ";" yang tidak berada di dalam kurung
+  const parts = (t) => { const out = []; let dep = 0, cur = ""; for (const ch of t) { if (ch === "(") dep++; if (ch === ")") dep--; if (ch === ";" && dep === 0) { out.push(cur.trim()); cur = ""; } else cur += ch; } out.push(cur.trim()); return out.filter(Boolean); };
+  function useOf(id, key, hd) {
+    const o = UI[id] || {};
+    for (const k of [key + "|" + hd, key]) if (k in o) return o[k];
+    for (const k of [key + "|" + hd, key]) if (k in USE) return USE[k];
+    return undefined;
+  }
+  function noteOf(key, hd, desc) {
+    return USE_NOTE[key + "|" + hd] || USE_NOTE[key] || (/^Lain-lain/.test(desc) ? "Uraian sisa: barang tidak disebut di subpos atau pos tarif lain pada tingkat yang sama, jadi masuk 'lain-lain'." : "");
+  }
+  function markDesc(desc, ph) {
+    const list = ph == null ? [] : [].concat(ph);
+    const segs = parts(desc);
+    if (!list.length) return { html: esc(desc), cut: false };
+    // tiap frasa hanya menandai bagian uraian pertama yang memuatnya
+    const own = segs.map(() => []);
+    list.forEach((p) => { const i = segs.findIndex((seg) => seg.toLowerCase().includes(p.toLowerCase())); if (i >= 0) own[i].push(p); });
+    if (!own.some((o) => o.length)) return { html: esc(desc), cut: false };
+    const html = segs.map((seg, i) => {
+      if (!own[i].length) return `<span class="hk-off">${esc(seg)}</span>`;
+      let h = esc(seg);
+      own[i].forEach((p) => { h = h.replace(new RegExp(ESC_RE(esc(p)), "i"), (m) => `<mark class="hk-use">${m}</mark>`); });
+      return `<span class="hk-on">${h}</span>`;
+    }).join("; ");
+    return { html, cut: own.some((o) => !o.length) };
+  }
+
   function steps(code) {
     const d = DICT(), out = [];
     const ch = code.slice(0, 2), hd = headOf(code), sub = code.length >= 7 ? code.slice(0, 7) : null, full = code.length >= 10 ? code : null;
-    if (d[ch]) out.push(["Bab " + ch, d[ch].desc, "Bagian dan Bab dipilih dari sifat dasar barang. Judul Bab hanya petunjuk; yang mengikat teks pos dan Catatan Bab (KUMHS 1)."]);
+    if (d[ch]) out.push(["Bab " + ch, d[ch].desc, "Bagian dan Bab dipilih dari sifat dasar barang. Judul Bab hanya petunjuk; yang mengikat teks pos dan Catatan Bab (KUMHS 1).", ch]);
     const hdD = (hd && d[hd]) || d[code.slice(0, 4)];
-    if (hdD) out.push(["Pos " + hd, hdD.desc, "KUMHS 1: barang cocok dengan uraian pos ini."]);
-    if (sub && d[sub] && sub !== hd) out.push(["Subpos " + sub, d[sub].desc, "KUMHS 6: subpos dibandingkan dengan subpos lain di tingkat yang sama dalam pos itu."]);
-    if (full && d[full]) out.push(["Pos tarif " + full, d[full].desc, "Digit ke-7 dan ke-8 mengikuti uraian BTKI (AHTN) untuk Indonesia."]);
+    if (hdD) out.push(["Pos " + hd, hdD.desc, "KUMHS 1: barang cocok dengan uraian pos ini.", hd]);
+    if (sub && d[sub] && sub !== hd) out.push(["Subpos " + sub, d[sub].desc, "KUMHS 6: subpos dibandingkan dengan subpos lain di tingkat yang sama dalam pos itu.", sub]);
+    if (full && d[full]) out.push(["Pos tarif " + full, d[full].desc, "Digit ke-7 dan ke-8 mengikuti uraian BTKI (AHTN) untuk Indonesia.", full]);
     return out;
   }
 
@@ -484,7 +610,7 @@
       return `<div class="hk"><p>${esc(it.hsNote || "Barang ini umumnya tidak diperdagangkan dalam bentuk ini.")}</p>${br.length ? branches(br) : ""}</div>`;
     }
     return `<div class="hk">
-      ${st.length ? `<h5>Penelusuran langkah demi langkah</h5><ol class="hk-steps">${st.map(([lab, desc, rule]) => `<li><b>${codeText(lab)}</b> <span>${esc(desc)}</span><em>${esc(rule)}</em></li>`).join("")}</ol>` : ""}
+      ${st.length ? stepList(id, st, hd) : ""}
       ${why.length ? `<h5>Kenapa ${esc(hd ? "pos " + hd : "kode ini")} yang dipilih</h5><ul class="hk-why">${why.map((w) => `<li>${codeText(w)}</li>`).join("")}</ul>` : ""}
       ${it.basis ? `<p class="hk-basis"><b>Dasar hukum:</b> ${codeText(it.basis)}</p>` : ""}
       ${br.length ? branches(br) : multi ? `<h5>Bila kondisinya berbeda</h5><p>${codeText(it.hsNote)}</p>` : ""}
@@ -494,10 +620,20 @@
       ${P.cek ? `<p class="hk-cek"><b>Cek:</b> ${esc(P.cek)}</p>` : ""}
     </div>`;
   }
+  function stepList(id, st, hd) {
+    let cut = false;
+    const li = st.map(([lab, desc, rule, key]) => {
+      const m = markDesc(desc, useOf(id, key, hd)); cut = cut || m.cut;
+      const nt = noteOf(key, hd, desc);
+      return `<li><b>${codeText(lab)}</b> <span class="hk-desc">${m.html}</span>${nt ? `<span class="hk-unote">${codeText(nt)}</span>` : ""}<em>${esc(rule)}</em></li>`;
+    }).join("");
+    return `<h5>Penelusuran langkah demi langkah</h5>${cut ? `<p class="hk-legend"><mark class="hk-use">bertanda</mark> bagian uraian yang dipakai barang ini · <span class="hk-off">pudar</span> bagian uraian untuk barang lain</p>` : ""}<ol class="hk-steps">${li}</ol>`;
+  }
   function branches(br) {
     return `<h5>Bila kondisinya berbeda, kodenya ikut berbeda</h5><table class="hk-br"><thead><tr><th>Kondisi barang</th><th>Kode</th><th>Kenapa</th></tr></thead><tbody>${br.map(([k, c, r]) => `<tr><td data-l="Kondisi">${esc(k)}</td><td data-l="Kode">${link(c)}</td><td data-l="Kenapa">${codeText(r)}</td></tr>`).join("")}</tbody></table>`;
   }
 
   window.HSKAJIAN = (id, open) => `<details class="proc-deep hs-kaj"${open ? " open" : ""}><summary>Kajian HS: kenapa kode ini, dan kenapa bukan kode lain</summary>${kajian(id)}</details>`;
   window.HSKAJIAN.body = kajian;
+  window.HSKAJIAN._use = { USE, UI, useOf, parts, steps, firstCode, headOf };
 })();

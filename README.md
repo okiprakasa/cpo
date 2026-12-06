@@ -7,20 +7,20 @@ Situs edukasi interaktif (bahasa Indonesia, untuk orang awam) tentang kelapa saw
 - **Satu bab per layar.** Menu kiri adalah alur belajar berurutan; bab yang sudah dibuka diberi ✓. Di ponsel, menu ada di tombol ☰.
 - **Istilah bisa disentuh.** Semua istilah glosarium, nama produk, nama proses, dan kode HS di dalam teks otomatis bergaris titik-titik. Arahkan kursor (atau ketuk) untuk melihat artinya; istilah di dalam penjelasan itu bisa dibuka lagi (bertingkat). Di ponsel kartunya muncul dari bawah.
 - **Pencarian** (tombol `/`) mencari bab, produk, istilah, proses, dan kode HS sekaligus.
-- **Peta pikiran** menyajikan seluruh topik dalam empat susunan: gambaran besar, produk per klaster, proses → produk, dan produk per Bab HS.
+- **Mind map** menyajikan seluruh topik dalam empat susunan: gambaran besar, produk per klaster, proses → produk, dan produk per Bab HS.
 
 ## Isi
 
 | Bagian | Bab |
 |---|---|
-| Mulai | Selamat datang · Peta pikiran |
+| Overview | Starter guide · Mind map |
 | A · Bahan & pabrik | 1 Mengenal buah & CPO (termasuk mutu CPO Indonesia) · 2 Peta pabrik sawit (siapa memasok siapa, 12 jenis pabrik) · 3 Di pabrik kelapa sawit (8 stasiun, neraca 100 kg TBS, OER vs efisiensi, POME) · 4 Di pabrik minyak inti (KCP) · 5 Di refinery · 6 Di pabrik biodiesel · 7 Di pabrik oleokimia (tiap pabrik: stasiun, bahan masuk/keluar, neraca massa, mutu, produk & kode HS, tanya-jawab) |
 | B · Pengolahan & produk | Kimia minyak & lemak (asam lemak, trigliserida, ester, ikatan kimia & polar/nonpolar, struktur Lewis, katalog 18 reaksi dengan rumus dan rumus struktur, 28 molekul 3D yang bisa dibandingkan berdampingan) · Pohon industri & proses (9 klaster, ±170 produk, 33 proses; tiap klaster bisa dibuka langsung dari menu) |
 | C · Kode HS | Dasar kode HS & KUMHS · Kamus HS · Tabel produk → HS |
-| D · Pendalaman & isu hangat | Biodiesel/FAME (reaksi tiga tahap bolak-balik, profil asam lemak, bagan, animasi, mandatori B40 ke B50) · Fatty matter (kenapa 3824.99.99, 3826.00.90 atau 3823.19.90, dan kapan wajib uji lab) · Minyak residu PKS (POME oil, HAPOR, EFB oil, uji kewajaran volume) · Olein & RBDPO (ekspor terbesar) |
+| D · Pendalaman | Biodiesel/FAME (reaksi tiga tahap bolak-balik, profil asam lemak, bagan, animasi, mandatori B40 ke B50) · Fatty matter (kenapa 3824.99.99, 3826.00.90 atau 3823.19.90, dan kapan wajib uji lab) · Minyak residu PKS (POME oil, HAPOR, EFB oil, uji kewajaran volume) · Olein & RBDPO (ekspor terbesar) |
 | E · Latihan | Bank lebih dari 1.000 soal (pilihan ganda, benar/salah, menjodohkan, mengurutkan, hitungan) per produk, per kode HS, per bab, per klaster; soal yang belum pernah dijawab dan yang terakhir salah didahulukan |
-| Alat | Fokus produk · Kalkulator (rantai produk maju dan mundur dengan kisaran rendemen, neraca biodiesel, campuran B-xx) · Glosarium |
-| Lampiran | Sumber & batasan · Catatan penyusun: Permenperin 32/2024 · Ketentuan & penafian |
+| Tools | Fokus produk · Kalkulator (rantai produk maju dan mundur dengan kisaran rendemen, neraca biodiesel, campuran B-xx) · Uji laboratorium · Glosarium |
+| Appendix | Sumber & batasan · Catatan penyusun: Permenperin 32/2024 · Ketentuan & penafian |
 
 Nomor bab dihitung otomatis dari urutan `<section class="page">` di `index.html` untuk bagian berhuruf (A, B, C, D, …). Memindah, menambah, atau menghapus satu bab akan menggeser nomor sesudahnya dengan sendirinya, baik di menu maupun di label atas judul (`<p class="eyebrow" data-auto-eb>`).
 
@@ -46,12 +46,16 @@ assets/js/data-dasar.js    ← ±90 istilah dasar kimia untuk pemula + variasi k
 assets/js/data-istilah.js  ← ±130 istilah tambahan untuk orang awam (minyak vs minyak bumi, distilasi, ikatan kimia, istilah pabrik, dll.)
 assets/js/data-istilah-audit.js ← istilah hasil audit: singkatan (WCO, BBM, GRK, RED, dll.), kode C16/C18:1, dan variasi kata istilah lama
 assets/js/data-pabrik.js   ← bab pabrik: KCP, refinery, biodiesel, oleokimia (stasiun, neraca, mutu, kode HS, tanya-jawab) & peta pabrik
-assets/js/data-faq.js      ← tanya-jawab "kenapa?" untuk bab di Bagian A sampai D (ikut masuk pencarian utama)
+assets/js/data-faq.js      ← tanya-jawab (kenapa, apa, bagaimana, kapan, di mana) untuk bab di Bagian A sampai D (ikut masuk pencarian utama)
 assets/js/data-permno.js   ← nomor komoditas lampiran Permenperin 32/2024 (I.01 sampai V.36) per produk, untuk kolom tabel
+assets/js/data-permlim.js  ← batas nilai identifikasi teknis lampiran Permenperin 32/2024 per nomor komoditas, untuk kolom terakhir tabel uji lab
+assets/js/data-paramwhy.js ← penjelasan "kenapa diukur?" untuk tiap parameter mutu dan parameter proses
+assets/js/data-ujilab.js   ← uji laboratorium: jenis uji, metode standar (AOCS, ISO, SNI, ASTM, EN, JIS, MPOB, AOAC, dll.), instrumen, produk
 assets/js/app.js           ← dialog produk, animasi molekul, kalkulator, tabel
 assets/js/app-hs.js        ← ilustrasi, bagan, anatomi kode, pohon keputusan, Kamus HS
 assets/js/app-turunan.js   ← pohon industri per klaster & kartu proses
 assets/js/app-fokus.js     ← Fokus Produk & glosarium
+assets/js/app-ujilab.js    ← halaman Uji laboratorium (per produk, per uji, metode standar, instrumen)
 assets/js/app-shell.js     ← navigasi bab, menu, pencarian, isi bab baru
 assets/js/istilah.js       ← kartu istilah melayang bertingkat
 assets/js/mindmap.js       ← peta pikiran

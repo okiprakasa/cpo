@@ -127,9 +127,8 @@
   seg.innerHTML = `<span class="small muted">Warnai menurut:</span>` +
     [["cat", "Kategori produk"], ["bab", "Bab HS"]].map(([k, t]) => `<button type="button" class="seg-btn" data-tmode="${k}" aria-pressed="${k === mode}">${t}</button>`).join("");
 
-  function legend(spec) {
-    const lg = $("#cluLegend");
-    if (mode === "cat") {
+  function legend(spec, lg = $("#cluLegend"), m = mode) {
+    if (m === "cat") {
       const used = new Set(spec.nodes.filter((n) => n.item).map((n) => D.items[n.item].cat));
       lg.innerHTML = Object.entries(D.categories).filter(([k]) => used.has(k)).map(([k, v]) => `<span class="${k}"><i class="swatch" style="background:var(--c)"></i>${v.label}</span>`).join("");
     } else {
@@ -175,6 +174,9 @@
     pond: `<path d="M6 54c14-6 24 6 38 0s24 6 38 0 24 6 32 0v22H6z" class="g-water"/><path d="M14 52h20M48 50h22M84 52h18" class="g-oil-line"/><circle cx="30" cy="66" r="2" class="g-dot"/><circle cx="62" cy="70" r="2" class="g-dot"/><circle cx="92" cy="64" r="2" class="g-dot"/><path d="M60 40c0-12 14-12 14-24" class="g-steam"/><text x="78" y="16" class="g-tx">CH₄</text>`
   };
   /* penjelasan mendalam: alasan tiap langkah & perubahan parameter */
+  // penjelasan singkat "kenapa parameter ini yang diukur?" (data-paramwhy.js)
+  const pWhy = (p, ctx) => { const t = D.whyParam && D.whyParam(p, ctx); return t ? `<details class="p-why"><summary>kenapa diukur?</summary><p>${esc(t)}</p></details>` : ""; };
+  window.PWHY = pWhy;
   function procDeep(k, open) {
     const d = D.procDetail && D.procDetail[k];
     if (!d) return "";
@@ -183,10 +185,10 @@
       <p class="proc-goal"><b>Tujuan:</b> ${esc(d.goal)}</p>
       <h5>Langkah &amp; alasannya</h5>
       <ol class="why-steps">${d.steps.map(([s, w]) => `<li><b>${esc(s)}</b><span>${esc(w)}</span></li>`).join("")}</ol>
-      ${d.why && d.why.length ? `<h5>Tanya-jawab: kenapa?</h5><div class="qa">${d.why.map(([q, a]) => `<div class="qa-item"><p class="q">${esc(q)}</p><p class="a">${esc(a)}</p></div>`).join("")}</div>` : ""}
+      ${d.why && d.why.length ? `<h5>Tanya-jawab</h5><div class="qa">${d.why.map(([q, a]) => `<div class="qa-item"><p class="q">${esc(q)}</p><p class="a">${esc(a)}</p></div>`).join("")}</div>` : ""}
       <h5>Perubahan parameter (masuk → keluar)</h5>
       <div class="pt-wrap"><table class="param-table"><thead><tr><th scope="col">Parameter</th><th scope="col">Masuk</th><th scope="col">Keluar</th><th scope="col">Kenapa berubah / dampaknya</th></tr></thead>
-        <tbody>${d.params.map(([p, a, b, w]) => `<tr><th scope="row">${esc(p)}</th><td data-l="Masuk">${esc(a)}</td><td data-l="Keluar"><b>${esc(b)}</b></td><td data-l="Kenapa">${esc(w)}</td></tr>`).join("")}</tbody></table></div>
+        <tbody>${d.params.map(([p, a, b, w]) => `<tr><th scope="row">${esc(p)}${pWhy(p, "P:" + k)}</th><td data-l="Masuk">${esc(a)}</td><td data-l="Keluar"><b>${esc(b)}</b></td><td data-l="Kenapa">${esc(w)}</td></tr>`).join("")}</tbody></table></div>
       ${d.watch && d.watch.length ? `<h5>Yang harus dijaga</h5><ul class="watch">${d.watch.map((w) => `<li>${esc(w)}</li>`).join("")}</ul>` : ""}
     </details>`;
   }
@@ -258,5 +260,59 @@
   G.diagKeys($("#cluDiagram"));
 
   draw();
+
+  /* ---------- 2d. peta proses gabungan (halaman Peta pikiran) ---------- */
+  const allHost = $("#allFlow");
+  if (allHost) {
+    // satukan semua bagan klaster; kotak proses bernomor (#x) tetap milik klasternya
+    const seenE = new Set(), allEdges = [];
+    ORDER.forEach((k) => (D.flows[k] || []).forEach(([a, b]) => {
+      const fix = (n) => (n[0] === "@" && n.includes("#") ? n + "-" + k : n);
+      const e = [fix(a), fix(b)], key = e.join(">");
+      if (!seenE.has(key)) { seenE.add(key); allEdges.push(e); }
+    }));
+    const allSpec = layout(allEdges, flowNode);
+    let allMode = "cat", zoom = 1;
+    const allSeg = $("#allSeg");
+    allSeg.innerHTML = `<span class="small muted">Warnai menurut:</span>` +
+      [["cat", "Kategori produk"], ["bab", "Bab HS"]].map(([k, t]) => `<button type="button" class="seg-btn" data-amode="${k}" aria-pressed="${k === allMode}">${t}</button>`).join("");
+    const drawAll = () => {
+      G.renderDiagram(allHost, allSpec, allMode);
+      allHost.style.minWidth = Math.round(allSpec.width * 0.6 * zoom) + "px";
+      legend(allSpec, $("#allLegend"), allMode);
+      $$("[data-amode]", allSeg).forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.amode === allMode)));
+    };
+    const nItem = allSpec.nodes.filter((n) => n.item).length, nProc = allSpec.nodes.filter((n) => !n.item).length;
+    $("#allStat").textContent = `${nItem} produk dan ${nProc} kotak proses dari ${ORDER.length} klaster dalam satu bagan.`;
+    allSeg.addEventListener("click", (e) => { const b = e.target.closest("[data-amode]"); if (b) { allMode = b.dataset.amode; drawAll(); } });
+    $("#allZoom").addEventListener("click", (e) => {
+      const b = e.target.closest("[data-allz]"); if (!b) return;
+      const d = +b.dataset.allz;
+      zoom = d === 0 ? 1 : Math.min(2.2, Math.max(0.4, zoom * (d > 0 ? 1.25 : 0.8)));
+      drawAll();
+    });
+    // kotak proses: buka Bab 9 lalu tunjukkan kartu prosesnya
+    allHost.addEventListener("click", (e) => {
+      const s = e.target.closest("[data-proc]"); if (!s) return;
+      e.preventDefault(); e.stopPropagation();
+      const k = s.dataset.proc;
+      location.hash = "#pohon";
+      setTimeout(() => showProc(k), 120);
+    }, true);
+    G.diagKeys(allHost);
+    drawAll();
+    // saat halaman dibuka, arahkan bagan ke TBS (titik awal) supaya tidak mulai dari sudut kosong
+    const toStart = () => {
+      const wrap = allHost.parentElement, t = allSpec.nodes.find((n) => n.id === "tbs");
+      if (!t || !wrap.clientWidth) return;
+      const k = allHost.getBoundingClientRect().width / allSpec.width;
+      wrap.scrollTop = Math.max(0, (allSpec.top + t.r * allSpec.rowH) * k - wrap.clientHeight / 3);
+      wrap.scrollLeft = 0;
+    };
+    let started = false;
+    const onPage = () => { if (!started && window.APP && APP.current() === "mindmap") { started = true; setTimeout(toStart, 60); } };
+    document.addEventListener("pagechange", onPage);
+    setTimeout(onPage, 0);
+  }
   window.FAME_TREE = { select, showProc, layout, flowNode, procDeep, glyph, PSHORT };
 })();

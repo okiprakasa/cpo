@@ -605,9 +605,10 @@
     "me-oleo": "Pos 29.15 hanya untuk senyawa tunggal yang ditentukan secara kimia (Catatan Bab 29). Metil ester komersial (single/mid cut) umumnya campuran → 3824.99.99.",
     "fatty-acid": "Asam lemak 'berbasis palmitat' komersial adalah campuran; masuk 2915.70 hanya bila kemurniannya ≥90% (berat kering). Selebihnya 3823.19.90."
   };
-  $("#diffList").innerHTML = Object.keys(D.items).filter((id) => ["beda", "sebagian"].includes(D.items[id].cmp)).map((id) => {
+  $("#diffList").innerHTML = Object.keys(D.items).filter((id) => ["beda", "sebagian"].includes(D.items[id].cmp))
+    .sort((a, b) => D.items[a].name.localeCompare(D.items[b].name, "id", { sensitivity: "base", numeric: true })).map((id) => {
     const it = D.items[id];
-    return `<div class="diff">
+    return `<div class="diff" data-q="${esc([it.name, it.short || "", it.perm || "", it.hs || "", WHY[id] || it.why || it.hsNote].join(" ").toLowerCase())}">
       <h4>${esc(it.name)} <span class="cmp ${it.cmp}">${CMP[it.cmp]}</span></h4>
       <div class="row"><span>Permenperin</span><span class="mono muted">${esc(it.perm)}</span></div>
       <div class="row"><span>Analisis</span><span class="mono">${esc(it.hs)}</span></div>
@@ -615,6 +616,13 @@
       <div><button type="button" class="btn small" data-item="${id}">Lihat detail</button></div>
     </div>`;
   }).join("");
+
+  const dq = $("#diffQ");
+  if (dq) dq.addEventListener("input", () => {
+    const q = dq.value.trim().toLowerCase(); let n = 0;
+    $$("#diffList .diff").forEach((d) => { const ok = !q || d.dataset.q.includes(q); d.hidden = !ok; if (ok) n++; });
+    $("#diffEmpty").hidden = n > 0;
+  });
 
   /* ---------------- glosarium & sumber ---------------- */
   if (!D.glos) $("#glossary").innerHTML = D.glossary.map(([t, d]) => `<details><summary>${esc(t)}</summary><p>${esc(d)}</p></details>`).join("");

@@ -7,7 +7,7 @@
   <meta name="description" content="Panduan interaktif untuk orang awam: kelapa sawit dari TBS, pabrik kelapa sawit, CPO, sampai ratusan produk turunan: prosesnya, produk sampingnya, dan analisis kode HS (BTKI 2022).">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='fg' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23d92e1e'/%3E%3Cstop offset='.5' stop-color='%23f26b1d'/%3E%3Cstop offset='1' stop-color='%23fbbf33'/%3E%3C/linearGradient%3E%3CclipPath id='fc'%3E%3Crect x='32' y='0' width='32' height='64'/%3E%3C/clipPath%3E%3C/defs%3E%3Cpath d='M32 5 C34 6 36 7.5 38 8.6 C48 12 54 23 54 36 C54 49 44 58 32 58 C20 58 10 49 10 36 C10 23 16 12 26 8.6 C28 7.5 30 6 32 5 Z' fill='url(%23fg)'/%3E%3Cg clip-path='url(%23fc)'%3E%3Cpath d='M32 5 C34 6 36 7.5 38 8.6 C48 12 54 23 54 36 C54 49 44 58 32 58 C20 58 10 49 10 36 C10 23 16 12 26 8.6 C28 7.5 30 6 32 5 Z' fill='%23ea5a1f'/%3E%3Cpath d='M32 5 C34 6 36 7.5 38 8.6 C48 12 54 23 54 36 C54 49 44 58 32 58 C20 58 10 49 10 36 C10 23 16 12 26 8.6 C28 7.5 30 6 32 5 Z' transform='translate(32 35) scale(.88) translate(-32 -35)' fill='%23ffcf5a'/%3E%3Cellipse cx='32' cy='36' rx='10' ry='12.5' fill='%23b8692a'/%3E%3Cellipse cx='32' cy='36.4' rx='6.4' ry='8.4' fill='%23fff6dc'/%3E%3C/g%3E%3Cellipse cx='21' cy='26' rx='3.6' ry='8.5' transform='rotate(18 21 26)' fill='%23fff' opacity='.35'/%3E%3Cpath d='M32 58 C25 59 18 58 14 54 C20 52 26 54 30 56 Z' fill='%239ccc65'/%3E%3Cpath d='M32 58 C39 59 46 58 50 54 C44 52 38 54 34 56 Z' fill='%239ccc65'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="assets/css/style.css?v=19">
-  <link rel="stylesheet" href="assets/css/shell.css?v=44">
+  <link rel="stylesheet" href="assets/css/shell.css?v=60">
   <script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body>
@@ -29,6 +29,7 @@
         <kbd class="kbd" aria-hidden="true">/</kbd>
         <div class="search-results" id="gResults" role="listbox" hidden></div>
       </div>
+      <nav class="top-nav" id="topNav" aria-label="Pindah bab"></nav>
       <button class="icon-btn" id="themeBtn" type="button" aria-label="Ganti tema terang/gelap">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z" fill="currentColor"/></svg>
       </button>
@@ -44,7 +45,7 @@
     <main id="main" tabindex="-1">
 
       <!-- ===================================================== MULAI -->
-      <section class="page" id="mulai" data-part="Mulai" data-short="Selamat datang">
+      <section class="page" id="mulai" data-part="Overview" data-short="Starter guide">
         <header class="page-head">
           <p class="eyebrow">Panduan interaktif · CPO &amp; turunannya</p>
           <h1>Dari buah sawit ke ratusan produk, dan kode HS masing-masing</h1>
@@ -109,17 +110,18 @@
             <rect x="12" y="48" width="58" height="24" rx="12" fill="var(--c-utama)"/><rect x="150" y="12" width="60" height="20" rx="10" fill="var(--t-bahan)" stroke="var(--c-bahan)"/><rect x="150" y="50" width="60" height="20" rx="10" fill="var(--t-samping)" stroke="var(--c-samping)"/><rect x="150" y="88" width="60" height="20" rx="10" fill="var(--t-penolong)" stroke="var(--c-penolong)"/>
             <g fill="var(--muted)"><circle cx="274" cy="10" r="4"/><circle cx="274" cy="34" r="4"/><circle cx="274" cy="88" r="4"/><circle cx="274" cy="110" r="4"/></g>
           </svg>
-          <div><b>Peta pikiran</b><span>Seluruh topik dalam satu peta. Buka cabang yang ingin Anda dalami.</span></div>
+          <div><b>Mind map</b><span>Seluruh topik dalam satu peta. Buka cabang yang ingin Anda dalami.</span></div>
         </a>
       </section>
 
       <!-- ===================================================== MINDMAP -->
-      <section class="page wide" id="mindmap" data-part="Mulai" data-short="Peta pikiran" hidden>
+      <section class="page wide" id="mindmap" data-part="Overview" data-short="Mind map" hidden>
         <header class="page-head">
           <p class="eyebrow">Gambaran besar</p>
           <h1>Peta pikiran sawit</h1>
           <p class="lead">Ketuk titik <b>⊕</b> untuk membuka cabang, ketuk nama untuk penjelasan singkat. Geser untuk menggeser peta, gulir/cubit untuk memperbesar.</p>
         </header>
+        <h2 class="h-sec">Peta interaktif</h2>
         <div class="mm-tools">
           <div class="seg" role="group" aria-label="Susun peta menurut" id="mmMode">
             <button type="button" class="seg-btn" data-mm="besar" aria-pressed="true">Gambaran besar</button>
@@ -135,6 +137,21 @@
         </div>
         <div class="mm-wrap" id="mmWrap"><svg id="mm" role="img" aria-label="Peta pikiran"></svg></div>
         <p class="small muted">Warna cabang mengikuti kelompoknya. Titik berisi angka = jumlah cabang yang masih tertutup.</p>
+
+        <h2 class="h-sec" id="peta-proses-gabungan">Peta proses gabungan</h2>
+        <p>Semua bagan alir klaster di <a href="#pohon">Pohon industri &amp; proses</a> digabung menjadi satu bagan, dari TBS di kiri sampai produk paling hilir di kanan. Proses yang dipakai beberapa klaster (misalnya degumming, deodorisasi, atau trans/esterifikasi) hanya digambar sekali, sehingga terlihat satu proses memasok banyak jalur. Ketuk kotak produk untuk penjelasan singkat, atau kotak proses untuk membuka kartu prosesnya di Bab 9.</p>
+        <div class="diagram-tools">
+          <div class="seg" id="allSeg" role="group" aria-label="Warnai kotak berdasarkan"></div>
+          <div class="mm-actions" id="allZoom">
+            <button type="button" class="btn small" data-allz="-1" aria-label="Perkecil bagan">− Perkecil</button>
+            <button type="button" class="btn small" data-allz="0">Ukuran awal</button>
+            <button type="button" class="btn small" data-allz="1" aria-label="Perbesar bagan">+ Perbesar</button>
+          </div>
+        </div>
+        <div class="legend" id="allLegend"></div>
+        <p class="small muted swipe-hint">Geser bagan ke samping dan ke bawah →</p>
+        <div class="diagram-wrap flow-all-wrap"><div class="diagram" id="allFlow"></div></div>
+        <p class="small muted" id="allStat"></p>
       </section>
 
       <!-- ===================================================== BAHAN -->
@@ -175,7 +192,7 @@
           <b>Kenapa karoten &amp; DOBI CPO Indonesia rendah?</b> Panas dan tekanan tinggi saat sterilisasi, buah yang terlambat diolah, dan penyimpanan lama merusak β-karoten dan menurunkan DOBI. Akibatnya CPO lebih sulit dipucatkan di refinery, tanah pemucat lebih banyak, biaya naik.
         </div>
       
-        <h2 class="h-sec">Tanya-jawab: kenapa?</h2>
+        <h2 class="h-sec">Tanya-jawab</h2>
         <div class="faq" data-faq="bahan"></div>
       </section>
 
@@ -202,7 +219,7 @@
           Satu perusahaan sering memiliki beberapa jenis pabrik di satu lokasi, misalnya refinery, pabrik biodiesel, dan pabrik oleokimia yang dihubungkan pipa. Bagi klasifikasi barang, yang menentukan tetap wujud dan sifat barang saat diperdagangkan, bukan di pabrik mana ia dibuat.
         </div>
       
-        <h2 class="h-sec">Tanya-jawab: kenapa?</h2>
+        <h2 class="h-sec">Tanya-jawab</h2>
         <div class="faq" data-faq="pabrikpeta"></div>
       </section>
 
@@ -264,7 +281,7 @@
           Inti sawit diperas di <a href="#pabrikkcp">pabrik minyak inti</a> menjadi CPKO dan bungkil. CPO dimurnikan dan dipisah di <a href="#pabrikref">refinery</a>, lalu sebagian diubah menjadi bahan bakar di <a href="#pabrikbio">pabrik biodiesel</a> atau menjadi bahan kimia di <a href="#pabrikoleo">pabrik oleokimia</a>. Gambaran semua jenis pabrik ada di <a href="#pabrikpeta">Peta pabrik sawit</a>.
         </div>
       
-        <h2 class="h-sec">Tanya-jawab: kenapa?</h2>
+        <h2 class="h-sec">Tanya-jawab</h2>
         <div class="faq" data-faq="pks"></div>
       </section>
 
@@ -297,7 +314,7 @@
         <div class="card"><div class="table-wrap plain"><table class="simple-table hs-out" data-hsout="kcp"></table></div>
           <p class="small muted">Ketuk nama produk untuk penjelasan lengkap. Kode 8 digit tetap harus dicocokkan dengan BTKI yang berlaku.</p></div>
 
-        <h2 class="h-sec">Tanya-jawab: kenapa?</h2>
+        <h2 class="h-sec">Tanya-jawab</h2>
         <div class="faq" data-faq="kcp"></div>
       </section>
 
@@ -334,7 +351,7 @@
         <div class="card"><div class="table-wrap plain"><table class="simple-table hs-out" data-hsout="ref"></table></div>
           <p class="small muted">Ketuk nama produk untuk penjelasan lengkap. Kode 8 digit tetap harus dicocokkan dengan BTKI yang berlaku.</p></div>
 
-        <h2 class="h-sec">Tanya-jawab: kenapa?</h2>
+        <h2 class="h-sec">Tanya-jawab</h2>
         <div class="faq" data-faq="ref"></div>
       </section>
 
@@ -372,7 +389,7 @@
         <div class="card"><div class="table-wrap plain"><table class="simple-table hs-out" data-hsout="bio"></table></div>
           <p class="small muted">Ketuk nama produk untuk penjelasan lengkap. Kode 8 digit tetap harus dicocokkan dengan BTKI yang berlaku.</p></div>
 
-        <h2 class="h-sec">Tanya-jawab: kenapa?</h2>
+        <h2 class="h-sec">Tanya-jawab</h2>
         <div class="faq" data-faq="bio"></div>
       </section>
 
@@ -408,7 +425,7 @@
         <div class="card"><div class="table-wrap plain"><table class="simple-table hs-out" data-hsout="oleo"></table></div>
           <p class="small muted">Ketuk nama produk untuk penjelasan lengkap. Kode 8 digit tetap harus dicocokkan dengan BTKI yang berlaku.</p></div>
 
-        <h2 class="h-sec">Tanya-jawab: kenapa?</h2>
+        <h2 class="h-sec">Tanya-jawab</h2>
         <div class="faq" data-faq="oleo"></div>
       </section>
 
@@ -565,7 +582,7 @@
         </div>
         <p class="small muted">Ringkasan untuk belajar. Penentuan akhir tetap mengikuti teks pos, Catatan Bagian/Bab, KUMHS, dan hasil uji laboratorium; rinciannya ada di bagian C.</p>
       
-        <h2 class="h-sec">Tanya-jawab: kenapa?</h2>
+        <h2 class="h-sec">Tanya-jawab</h2>
         <div class="faq" data-faq="kimia"></div>
       </section>
 
@@ -609,7 +626,7 @@
         <p class="small muted">Bahan masuk → alat → produk keluar, analogi sehari-hari, urutan langkah, kondisi operasi khas, dan "kenapa caranya begitu". Angka kira-kira; tiap pabrik berbeda.</p>
         <div class="proc-grid" id="procCards"></div>
       
-        <h2 class="h-sec">Tanya-jawab: kenapa?</h2>
+        <h2 class="h-sec">Tanya-jawab</h2>
         <div class="faq" data-faq="pohon"></div>
       </section>
 
@@ -650,7 +667,7 @@
           <p class="small muted">Disederhanakan untuk edukasi. Aturan resmi: KUMHS 1 (teks pos &amp; catatan) selalu didahulukan, baru KUMHS 2–6. Ketuk kotak kode untuk membukanya di Kamus HS.</p>
         </div>
       
-        <h2 class="h-sec">Tanya-jawab: kenapa?</h2>
+        <h2 class="h-sec">Tanya-jawab</h2>
         <div class="faq" data-faq="hs"></div>
       </section>
 
@@ -661,6 +678,7 @@
           <h1>Kamus HS: dari kode ke produk</h1>
           <p class="lead">Pilih sebuah kode untuk melihat artinya, posisinya dalam hierarki, produk sawit apa saja yang masuk, dan contoh barang lain di kode yang sama.</p>
         </header>
+        <h2 class="h-sec">Telusuri kode</h2>
         <div class="table-tools">
           <input type="search" id="kq" placeholder="Cari kode atau kata: 3823, gliserol, biodiesel…" aria-label="Cari kode HS">
           <div class="chips" id="babChips" role="group" aria-label="Filter Bab"></div>
@@ -671,7 +689,7 @@
           <div class="kcard card" id="kcard" aria-live="polite"></div>
         </div>
       
-        <h2 class="h-sec">Tanya-jawab: kenapa?</h2>
+        <h2 class="h-sec">Tanya-jawab</h2>
         <div class="faq" data-faq="kamus"></div>
       </section>
 
@@ -682,6 +700,7 @@
           <h1>Tabel produk → kode HS</h1>
           <p class="lead">Semua produk dalam satu tabel. Kolom <b>Analisis HS</b> adalah hasil analisis penyusun untuk belajar; kolom Permenperin 32/2024 ditampilkan berdampingan sebagai perbandingan (lihat <a href="#permenperin">catatan penyusun</a>).</p>
         </header>
+        <h2 class="h-sec">Daftar produk dan kodenya</h2>
         <div class="table-tools">
           <input type="search" id="q" placeholder="Cari: hydrofat, gliserin, 1516, margarin…" aria-label="Cari produk atau kode HS">
           <div class="chips" id="catChips" role="group" aria-label="Filter kategori"></div>
@@ -692,13 +711,13 @@
           <table class="hs-table">
             <thead>
               <tr>
-                <th scope="col" data-col="no" aria-sort="none"><button type="button" class="th-sort" data-sort="no">No. <span class="muted">(hulu → hilir)</span> <span class="sort-i" aria-hidden="true">↕</span></button></th>
+                <th scope="col" data-col="no" aria-sort="none"><button type="button" class="th-sort" data-sort="no" title="Urutan dari hulu ke hilir">No. <span class="sort-i" aria-hidden="true">↕</span><span class="th-note">hulu → hilir</span></button></th>
                 <th scope="col" data-col="name" aria-sort="none"><button type="button" class="th-sort" data-sort="name">Produk <span class="sort-i" aria-hidden="true">↕</span></button></th>
                 <th scope="col" data-col="cat" aria-sort="none"><button type="button" class="th-sort" data-sort="cat">Kategori <span class="sort-i" aria-hidden="true">↕</span></button></th>
                 <th scope="col" data-col="hs" aria-sort="none"><button type="button" class="th-sort" data-sort="hs">Analisis HS (BTKI 2022) <span class="sort-i" aria-hidden="true">↕</span></button></th>
                 <th scope="col" data-col="conf" aria-sort="none"><button type="button" class="th-sort" data-sort="conf">Keyakinan <span class="sort-i" aria-hidden="true">↕</span></button></th>
-                <th scope="col" data-col="kom" aria-sort="none"><button type="button" class="th-sort" data-sort="kom">Komoditas Permenperin 32/2024 <span class="muted">(nomor lampiran)</span> <span class="sort-i" aria-hidden="true">↕</span></button></th>
-                <th scope="col" data-col="perm" aria-sort="none"><button type="button" class="th-sort" data-sort="perm">Pos tarif Permenperin 32/2024 <span class="muted">(pembanding)</span> <span class="sort-i" aria-hidden="true">↕</span></button></th>
+                <th scope="col" data-col="kom" aria-sort="none"><button type="button" class="th-sort" data-sort="kom">Komoditas Permenperin <span class="sort-i" aria-hidden="true">↕</span><span class="th-note">32/2024 · nomor lampiran</span></button></th>
+                <th scope="col" data-col="perm" aria-sort="none"><button type="button" class="th-sort" data-sort="perm">Pos tarif Permenperin <span class="sort-i" aria-hidden="true">↕</span><span class="th-note">32/2024 · pembanding</span></button></th>
               </tr>
             </thead>
             <tbody id="hsBody"></tbody>
@@ -711,12 +730,12 @@
           <span><i class="dot uji"></i><b>Uji lab</b>: bergantung komposisi</span>
         </div>
       
-        <h2 class="h-sec">Tanya-jawab: kenapa?</h2>
+        <h2 class="h-sec">Tanya-jawab</h2>
         <div class="faq" data-faq="tabel"></div>
       </section>
 
       <!-- ===================================================== PETA FAME -->
-      <section class="page wide" id="peta" data-part="D · Pendalaman &amp; isu hangat" data-short="Biodiesel (FAME)" hidden>
+      <section class="page wide" id="peta" data-part="D · Pendalaman" data-short="Biodiesel (FAME)" hidden>
         <header class="page-head">
           <p class="eyebrow" data-auto-eb></p>
           <h1>Biodiesel (FAME), dari kebun sampai SPBU</h1>
@@ -727,6 +746,7 @@
             <li>FAME dicampur solar menjadi B40 (sejak 2025).</li>
           </ul>
         </header>
+        <h2 class="h-sec">Gambaran singkat</h2>
         <div class="card eq-card">
           <p class="hero-card-title">Intinya, dalam satu kalimat</p>
           <div class="equation">
@@ -806,12 +826,12 @@
             <p class="isu-links">Pelajari juga: <a href="#pabrikbio">Di pabrik biodiesel</a> · <a href="#hitung">Kalkulator campuran</a></p>
           </article>
       
-        <h2 class="h-sec">Tanya-jawab: kenapa?</h2>
+        <h2 class="h-sec">Tanya-jawab</h2>
         <div class="faq" data-faq="peta"></div>
       </section>
 
       <!-- ===================================================== FATTY MATTER -->
-      <section class="page wide" id="fatty" data-part="D · Pendalaman &amp; isu hangat" data-short="Fatty matter" hidden>
+      <section class="page wide" id="fatty" data-part="D · Pendalaman" data-short="Fatty matter" hidden>
         <header class="page-head">
           <p class="eyebrow" data-auto-eb></p>
           <h1>Fatty matter: satu nama, beberapa "barang"</h1>
@@ -823,6 +843,7 @@
           </ul>
         </header>
 
+        <h2 class="h-sec">Dua arti "fatty matter"</h2>
         <div class="callout">
           <b>Dua arti "fatty matter".</b> (1) Sebagai <b>parameter uji</b>: keseluruhan senyawa berbasis lipid yang tidak larut air, yaitu trigliserida, di- &amp; monogliserida, asam lemak bebas, dan ester (mis. FAME). (2) Sebagai <b>nama aliran produk samping</b> di pabrik biodiesel. Dua arti ini sering tertukar dalam dokumen dagang.
         </div>
@@ -927,12 +948,12 @@
           </div>
         </div>
       
-        <h2 class="h-sec">Tanya-jawab: kenapa?</h2>
+        <h2 class="h-sec">Tanya-jawab</h2>
         <div class="faq" data-faq="fatty"></div>
       </section>
 
       <!-- ===================================================== MINYAK RESIDU -->
-      <section class="page" id="residu" data-part="D · Pendalaman &amp; isu hangat" data-short="Minyak residu PKS" hidden>
+      <section class="page" id="residu" data-part="D · Pendalaman" data-short="Minyak residu PKS" hidden>
         <header class="page-head">
           <p class="eyebrow" data-auto-eb></p>
           <h1>Minyak residu PKS: POME oil, HAPOR, EFB oil</h1>
@@ -1001,12 +1022,12 @@
             <p class="isu-links">Pelajari juga: <a href="#pks">Di pabrik kelapa sawit</a> · <a href="#olahan">Olein &amp; RBDPO: pungutan ekspor</a></p>
           </article>
       
-        <h2 class="h-sec">Tanya-jawab: kenapa?</h2>
+        <h2 class="h-sec">Tanya-jawab</h2>
         <div class="faq" data-faq="residu"></div>
       </section>
 
       <!-- ===================================================== OLEIN & RBDPO -->
-      <section class="page wide" id="olahan" data-part="D · Pendalaman &amp; isu hangat" data-short="Olein &amp; RBDPO" hidden>
+      <section class="page wide" id="olahan" data-part="D · Pendalaman" data-short="Olein &amp; RBDPO" hidden>
         <header class="page-head">
           <p class="eyebrow" data-auto-eb></p>
           <h1>Olein dan RBDPO: produk sawit yang paling banyak diekspor</h1>
@@ -1062,7 +1083,7 @@
           </article>
         <p class="small muted">Sumber: GAPKI (rilis kinerja 2025, 13 Maret 2026); siaran pers Kemendag tentang Permendag 2/2025; pemberitaan Kompas tentang Permendag 16/2026 (Juni 2026); ANTARA dan GAPKI tentang B50 (Juli–September 2026); USDA FAS GAIN Oilseeds Annual Indonesia 2026 dan Palm Oil Magazine tentang pungutan dan harga referensi (Desember 2026); Regulasi (EU) 2023/1115 dan 2025/2650 (EUDR); Regulasi (EU) 2023/915. Angka dan status dapat berubah; rujuk teks resmi di JDIH kementerian terkait dan EUR-Lex.</p>
       
-        <h2 class="h-sec">Tanya-jawab: kenapa?</h2>
+        <h2 class="h-sec">Tanya-jawab</h2>
         <div class="faq" data-faq="olahan"></div>
       </section>
 
@@ -1094,7 +1115,7 @@
       </section>
 
       <!-- ===================================================== FOKUS PRODUK -->
-      <section class="page wide" id="fokus" data-part="Alat" data-short="Fokus satu produk" hidden>
+      <section class="page wide" id="fokus" data-part="Tools" data-short="Fokus satu produk" hidden>
         <header class="page-head">
           <p class="eyebrow">Alat</p>
           <h1>Fokus produk: semua tentang satu produk</h1>
@@ -1114,7 +1135,7 @@
       </section>
 
       <!-- ===================================================== KALKULATOR -->
-      <section class="page" id="hitung" data-part="Alat" data-short="Kalkulator" hidden>
+      <section class="page" id="hitung" data-part="Tools" data-short="Kalkulator" hidden>
         <header class="page-head">
           <p class="eyebrow">Alat</p>
           <h1>Kalkulator: berapa yang keluar dari setiap ton?</h1>
@@ -1179,8 +1200,42 @@
         </div>
       </section>
 
+      <!-- ===================================================== UJI LAB -->
+      <section class="page wide" id="ujilab" data-part="Tools" data-short="Uji laboratorium" hidden>
+        <header class="page-head">
+          <p class="eyebrow">Alat</p>
+          <h1>Uji laboratorium</h1>
+          <p class="lead">Parameter apa yang diuji untuk tiap produk sawit, produk apa saja yang memakai satu jenis uji, metode standar yang diacu (AOCS, ISO, SNI, ASTM, European Norm, JIS, MPOB, AOAC, dan lainnya), serta instrumen yang dibutuhkan.</p>
+        </header>
+        <div class="lab-stats" id="labStats"></div>
+
+        <h2 class="h-sec">Cara membaca bagian ini</h2>
+        <p>Hasil laboratorium menentukan mutu, harga, dan sering juga kode HS sebuah produk sawit. Satu parameter biasanya punya beberapa metode standar dari penerbit berbeda; hasilnya umumnya sebanding, tetapi kontrak dan sertifikat analisis harus menyebut metode mana yang dipakai. Bagian ini bisa dibaca dari dua arah: pilih <b>produk</b> untuk melihat uji apa saja yang lazim, atau buka <b>pengujian</b> untuk melihat produk, metode, dan instrumennya.</p>
+        <p class="small muted">Kode metode ditulis seperti yang lazim dirujuk. Sebelum dipakai di kontrak atau laporan resmi, cek edisi terbaru ke penerbitnya. Untuk keperluan resmi, gunakan laboratorium penguji yang terakreditasi KAN (SNI ISO/IEC 17025).</p>
+
+        <h2 class="h-sec">Per produk</h2>
+        <div class="lab-pick"><label for="labItem">Pilih produk</label><select id="labItem"></select></div>
+        <div id="labByItem"></div>
+
+        <h2 class="h-sec">Per pengujian</h2>
+        <input type="search" id="labQ" class="lab-q" placeholder="Cari uji, metode, instrumen, atau produk: GC-FID, AOCS, Rancimat, PKE…" aria-label="Cari pengujian">
+        <div id="labTests" class="lab-tests"></div>
+
+        <h2 class="h-sec">Metode standar</h2>
+        <p>Kode dikelompokkan menurut penerbitnya. Ketuk nama uji untuk membuka penjelasannya.</p>
+        <div id="labStd" class="lab-std"></div>
+
+        <h2 class="h-sec">Instrumen</h2>
+        <input type="search" id="labIQ" class="lab-q" placeholder="Cari instrumen atau uji: GC-FID, titrator, Rancimat, protein…" aria-label="Cari instrumen">
+        <div id="labInst" class="lab-inst"></div>
+        <p class="muted" id="labIEmpty" hidden>Tidak ada instrumen yang cocok.</p>
+
+        <h2 class="h-sec">Tanya-jawab</h2>
+        <div class="faq" data-faq="ujilab"></div>
+      </section>
+
       <!-- ===================================================== GLOSARIUM -->
-      <section class="page" id="glosarium" data-part="Alat" data-short="Glosarium" hidden>
+      <section class="page" id="glosarium" data-part="Tools" data-short="Glosarium" hidden>
         <header class="page-head">
           <p class="eyebrow">Alat</p>
           <h1>Glosarium</h1>
@@ -1192,7 +1247,7 @@
       </section>
 
       <!-- ===================================================== SUMBER -->
-      <section class="page" id="sumber" data-part="Lampiran" data-short="Sumber &amp; batasan" hidden>
+      <section class="page" id="sumber" data-part="Appendix" data-short="Sumber &amp; batasan" hidden>
         <header class="page-head">
           <p class="eyebrow">Lampiran</p>
           <h1>Sumber &amp; batasan</h1>
@@ -1204,12 +1259,13 @@
       </section>
 
       <!-- ===================================================== PERMENPERIN -->
-      <section class="page" id="permenperin" data-part="Lampiran" data-short="Catatan penyusun: Permenperin 32/2024" hidden>
+      <section class="page" id="permenperin" data-part="Appendix" data-short="Catatan penyusun: Permenperin 32/2024" hidden>
         <header class="page-head">
-          <p class="eyebrow">Lampiran · Catatan penyusun</p>
+          <p class="eyebrow">Appendix · Catatan penyusun</p>
           <h1>Catatan penyusun tentang Permenperin 32/2024</h1>
           <p class="lead">Halaman ini berisi <b>pendapat pribadi penyusun</b>, bukan tafsir resmi dan bukan pendapat instansi mana pun. Permenperin 32/2024 tentang klasifikasi komoditas turunan kelapa sawit adalah peraturan yang sah dan mengikat sesuai ruang lingkupnya. Untuk keperluan yang diatur peraturan itu, yang berlaku tetap teks resminya.</p>
         </header>
+        <h2 class="h-sec">Pokok pikiran</h2>
         <div class="why-grid">
           <div class="card">
             <h3 class="h-card">Dua hal yang berbeda</h3>
@@ -1235,11 +1291,13 @@
           </ol>
         </div>
         <h2 class="h-sec">Daftar perbedaan menurut analisis penyusun</h2>
+        <input type="search" id="diffQ" class="lab-q" placeholder="Cari produk atau kode: PFAD, 3823, POME, metil ester…" aria-label="Cari daftar perbedaan">
         <div class="diff-list" id="diffList"></div>
+        <p class="muted" id="diffEmpty" hidden>Tidak ada produk yang cocok.</p>
       </section>
 
       <!-- ===================================================== KETENTUAN -->
-      <section class="page" id="ketentuan" data-part="Lampiran" data-short="Ketentuan &amp; penafian" hidden>
+      <section class="page" id="ketentuan" data-part="Appendix" data-short="Ketentuan &amp; penafian" hidden>
         <header class="page-head">
           <p class="eyebrow">Lampiran</p>
           <h1>Ketentuan penggunaan &amp; penafian</h1>
@@ -1296,24 +1354,28 @@
   <script src="assets/js/data-pks.js?v=17"></script>
   <script src="assets/js/data-dasar.js?v=17"></script>
   <script src="assets/js/data-istilah.js?v=9"></script>
-  <script src="assets/js/data-istilah-audit.js?v=4"></script>
+  <script src="assets/js/data-istilah-audit.js?v=5"></script>
   <script src="assets/js/data-pabrik.js?v=4"></script>
-  <script src="assets/js/data-faq.js?v=1"></script>
+  <script src="assets/js/data-faq.js?v=3"></script>
   <script src="assets/js/data-permno.js?v=1"></script>
-  <script src="assets/js/data-hsalasan.js?v=2"></script>
-  <script src="assets/js/app.js?v=20"></script>
+  <script src="assets/js/data-permlim.js?v=1"></script>
+  <script src="assets/js/data-paramwhy.js?v=1"></script>
+  <script src="assets/js/data-ujilab.js?v=5"></script>
+  <script src="assets/js/data-hsalasan.js?v=5"></script>
+  <script src="assets/js/app.js?v=21"></script>
   <script src="assets/js/app-hs.js?v=18"></script>
-  <script src="assets/js/app-turunan.js?v=18"></script>
-  <script src="assets/js/app-fokus.js?v=19"></script>
-  <script src="assets/js/app-shell.js?v=26"></script>
+  <script src="assets/js/app-turunan.js?v=21"></script>
+  <script src="assets/js/app-fokus.js?v=21"></script>
+  <script src="assets/js/app-ujilab.js?v=5"></script>
+  <script src="assets/js/app-shell.js?v=30"></script>
   <script src="assets/js/istilah.js?v=23"></script>
   <script src="assets/js/molekul3d.js?v=5"></script>
   <script src="assets/js/polarumus.js?v=1"></script>
   <script src="assets/js/ilustrasi.js?v=34"></script>
   <script src="assets/js/kalkulator.js?v=2"></script>
-  <script src="assets/js/kuis.js?v=20"></script>
+  <script src="assets/js/kuis.js?v=21"></script>
   <script src="assets/js/latihan.js?v=4"></script>
-  <script src="assets/js/mindmap.js?v=21"></script>
-  <script src="assets/js/dokumen.js?v=3"></script>
+  <script src="assets/js/mindmap.js?v=22"></script>
+  <script src="assets/js/dokumen.js?v=12"></script>
 </body>
 </html>
