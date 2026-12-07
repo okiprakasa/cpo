@@ -149,7 +149,8 @@
     document.body.classList.add("has-toc");
     toc.innerHTML = `<p class="toc-h">${az ? "Lompat ke huruf" : "Di halaman ini"}</p><ol${az ? ' class="toc-letters"' : ""}>${list}</ol>`;
     const box = pg.querySelector(":scope > .toc-inline");
-    if (box) box.querySelector("ol").innerHTML = list;
+    // judul yang sudah bernomor ("1. Atom ...") tidak diberi nomor daftar lagi
+    if (box) { const ol = box.querySelector("ol"); ol.innerHTML = list; ol.classList.toggle("pre-num", heads.some((h) => /^\d+[.)]\s/.test(textOf(h)))); }
     spy();
   }
 

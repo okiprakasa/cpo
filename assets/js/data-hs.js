@@ -42,13 +42,13 @@ Object.assign(window.FAME_DATA, {
       p: ["cpo"], c: ["pome-oil", "sbe-oil"] },
     "1511.90": { desc: "Lain-lain (minyak dimurnikan, fraksi minyak dimurnikan, fraksi minyak kasar)", note: "Semua minyak sawit yang bukan CPO." },
     "1511.90.20": { desc: "Minyak dimurnikan (refined oil)", note: "RBDPO: CPO yang sudah dihilangkan getah, warna, dan baunya.", p: ["rbdpo"] },
-    "1511.90.3x": { desc: "Fraksi minyak dimurnikan: pos tarif 1511.90.31 s.d. 1511.90.39", note: "Olein (cair) dan stearin (padat) dari RBDPO. Digit ke-8 membedakan fraksi padat/cair, kemasan ≤25 kg, dan spesifikasi, cek BTKI.",
+    "1511.90.3x": { desc: "Fraksi minyak dimurnikan: pos tarif 1511.90.31 s.d. 1511.90.39", note: "Olein (cair) dan stearin (padat) dari RBDPO. BTKI 2022: fraksi padat .31 (angka yodium 30 sampai < 40) dan .32; fraksi cair .36 (kemasan ≤ 25 kg), .37 (angka yodium 55 sampai < 60), dan .39.",
       p: ["olein", "stearin"], ex: ["Minyak goreng sawit kemasan", "Super olein"] },
     "1511.90.4x": { desc: "Fraksi minyak tidak dimurnikan, pos tarif 1511.90.41 s.d. 1511.90.49", note: "Fraksi dari CPO tanpa pemurnian.", ex: ["Crude palm olein", "Crude palm stearin"] },
     "15.13": { desc: "Minyak kelapa (kopra), minyak inti sawit atau minyak babassu dan fraksinya, dimurnikan maupun tidak, tetapi tidak dimodifikasi secara kimia",
       note: "Minyak 'laurat': dari inti sawit dan kelapa. Terpisah dari 15.11 karena sifatnya berbeda.", ex: ["Minyak kelapa", "RBD palm kernel olein"] },
     "1513.21": { desc: "Minyak inti sawit atau minyak babassu, minyak kasar" },
-    "1513.21.10": { desc: "Minyak inti sawit kasar (CPKO)", note: "Cek uraian digit ke-8 di BTKI.", p: ["cpko"] },
+    "1513.21.10": { desc: "Minyak inti sawit kasar (CPKO)", note: "BTKI 2022: minyak mentah, minyak kernel kelapa sawit; 1513.21.90 untuk babassu.", p: ["cpko"] },
     "15.16": { desc: "Lemak & minyak dan fraksinya yang dihidrogenasi sebagian atau seluruhnya, diinteresterifikasi, direesterifikasi atau dielaidinisasi",
       note: "Minyak yang sudah DIUBAH STRUKTURNYA secara kimia agar lebih padat/stabil.", ex: ["Hydrogenated palm stearin", "Lemak interesterifikasi untuk margarin"] },
     "15.18": { desc: "Lemak & minyak yang direbus, dioksidasi, didehidrasi, disulfurisasi, ditiup, dipolimerisasi dengan panas atau dimodifikasi kimia lainnya (kecuali 15.16); campuran/olahan tidak dapat dimakan dari lemak/minyak yang berbeda",
@@ -84,7 +84,7 @@ Object.assign(window.FAME_DATA, {
     "28.06": { desc: "Hidrogen klorida (asam klorida); asam klorosulfurik" },
     "2806.10.00": { desc: "Hidrogen klorida (asam klorida)", p: ["hcl"] },
     "28.07": { desc: "Asam sulfat; oleum" },
-    "2807.00.00": { desc: "Asam sulfat; oleum", p: ["h2so4"] },
+    "2807.00.10": { desc: "Asam sulfat dengan kadar H₂SO₄ lebih dari 80% menurut berat", note: "Asam sulfat teknis 98% yang dipakai di pabrik oleokimia; kadar 80% atau kurang masuk 2807.00.90.", p: ["h2so4"] },
     "28.09": { desc: "Difosfor pentaoksida; asam fosfat; asam polifosfat" },
     "2809.20": { desc: "Asam fosfat dan asam polifosfat", p: ["h3po4"] },
 
@@ -125,9 +125,11 @@ Object.assign(window.FAME_DATA, {
       ex: ["Biodiesel kedelai (SME)", "Biodiesel jelantah (UCOME)", "Coconut methyl ester"] },
     "3826.00": { desc: "Biodiesel dan campurannya (satu-satunya subpos)" },
     "3826.00.10": { desc: "Metil ester kelapa (CME)", ex: ["Coconut methyl ester"] },
-    "3826.00.21": { desc: "Metil ester sawit (termasuk inti sawit), kadar alkil ester 96,5% s.d. 98%", p: ["fame", "dfame"] },
-    "3826.00.22": { desc: "Metil ester sawit (termasuk inti sawit), kadar alkil ester di atas 98%", p: ["fame", "dfame"] },
-    "3826.00.90": { desc: "Lain-lain (biodiesel lain, campuran biodiesel dengan solar)", note: "Termasuk B40/B50: minyak bumi < 70% berat.", p: ["blend"], c: ["light-end"] }
+    "3826.00.21": { desc: "Metil ester sawit (termasuk inti sawit), kadar metil ester 96,5% s.d. 98%", p: ["fame", "dfame"] },
+    "3826.00.22": { desc: "Metil ester sawit (termasuk inti sawit), kadar metil ester di atas 98%", p: ["fame", "dfame"] },
+    "3826.00.29": { desc: "Metil ester sawit (termasuk inti sawit), lain-lain: kadar metil ester di bawah 96,5%", note: "BTKI 2022: masih biodiesel tanpa minyak bumi, tetapi tidak memenuhi uraian kadar .21 atau .22." },
+    "3826.00.30": { desc: "Biodiesel lain tanpa minyak bumi (bukan metil ester kelapa atau sawit)", note: "Misalnya metil ester dari jelantah campuran atau minyak lain." },
+    "3826.00.90": { desc: "Lain-lain: campuran biodiesel dengan solar (mengandung minyak bumi kurang dari 70% berat)", note: "Termasuk B40/B50: minyak bumi < 70% berat.", p: ["blend"], c: ["light-end"] }
   },
 
   /* ---------- Bagan alir lengkap (atas → bawah) ---------- */

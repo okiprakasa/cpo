@@ -96,7 +96,7 @@
     what: "Padatan basah yang dipisahkan decanter dari lumpur (sludge) stasiun klarifikasi. Berisi serat halus, sisa sel buah, mineral, dan sedikit minyak (±10–12% berat kering). Jumlahnya ±3,5% TBS bila PKS memakai decanter.",
     use: "Pupuk/kompos (dicampur tankos), pakan ternak, media budidaya maggot BSF, bahan bakar campuran.",
     proc: "pks",
-    hs: "ex 2306.90", hsNote: "Residu PADAT hasil ekstraksi minyak nabati (bukan dari inti sawit, sehingga bukan 2306.60) → subpos 'lainnya'. Digit 7–8 cek BTKI. Bila diolah menjadi kompos/pupuk → Bab 31.",
+    hs: "ex 2306.90", hsNote: "Residu PADAT hasil ekstraksi minyak nabati (bukan dari inti sawit, sehingga bukan 2306.60) → subpos 'lainnya'. BTKI 2022: 2306.90.10 khusus lembaga jagung, jadi residu ini 2306.90.90. Bila diolah menjadi kompos/pupuk → Bab 31.",
     basis: "KUMHS 1 & 6: pos 23.06 (bungkil & residu padat lain hasil ekstraksi lemak/minyak nabati).", conf: "sedang",
     perm: "belum dicek", cmp: "na", dk: [], dc: ["2306.90"]
   });

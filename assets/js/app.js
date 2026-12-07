@@ -380,8 +380,8 @@
       code = p.fame > 98 ? "3826.00.22" : "3826.00.21";
       title = "Biodiesel metil ester sawit";
       reasons.push(`Kadar metil ester ${fmt.format(p.fame)}% dan memenuhi spesifikasi bahan bakar → pos 38.26 (biodiesel), KUMHS 1.`);
-      reasons.push(p.fame > 98 ? "Kadar alkil ester di atas 98% → subpos 8 digit .22." : "Kadar alkil ester 96,5%–98% → subpos 8 digit .21.");
-      reasons.push("Bila bukan dari sawit (mis. jelantah campuran) → 3826.00.90.");
+      reasons.push(p.fame > 98 ? "Kadar metil ester di atas 98% → subpos 8 digit .22." : "Kadar metil ester 96,5%–98% → subpos 8 digit .21.");
+      reasons.push("Bila bukan metil ester sawit atau kelapa (mis. dari jelantah campuran) → 3826.00.30.");
     } else {
       if (fuel) { warn = true; reasons.push("⚠ Ditandai memenuhi spesifikasi bahan bakar, tetapi kadar metil ester < 96,5%, tidak konsisten. Dianalisis sebagai campuran biasa."); }
       const ranked = ["fame", "ffa", "gly", "oth"].sort((a, b) => p[b] - p[a]);
@@ -399,7 +399,7 @@
       code = cand[pick][0];
       reasons.push(cand[pick][2]);
       title = { fame: "Campuran metil ester", ffa: "Campuran asam lemak (sejenis acid oil)", gly: code.startsWith("1511") ? "Minyak sawit kasar (mutu rendah)" : "Residu pengolahan zat lemak", oth: "Residu pengolahan" }[pick];
-      if (pick === "fame") extra = "Jika produk ini jelas merupakan jenis yang digunakan sebagai bahan bakar (meski off-spec), pertimbangkan 3826.00.90.";
+      if (pick === "fame") extra = "Jika produk ini jelas merupakan jenis yang digunakan sebagai bahan bakar (meski off-spec), pertimbangkan 3826.00.29 (metil ester sawit dengan kadar metil ester di bawah 96,5%).";
       if (pick === "ffa" && p.ffa >= 90) extra = "Jika kemurnian satu jenis asam lemak ≥90% (oleat ≥85%) berat kering → Bab 29 (2915/2916).";
       if (pick === "oth") warn = true;
       if (Math.max(p.fame, p.ffa, p.gly, p.oth) < 50) { reasons.push("Tidak ada komponen yang melebihi 50%, karakter utama lemah; lampirkan hasil uji lengkap saat mengajukan penetapan klasifikasi."); warn = true; }

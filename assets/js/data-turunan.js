@@ -40,7 +40,7 @@
       an: "PMO yang sudah 'dicuci' dari lendir getahnya.",
       w: "PMO yang getahnya (fosfatida) sudah dihilangkan dengan asam fosfat/air. Belum dipucatkan, belum dihilangkan baunya.",
       u: "Umpan rafinasi lanjutan atau pabrik biodiesel/HVO.", pr: "degum",
-      hs: "1511.10.00", hn: "Degumming saja belum mengubah status 'kasar' (bandingkan teks subpos 1507.10 'kasar, di-degum maupun tidak').", b: "KUMHS 1 & 6: subpos 1511.10; Catatan Penjelasan pos 15.07–15.15.", cf: "sedang",
+      hs: "1511.10.00", hn: "Lampiran Permenperin 32/2024 (II.07) mencantumkan 1511.10.00, dengan warna tetap merah pekat (Lovibond 1\" Red ≥ 25,0) dan break test negatif. Catatan Penjelasan Subpos 1511.10 merujuk definisi 'mentah' di 1507.10: hanya dekantasi, sentrifugasi, atau penyaringan mekanis, dan warna, bau, serta rasa tidak berubah. Uraian 1507.10 menyebut tegas 'dihilangkan getahnya maupun tidak', sedangkan 1511.10 tidak.", b: "KUMHS 1 & 6: subpos 1511.10; lampiran Permenperin 32/2024; Catatan Penjelasan Subpos 1507.10 dan 1511.10.", cf: "sedang",
       pm: "1511.10.00", cm: "sama", dk: ["1511.10.00"] },
     "low-ffa-cpo": { n: "CPO ALB Rendah", a: "Low FFA Crude Palm Oil", k: "bahan", g: "hulu", s: "CPO ALB rendah",
       an: "CPO 'kelas premium': asam lemak bebasnya ditekan serendah mungkin.",
@@ -204,7 +204,7 @@
       an: "Minyak yang 'dikeraskan' dengan gas hidrogen: seperti mengubah minyak cair menjadi mentega padat.",
       w: "RBDPO/olein yang direaksikan dengan H₂ memakai katalis nikel, sehingga ikatan rangkap berkurang (angka yodium turun) dan titik leleh naik. Bisa parsial (lebih lunak) atau penuh (keras, angka yodium < 5).",
       u: "Lemak goreng industri (mi instan, snack), vanaspati, margarin, krimer, lilin/krayon (yang terhidrogenasi penuh).", pr: "hidro",
-      hs: "1516.20.34 / 1516.20.46", hn: "Lemak nabati dihidrogenasi: asal buah sawit. Dua baris 8 digit dibedakan bentuk barang (cek uraian BTKI).", b: "KUMHS 1: teks pos 15.16 'dihidrogenasi sebagian atau seluruhnya'; KUMHS 6.", cf: "sedang",
+      hs: "1516.20.34 / 1516.20.46", hn: "Lemak nabati dihidrogenasi asal buah sawit: 1516.20.34 dalam bentuk serpih, 1516.20.46 bentuk lain. SEN 2022 mensyaratkan angka yodium maksimum (minyak sawit 46, olein 50, stearin 25).", b: "KUMHS 1: teks pos 15.16 'dihidrogenasi sebagian atau seluruhnya'; KUMHS 6.", cf: "sedang",
       pm: "1516.20.34 · 1516.20.46", cm: "sama", dk: ["1516.20.34", "1516.20.46"] },
     "hydro-stearin": { n: "Stearin Sawit Terhidrogenasi", a: "Hydrogenated RBD Palm Stearin (flakes)", k: "utama", g: "pangan", s: "Stearin terhidrogenasi",
       an: "Stearin yang dikeraskan total, keping putih seperti lilin.",
@@ -218,9 +218,9 @@
       pm: "1516.20.35 · 1516.20.47", cm: "sama", dk: ["1516.20.35", "1516.20.47"] },
     interesterified: { n: "Lemak Interesterifikasi", a: "Interesterified fat (IE fat)", k: "utama", g: "pangan", s: "Lemak IE",
       an: "Seperti mengocok ulang 'kartu' asam lemak di tiap molekul supaya titik lelehnya pas, tanpa lemak trans.",
-      w: "Campuran stearin + olein/PKO yang posisi asam lemaknya diacak ulang secara kimia (natrium metoksida) atau enzim (lipase). Komposisi asam lemak sama, tetapi sifat leleh & kristalnya berubah.",
+      w: "Lemak sawit (misalnya stearin, atau stearin dengan olein sawit) yang posisi asam lemaknya diacak ulang secara kimia (natrium metoksida) atau enzim (lipase). Komposisi asam lemak sama, tetapi sifat leleh & kristalnya berubah.",
       u: "Hardstock margarin & shortening bebas trans, lemak roti, vanaspati bebas trans.", pr: "interest",
-      hs: "1516.20 (ex 1516.20.54)", hn: "Lemak nabati diinteresterifikasi. Digit 8 sesuai asal minyak, cek BTKI.", b: "KUMHS 1: teks pos 15.16 'diinteresterifikasi'.", cf: "sedang",
+      hs: "1516.20.54 · 1517.90", hn: "Satu jenis minyak (sawit beserta fraksinya) yang diinteresterifikasi → 1516.20.54 (uraian BTKI: dari kacang tanah, kelapa sawit, atau kelapa). Bila melibatkan lebih dari satu jenis minyak, misalnya stearin sawit dengan minyak inti sawit, Catatan Penjelasan 15.16 mengarahkannya ke 15.17.", b: "KUMHS 1: teks pos 15.16 'diinteresterifikasi'.", cf: "sedang",
       pm: "ex 1516.20.54", cm: "sama", dk: ["1516.20"], dc: ["1516.20.54"] },
     "re-esterified": { n: "Lemak Re-esterifikasi", a: "Re-esterified fats (palm olein/stearin based)", k: "utama", g: "pangan", s: "Lemak re-esterifikasi",
       an: "Merakit ulang trigliserida: asam lemak 'dipasang' kembali ke gliserol.",
@@ -439,7 +439,7 @@
     bioplastic: { n: "Bioplastik Berbasis Sawit", a: "PHA, poliester/poliuretan bio", k: "utama", g: "turunan", s: "Bioplastik",
       an: "Plastik yang bahan bakunya dari sawit, bukan minyak bumi.", w: "Biopolimer dari turunan sawit (mis. PHA hasil fermentasi, poliuretan dari poliol sawit).", u: "Kemasan, film, busa.", pr: "meta",
       hs: "3907 / 3913.90 (bentuk primer)", hn: "Poliester (PHA, PLA) → 3907; polimer alam dimodifikasi → 3913.90. Bentuk barang jadi → Bab 39 lainnya.", b: "Catatan Bab 39: menurut jenis polimer.", cf: "uji",
-      pm: "ex 3824.99.99 · 3913.90.00", cm: "sebagian", why: "Polimer bentuk primer masuk Bab 39 menurut jenis kimianya; 38.24 tidak tepat untuk polimer.", dk: [], dc: ["3913.90"] },
+      pm: "ex 3824.99.99 · 3913.90.00", cm: "sebagian", why: "Polimer bentuk primer masuk Bab 39 menurut jenis kimianya; 38.24 tidak tepat untuk polimer. Lampiran menulis 3913.90.00; di BTKI 2022 subpos 3913.90 terbagi menjadi .10 (protein dikeraskan), .20 (turunan kimia karet alam), .30 (polimer berbahan dasar pati), dan .90 (lain-lain).", dk: [], dc: ["3913.90"] },
 
     /* ---------- ENERGI ---------- */
     uco: { n: "Minyak Jelantah (UCO)", a: "Used Cooking Oil", k: "residu", g: "energi", s: "Jelantah (UCO)",
@@ -561,7 +561,7 @@
     hs: "1207.99.50", hsNote: "Tandan buah segar kelapa sawit, pos tarif tersendiri (dipakai juga di PMK 38/2024 tentang Bea Keluar). Subpos 1207.10 hanya untuk biji & inti.",
     basis: "KUMHS 1 & 6: pos 12.07, subpos 1207.99 'lain-lain'.", conf: "tinggi", perm: "– (tidak tercantum; PMK 38/2024: 1207.99.50)", cmp: "na"
   });
-  Object.assign(D.items["acid-oil"], { hs: "3823.19.10", hsNote: "Minyak asam (acid oil) hasil pemurnian: pos tarif tersendiri di bawah 3823.19.", conf: "sedang" });
+  Object.assign(D.items["acid-oil"], { hs: "3823.19.19", hsNote: "Minyak asam (acid oil) hasil pemurnian: pos tarif tersendiri di bawah 3823.19.", conf: "sedang" });
 
   /* ================= KAMUS HS, tambahan & perbaikan ================= */
   const H = D.hsDict;
@@ -587,37 +587,37 @@
     "1404.90.91": { desc: "Cangkang kernel (inti) kelapa sawit", note: "Uraian sesuai pemakaian di BTKI/PMK BK, cek teks resmi." },
     "1404.90.92": { desc: "Tandan kosong kelapa sawit" },
     "1404.90.99": { desc: "Lain-lain (serat, pelepah, dll.)" },
-    "1511.90.31": { desc: "Stearin dimurnikan: baris pertama (menurut angka yodium; cek BTKI)", note: "Struktur AHTN: stearin dibedakan menurut angka yodium." },
-    "1511.90.32": { desc: "Stearin dimurnikan: lainnya" },
+    "1511.90.31": { desc: "Fraksi padat (stearin) dimurnikan, angka yodium 30 atau lebih tetapi kurang dari 40", note: "Uraian BTKI 2022." },
+    "1511.90.32": { desc: "Fraksi padat (stearin) dimurnikan: lainnya (angka yodium di luar 30 sampai < 40)" },
     "1511.90.36": { desc: "Olein dimurnikan dalam kemasan berat bersih ≤ 25 kg", note: "Minyak goreng kemasan masuk di sini." },
-    "1511.90.37": { desc: "Olein dimurnikan lainnya: baris angka yodium tertentu (cek BTKI)" },
+    "1511.90.37": { desc: "Fraksi cair (olein) dimurnikan lainnya, angka yodium 55 atau lebih tetapi kurang dari 60" },
     "1511.90.39": { desc: "Olein dimurnikan: lainnya" },
-    "1511.90.41": { desc: "Fraksi padat (stearin) dari minyak kasar" },
-    "1511.90.42": { desc: "Fraksi cair (olein) kasar: baris spesifikasi tertentu (cek BTKI)" },
-    "1511.90.49": { desc: "Fraksi kasar: lainnya" },
+    "1511.90.41": { desc: "Fraksi padat (stearin) dari minyak tidak dimurnikan" },
+    "1511.90.42": { desc: "Fraksi lain (olein) dari minyak tidak dimurnikan, dalam kemasan berat bersih ≤ 25 kg" },
+    "1511.90.49": { desc: "Fraksi lain (olein) dari minyak tidak dimurnikan: lainnya (curah)" },
     "1513.29": { desc: "Lain-lain (minyak inti sawit/kelapa dimurnikan & fraksinya)" },
-    "1513.29.11": { desc: "Stearin inti sawit kasar" },
-    "1513.29.13": { desc: "Olein inti sawit kasar" },
-    "1513.29.91": { desc: "Stearin inti sawit dimurnikan (RBD)" },
+    "1513.29.11": { desc: "Fraksi padat dari minyak inti sawit tidak dimurnikan (stearin inti kasar)" },
+    "1513.29.13": { desc: "Lain-lain, dari minyak inti sawit tidak dimurnikan (olein inti sawit kasar)" },
+    "1513.29.91": { desc: "Fraksi padat dari minyak inti sawit (stearin inti dimurnikan)" },
     "1513.29.94": { desc: "Olein inti sawit dimurnikan (RBD)" },
     "1513.29.95": { desc: "Minyak inti sawit dimurnikan (RBD)" },
     "1516.20": { desc: "Lemak & minyak nabati beserta fraksinya, dihidrogenasi, diinteresterifikasi, direesterifikasi atau dielaidinisasi", note: "Rumah bagi hydrofat, lemak IE, lemak re-esterifikasi, MCT. Hanya untuk LEMAK (trigliserida), bukan asam lemak." },
-    "1516.20.2x": { desc: "Lemak & minyak re-esterifikasi (pos tarif 1516.20.21 s.d. .29 menurut asal minyak)" },
-    "1516.20.34": { desc: "Terhidrogenasi: asal buah kelapa sawit (kelompok bentuk pertama; cek BTKI)", note: "Data perdagangan memakai baris ini antara lain untuk keping stearin terhidrogenasi." },
-    "1516.20.35": { desc: "Terhidrogenasi: asal inti sawit (kelompok bentuk pertama; cek BTKI)" },
-    "1516.20.46": { desc: "Terhidrogenasi: asal buah kelapa sawit, bentuk lain (cek BTKI)" },
-    "1516.20.47": { desc: "Terhidrogenasi: asal inti sawit, bentuk lain (cek BTKI)" },
-    "1516.20.54": { desc: "Diinteresterifikasi: baris menurut asal minyak (cek BTKI)" },
+    "1516.20.2x": { desc: "Re-esterifikasi, dari minyak kelapa sawit (pos tarif 1516.20.21 s.d. .29)", note: "BTKI 2022: .21 buah sawit mentah, .22 buah sawit selain mentah, .23 inti sawit mentah, .24 inti sawit RBD, .25 olein inti mentah, .26 olein inti RBD, .29 lainnya. Re-esterifikasi dari minyak lain di 1516.20.11 s.d. .19." },
+    "1516.20.34": { desc: "Dihidrogenasi, dalam bentuk serpih: asal buah kelapa sawit", note: "Keping (flakes) stearin atau minyak sawit terhidrogenasi. Angka yodium maksimum menurut SEN 2022 untuk pos tarif ini: minyak sawit 46, olein 50, stearin 25, minyak inti sawit 15, olein inti 15, stearin inti 3 (Wijs)." },
+    "1516.20.35": { desc: "Dihidrogenasi, dalam bentuk serpih: asal inti sawit", note: "Angka yodium maksimum menurut SEN 2022 untuk pos tarif ini: minyak sawit 46, olein 50, stearin 25, minyak inti sawit 15, olein inti 15, stearin inti 3 (Wijs)." },
+    "1516.20.46": { desc: "Dihidrogenasi, dalam bentuk lain (bukan serpih): asal buah kelapa sawit", note: "Angka yodium maksimum menurut SEN 2022 untuk pos tarif ini: minyak sawit 46, olein 50, stearin 25, minyak inti sawit 15, olein inti 15, stearin inti 3 (Wijs)." },
+    "1516.20.47": { desc: "Dihidrogenasi, dalam bentuk lain (bukan serpih): asal inti sawit", note: "Angka yodium maksimum menurut SEN 2022 untuk pos tarif ini: minyak sawit 46, olein 50, stearin 25, minyak inti sawit 15, olein inti 15, stearin inti 3 (Wijs)." },
+    "1516.20.54": { desc: "Diinteresterifikasi: dari kacang tanah, kelapa sawit, atau kelapa", note: "Menurut Catatan Penjelasan 15.16, hanya bila modifikasinya melibatkan satu jenis lemak atau minyak; yang melibatkan lebih dari satu masuk 15.17 (dapat dimakan) atau 15.18." },
     "15.17": { desc: "Margarin; campuran atau olahan pangan dari lemak/minyak (atau fraksinya) dari berbagai jenis, selain pos 15.16", note: "Begitu lemak 'diracik' (dicampur jenis berbeda, diemulsikan) untuk pangan, pindah ke sini." },
     "1517.10": { desc: "Margarin, tidak termasuk margarin cair" },
     "1517.90": { desc: "Lain-lain" },
     "1517.90.10": { desc: "Ghee tiruan (vanaspati)" },
     "1517.90.20": { desc: "Margarin cair" },
-    "1517.90.4x": { desc: "Shortening (pos tarif 1517.90.4x menurut bahan utama; cek BTKI)" },
+    "1517.90.4x": { desc: "Lard imitasi; shortening (1517.90.43 shortening, 1517.90.44 lard imitasi)" },
     "1517.90.50": { desc: "Campuran/olahan padat lainnya (PMK 38/2024: bahan utama sawit, bentuk padat)" },
     "1517.90.90": { desc: "Lain-lain" },
     "15.18": { desc: "Lemak/minyak yang direbus, dioksidasi, didehidrasi, disulfurisasi, ditiup, dipolimerisasi dengan panas atau dimodifikasi kimia lainnya (selain 15.16); campuran tak dapat dimakan dari lemak/minyak berbeda", note: "Kuncinya: dimodifikasi kimia ATAU campuran minyak berbeda yang tak dapat dimakan. 'Tidak layak pangan' saja tidak cukup." },
-    "1518.00": { desc: "Satu-satunya subpos pos 15.18 (8 digit dibedakan jenis modifikasi/campuran, cek BTKI)" },
+    "1518.00": { desc: "Satu-satunya subpos pos 15.18", note: "BTKI 2022: .12 s.d. .19 lemak dan minyak yang dimodifikasi kimia (.14 kacang tanah, kedelai, sawit, atau kelapa); .20 campuran tak dapat dimakan dari lemak hewani; .32 s.d. .39 campuran tak dapat dimakan dari minyak nabati berbeda (.32 minyak sawit atau olein inti NBD/RBD, .38 buah atau inti sawit lainnya); .60 campuran hewani dan nabati; .90 lain-lain." },
     "17": { desc: "Gula dan kembang gula" },
     "17.02": { desc: "Gula lain (laktosa, maltosa, glukosa, fruktosa) murni secara kimia maupun tidak; sirup gula; madu tiruan; karamel" },
     "1702.30": { desc: "Glukosa & sirup glukosa, tanpa/dengan fruktosa < 20% berat kering" },
@@ -658,7 +658,7 @@
     "3802.10": { desc: "Karbon aktif" },
     "38.04": { desc: "Lindi sisa pembuatan pulp kayu (termasuk lignin sulfonat)" }, "3804.00": { desc: "Satu-satunya subpos" },
     "3823.11.00": { desc: "Asam stearat (industri)" },
-    "3823.19.10": { desc: "Minyak asam (acid oil) dari pemurnian", note: "Acid oil hasil asidulasi soap stock." },
+    "3823.19.19": { desc: "Minyak asam dari pemurnian: lain-lain (selain minyak asam kelapa 3823.19.11)", note: "Acid oil sawit hasil asidulasi soap stock." },
     "3823.70": { desc: "Alkohol lemak industri" },
     "39": { desc: "Plastik dan barang daripadanya" }, "39.13": { desc: "Polimer alam & polimer alam dimodifikasi, bentuk primer" }, "3913.90": { desc: "Lain-lain" },
     "44": { desc: "Kayu, barang dari kayu; arang kayu" }, "44.02": { desc: "Arang kayu (termasuk arang tempurung atau biji)" }, "4402.20": { desc: "Dari tempurung atau biji" }
@@ -674,8 +674,8 @@
   ["1511.90.31", "1511.90.32"].forEach((k) => { H[k].p.includes("stearin") || H[k].p.push("stearin"); });
   H["1207.99.50"].p.includes("tbs") || H["1207.99.50"].p.push("tbs");
   if (H["1207.10"] && H["1207.10"].p) H["1207.10"].p = H["1207.10"].p.filter((x) => x !== "tbs");
-  if (H["3823.19.10"]) H["3823.19.10"].p = ["acid-oil"];
-  Object.values(H).forEach((v) => { if (v.c && v.p) v.c = v.c.filter((x) => !v.p.includes(x)); if (v.c && v.c.includes("acid-oil") && v !== H["3823.19.10"]) v.c = v.c.filter((x) => x !== "acid-oil"); });
+  if (H["3823.19.19"]) H["3823.19.19"].p = ["acid-oil"];
+  Object.values(H).forEach((v) => { if (v.c && v.p) v.c = v.c.filter((x) => !v.p.includes(x)); if (v.c && v.c.includes("acid-oil") && v !== H["3823.19.19"]) v.c = v.c.filter((x) => x !== "acid-oil"); });
 
   /* ================= POHON KEPUTUSAN, pertanyaan tambahan ================= */
   const Q = D.dtree.questions;

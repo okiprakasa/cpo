@@ -17,8 +17,8 @@
       an: "CPO yang sudah 'dijernihkan', tetapi belum 'dihilangkan baunya'.",
       w: "Minyak hasil degumming + pemucatan, tepat sebelum masuk deodorizer. Getah, logam, sabun, dan sebagian pigmen sudah tersaring, tetapi ALB (±3–5%), bau, dan karoten yang belum terurai panas masih ada. Umumnya langsung diumpankan ke deodorizer; bila dijual sebagai bahan bakar dikenal sebagai IVO.",
       u: "Umpan deodorisasi (→ RBDPO + PFAD); bahan baku HVO/SAF dan oleokimia.", pr: "degum",
-      hs: "1511.90.20 (umumnya) / 1511.10.00", hn: "Sudah dipucatkan → praktik umum memperlakukannya sebagai minyak yang dimurnikan sebagian, subpos 1511.90 'lain-lain'. Bila hanya di-degumming tanpa pemucatan → masih 'kasar' 1511.10.",
-      b: "KUMHS 1 & 6. EN subpos 1507.10 (dipakai sebagai analogi untuk minyak nabati lain): minyak yang hanya di-degumming tetap tergolong 'kasar'. Pemucatan tidak disebut sebagai perlakuan yang masih 'kasar'.", cf: "sedang",
+      hs: "1511.90.20 (umumnya) / 1511.10.00", hn: "Sudah dipucatkan → bukan lagi minyak mentah, masuk 1511.90.20, satu-satunya pos tarif di 1511.90 untuk minyak utuh yang bukan fraksi. ALB yang masih tinggi tidak membuatnya mentah. Bila hanya di-degum tanpa pemucatan, lihat PMO tanpa getah (II.07), yang di lampiran Permenperin 32/2024 tercantum di 1511.10.00.",
+      b: "KUMHS 1 & 6. Catatan Penjelasan Subpos 1511.10 merujuk Catatan Penjelasan Subpos 1507.10, yang mengecualikan penyaringan dengan adsorpsi dari arti 'mentah'. Pemucatan dengan tanah pemucat adalah penyaringan adsorpsi dan mengubah warna.", cf: "sedang",
       pm: NT, cm: "na", dk: [], dc: ["1511.90.20", "1511.10.00"] },
     npo: { n: "Minyak Sawit Netral (NPO / NBDPO)", a: "Neutralised Palm Oil · Neutralised Bleached Deodorised Palm Oil", k: "antara", g: "rafinasi", s: "NPO / NBDPO",
       an: "Minyak yang ALB-nya 'disabunkan' dengan soda lalu dibuang: jalur rafinasi kimia.",
@@ -32,7 +32,7 @@
       an: "Ampas inti sawit yang minyaknya sudah 'dicuci habis' dengan pelarut.",
       w: "Bungkil hasil ekstraksi heksana atas PKE atau inti yang sudah dipres. Sisa minyak tinggal ±1–2% (PKE expeller ±8–10%), protein sedikit lebih tinggi.",
       u: "Pakan ternak (ruminansia, unggas dalam porsi terbatas), bahan bakar biomassa.", pr: "kernel",
-      hs: "2306.60 (8 digit: cek BTKI)", hn: "Bungkil & residu PADAT ekstraksi minyak inti sawit, sama dengan PKE; cara ekstraksi tidak mengubah pos.", b: "KUMHS 1 & 6: teks pos 23.06; EN 23.06 mencakup bungkil hasil pengempaan, ekstraksi pelarut, atau sentrifugasi.", cf: "tinggi",
+      hs: "2306.60.10 / .90", hn: "Bungkil & residu PADAT ekstraksi minyak inti sawit, sama dengan PKE; cara ekstraksi tidak mengubah pos.", b: "KUMHS 1 & 6: teks pos 23.06; EN 23.06 mencakup bungkil hasil pengempaan, ekstraksi pelarut, atau sentrifugasi.", cf: "tinggi",
       pm: "ex 2306.60.10 (PKE/PKM)", cm: "sama", dk: ["2306.60"] },
 
     /* ---------- PANGAN ---------- */
@@ -64,7 +64,7 @@
       an: "Lemak sawit 'ditata ulang' supaya susunannya meniru lemak ASI.",
       w: "Trigliserida dengan asam palmitat di posisi tengah (sn-2) dan asam oleat di kedua ujung, seperti lemak air susu ibu. Dibuat dari stearin sawit kaya tripalmitin + asam oleat dengan lipase spesifik posisi 1,3 (asidolisis enzimatis), lalu dimurnikan.",
       u: "Susu formula bayi (penyerapan lemak & kalsium lebih baik, feses lebih lunak).", pr: "interest",
-      hs: "1516.20 (ex 1516.20.54, cek BTKI)", hn: "Lemak yang diinteresterifikasi/re-esterifikasi secara enzimatis → 1516.20.", b: "EN 15.16: lemak yang diinteresterifikasi atau direesterifikasi, dimurnikan maupun tidak, tetapi tidak diolah lebih lanjut.", cf: "tinggi",
+      hs: "1516.20.54", hn: "Lemak yang diinteresterifikasi/re-esterifikasi secara enzimatis → 1516.20.", b: "EN 15.16: lemak yang diinteresterifikasi atau direesterifikasi, dimurnikan maupun tidak, tetapi tidak diolah lebih lanjut.", cf: "tinggi",
       pm: "ex 1516.20.54 (Inter-esterified Oil and Fats)", cm: "sama", dk: ["1516.20"] },
     "filled-milk": { n: "Susu Bubuk Berlemak Nabati (Fat-Filled Milk Powder)", a: "Fat-filled milk powder (FFMP)", k: "utama", g: "pangan", s: "Susu berlemak nabati",
       an: "Susu skim yang lemak susunya diganti minyak sawit, lalu dikeringkan.",

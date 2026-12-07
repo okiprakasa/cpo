@@ -733,3 +733,28 @@ select { width: 100%; padding: 10px 12px; border-radius: 10px; border: 1px solid
 .glossary .glos-body p { margin: 0; color: var(--ink); }
 .glossary .glos-body p.glos-x { color: var(--muted); font-size: .88rem; background: var(--bg-alt); border-radius: 8px; padding: 6px 10px; }
 .proc-chip::before { display: none; }
+
+/* peta proses gabungan: garis berwarna per kotak asal, sorot saat kotak ditunjuk */
+.dg-edge.multi { stroke-width: 1.9; opacity: .9; transition: opacity .15s, stroke-width .15s; }
+svg.hl .dg-edge.multi { opacity: .09; }
+svg.hl .dg-edge.multi.on { opacity: 1; stroke-width: 2.8; }
+svg.hl .dg-node[data-n]:not(.on) { opacity: .55; }
+
+/* pohon keputusan: catatan & pengecualian per pertanyaan */
+.dt-ex { margin-top: 8px; font-weight: 400; }
+.dt-ex > summary { cursor: pointer; font-size: .8rem; font-weight: 600; color: var(--pc, var(--accent)); list-style: none; }
+.dt-ex > summary::-webkit-details-marker { display: none; }
+.dt-ex > summary::before { content: "+ "; }
+.dt-ex[open] > summary::before { content: "\2212  "; }
+.dt-ex ul { margin: 6px 0 0; padding-left: 18px; font-size: .84rem; line-height: 1.5; color: var(--ink); }
+.dt-ex li { margin: 3px 0; }
+.dt-simple { margin-top: 14px; }
+.dt-simple ol { font-size: .9rem; line-height: 1.55; }
+.dt-simple li { margin: 6px 0; }
+
+/* contoh warna minyak: mentah vs dimurnikan */
+.oil-swatches { display: grid; grid-template-columns: repeat(auto-fit, minmax(115px, 1fr)); gap: 10px; margin: 14px 0 6px; }
+.oil-sw { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 10px; display: flex; flex-direction: column; gap: 4px; }
+.oil-sw > span { display: block; height: 38px; border-radius: 8px; box-shadow: inset 0 0 0 1px rgba(0,0,0,.08); }
+.oil-sw b { font-size: .9rem; }
+.oil-sw small { color: var(--muted); font-size: .78rem; line-height: 1.35; }

@@ -17,7 +17,7 @@ Situs edukasi interaktif (bahasa Indonesia, untuk orang awam) tentang kelapa saw
 | A · Bahan & pabrik | 1 Mengenal buah & CPO (termasuk mutu CPO Indonesia) · 2 Peta pabrik sawit (siapa memasok siapa, 12 jenis pabrik) · 3 Di pabrik kelapa sawit (8 stasiun, neraca 100 kg TBS, OER vs efisiensi, POME) · 4 Di pabrik minyak inti (KCP) · 5 Di refinery · 6 Di pabrik biodiesel · 7 Di pabrik oleokimia (tiap pabrik: stasiun, bahan masuk/keluar, neraca massa, mutu, produk & kode HS, tanya-jawab) |
 | B · Pengolahan & produk | Kimia minyak & lemak (asam lemak, trigliserida, ester, ikatan kimia & polar/nonpolar, struktur Lewis, katalog 18 reaksi dengan rumus dan rumus struktur, 28 molekul 3D yang bisa dibandingkan berdampingan) · Pohon industri & proses (9 klaster, ±170 produk, 33 proses; tiap klaster bisa dibuka langsung dari menu) |
 | C · Kode HS | Dasar kode HS & KUMHS · Kamus HS · Tabel produk → HS |
-| D · Pendalaman | Biodiesel/FAME (reaksi tiga tahap bolak-balik, profil asam lemak, bagan, animasi, mandatori B40 ke B50) · Fatty matter (kenapa 3824.99.99, 3826.00.90 atau 3823.19.90, dan kapan wajib uji lab) · Minyak residu PKS (POME oil, HAPOR, EFB oil, uji kewajaran volume) · Olein & RBDPO (ekspor terbesar) |
+| D · Pendalaman | Biodiesel/FAME (reaksi tiga tahap bolak-balik, profil asam lemak, bagan, animasi, mandatori B40 ke B50) · Fatty matter (kenapa 3824.99.99, 3826.00.90 atau 3823.19.90, dan kapan wajib uji lab) · Minyak residu PKS (POME oil, HAPOR, EFB oil, uji kewajaran volume) · Olein & RBDPO (ekspor terbesar) · Lemak interesterifikasi (yang berubah dan tidak, cara kimia dan enzimatik, parameter spesifikasi dan metode, cara membuktikan, nilai lampiran Permenperin, cabang kode HS) |
 | E · Latihan | Bank lebih dari 1.000 soal (pilihan ganda, benar/salah, menjodohkan, mengurutkan, hitungan) per produk, per kode HS, per bab, per klaster; soal yang belum pernah dijawab dan yang terakhir salah didahulukan |
 | Tools | Fokus produk · Kalkulator (rantai produk maju dan mundur dengan kisaran rendemen, neraca biodiesel, campuran B-xx) · Uji laboratorium · Glosarium |
 | Appendix | Sumber & batasan · Catatan penyusun: Permenperin 32/2024 · Ketentuan & penafian |
@@ -39,6 +39,7 @@ assets/js/data-hs.js       ← kamus HS, data bagan & pohon keputusan
 assets/js/data-turunan.js  ← produk turunan & klaster
 assets/js/data-proses.js   ← proses & susunan bagan per klaster
 assets/js/data-tambahan.js ← produk/proses tambahan, resep bahan
+assets/js/data-dtree.js   ← pohon keputusan HS: pertanyaan tambahan, catatan & pengecualian per pertanyaan, daftar hal yang disederhanakan
 assets/js/data-detail.js   ← alasan & parameter proses, spesifikasi mutu, ringkasan EN
 assets/js/data-glosarium.js← glosarium
 assets/js/data-pks.js      ← bab PKS & minyak residu, produk & istilah tambahan, sumber tambahan
@@ -47,6 +48,7 @@ assets/js/data-istilah.js  ← ±130 istilah tambahan untuk orang awam (minyak v
 assets/js/data-istilah-audit.js ← istilah hasil audit: singkatan (WCO, BBM, GRK, RED, dll.), kode C16/C18:1, dan variasi kata istilah lama
 assets/js/data-pabrik.js   ← bab pabrik: KCP, refinery, biodiesel, oleokimia (stasiun, neraca, mutu, kode HS, tanya-jawab) & peta pabrik
 assets/js/data-faq.js      ← tanya-jawab (kenapa, apa, bagaimana, kapan, di mana) untuk bab di Bagian A sampai D (ikut masuk pencarian utama)
+assets/js/data-faq2.js     ← tanya-jawab tambahan untuk semua bab, termasuk halaman yang sebelumnya belum punya tanya-jawab
 assets/js/data-permno.js   ← nomor komoditas lampiran Permenperin 32/2024 (I.01 sampai V.36) per produk, untuk kolom tabel
 assets/js/data-permlim.js  ← batas nilai identifikasi teknis lampiran Permenperin 32/2024 per nomor komoditas, untuk kolom terakhir tabel uji lab
 assets/js/data-paramwhy.js ← penjelasan "kenapa diukur?" untuk tiap parameter mutu dan parameter proses

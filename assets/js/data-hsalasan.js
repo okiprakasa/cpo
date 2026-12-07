@@ -54,7 +54,8 @@
     "15.16": {
       w: ["Uraian pos 15.16: lemak dan minyak serta fraksinya yang dihidrogenasi sebagian atau seluruhnya, diinteresterifikasi, direesterifikasi, atau dielaidinisasi, dimurnikan maupun tidak, tetapi tidak diolah lebih lanjut.",
           "Proses-proses itu mengubah susunan atau tingkat kejenuhan trigliserida, jadi barang tidak lagi 'tidak dimodifikasi secara kimia' seperti syarat pos 15.11 dan 15.13. Pos 15.16 menyebut proses ini secara tegas.",
-          "Barang tetap berupa trigliserida (lemak), jadi tetap di Bab 15. Digit ke-7 dan ke-8 BTKI dibedakan jenis proses, asal minyak (buah atau inti sawit), dan bentuk barang."],
+          "Barang tetap berupa trigliserida (lemak), jadi tetap di Bab 15. Digit ke-7 dan ke-8 BTKI dibedakan jenis proses, asal minyak (buah atau inti sawit), dan bentuk barang (serpih atau bentuk lain untuk lemak terhidrogenasi).",
+          "Catatan Penjelasan 15.16 membatasi pos ini pada modifikasi yang melibatkan satu jenis lemak atau minyak. Bila hidrogenasi atau interesterifikasi melibatkan lebih dari satu jenis, barang masuk 15.17 (dapat dimakan) atau 15.18."],
       n: [["15.11 / 15.13", "Kedua pos itu mensyaratkan minyak tidak dimodifikasi secara kimia. Hidrogenasi dan interesterifikasi termasuk modifikasi."],
           ["15.17", "Bila lemak terhidrogenasi dicampur dengan lemak lain atau diolah lebih lanjut (diemulsikan, ditekstur), barang menjadi olahan lemak pangan 15.17. Pos 15.16 hanya untuk yang 'tidak diolah lebih lanjut'."],
           ["15.18", "Uraian pos 15.18 secara tegas mengecualikan proses pos 15.16."],
@@ -65,7 +66,7 @@
           "Barang ini campuran lemak berbeda jenis (misalnya sawit dengan inti sawit atau lemak terhidrogenasi) atau sudah diolah sebagai lemak pangan (diemulsikan dengan air, ditekstur, ditambah pengemulsi). Karakter utamanya tetap lemak, sehingga masih di Bab 15.",
           "Subpos 1517.10 khusus margarin padat; 1517.90 untuk lainnya (ghee tiruan, margarin cair, shortening, campuran lain)."],
       n: [["15.11", "Campuran fraksi dari minyak sawit yang SAMA (misalnya olein dengan stearin sawit) tidak disebut di 15.17 dan tetap 15.11. Pos 15.17 butuh lemak yang berbeda jenis atau olahan."],
-          ["15.16", "Satu lemak terhidrogenasi atau terinteresterifikasi tanpa campuran dan tanpa olahan lanjut tetap 15.16."],
+          ["15.16", "Satu lemak terhidrogenasi atau terinteresterifikasi tanpa campuran dan tanpa olahan lanjut tetap 15.16. Sebaliknya, lemak yang dimodifikasi bersama dari lebih dari satu jenis minyak justru masuk 15.17 menurut Catatan Penjelasan."],
           ["21.06", "Pos 21.06 untuk olahan pangan yang karakternya bukan lagi lemak (misalnya krimer). Bila lemak masih komponen utama dan fungsinya sebagai lemak, barang tetap 15.17."],
           ["18.06", "Bila mengandung kakao dan berfungsi sebagai cokelat, barang pindah ke 18.06."]],
       cek: "Komposisi lemak (satu jenis atau campuran), kadar air (emulsi), bentuk (padat atau cair), dan bahan tambahan." },
@@ -262,7 +263,7 @@
     "38.23": {
       w: ["Uraian pos 38.23: asam lemak monokarboksilat industri; minyak asam (acid oil) dari pemurnian; alkohol lemak industri. Pos ini menyebut barangnya secara khusus (KUMHS 1).",
           "Catatan 1 Bab 15 mengeluarkan asam lemak industri dan acid oil dari Bab 15, jadi walaupun asalnya minyak sawit, barang yang karakter utamanya asam lemak bebas tidak lagi 'minyak'.",
-          "Di tingkat subpos (KUMHS 6): asam stearat 3823.11, asam oleat 3823.12, asam lemak tall oil 3823.13, lainnya 3823.19, alkohol lemak 3823.70. BTKI memberi pos tarif khusus untuk acid oil (3823.19.10), PFAD (3823.19.20), dan PKFAD (3823.19.30)."],
+          "Di tingkat subpos (KUMHS 6): asam stearat 3823.11, asam oleat 3823.12, asam lemak tall oil 3823.13, lainnya 3823.19, alkohol lemak 3823.70. BTKI memberi pos tarif khusus untuk acid oil (3823.19.11 asal kelapa, 3823.19.19 lainnya), PFAD (3823.19.20), dan PKFAD (3823.19.30)."],
       n: [["15.11 / 15.13", "Bila trigliserida masih dominan, barang tetap minyak di Bab 15 (KUMHS 3b)."],
           ["29.15 / 29.16 / 29.05", "Bila kemurnian satu senyawa 90% atau lebih (asam oleat 85%) atas berat kering, barang menjadi senyawa tunggal di Bab 29."],
           ["15.22", "Residu yang didominasi gliserida, polimer, atau sabun masuk 15.22; yang didominasi asam lemak bebas masuk 38.23 karena disebut lebih khusus."],
@@ -279,11 +280,11 @@
     "38.26": {
       w: ["Uraian pos 38.26: biodiesel dan campurannya, tidak mengandung atau mengandung minyak bumi kurang dari 70% berat. Catatan 7 Bab 38 mendefinisikan biodiesel sebagai mono-alkil ester asam lemak dari lemak dan minyak hewani atau nabati, yang berjenis dipakai sebagai bahan bakar.",
           "Barang ini metil ester asam lemak sawit dengan sifat bahan bakar (memenuhi SNI 7182). Pos yang menyebut barangnya secara khusus (38.26) didahulukan dari pos sisa 38.24 (KUMHS 3a).",
-          "BTKI membagi 8 digit: metil ester kelapa (3826.00.10), metil ester sawit dengan kadar alkil ester 96,5–98% (3826.00.21) atau di atas 98% (3826.00.22), dan lainnya termasuk campuran dengan solar (3826.00.90)."],
+          "BTKI membagi 8 digit: metil ester kelapa (3826.00.10), metil ester sawit dengan kadar metil ester 96,5–98% (3826.00.21) atau di atas 98% (3826.00.22), metil ester sawit lainnya (3826.00.29), dan biodiesel lain (3826.00.30); semuanya tanpa minyak bumi. Campuran dengan solar yang minyak buminya kurang dari 70% berat masuk 3826.00.90."],
       n: [["38.24", "Metil ester yang tidak berjenis bahan bakar (misalnya untuk oleokimia, atau campuran dengan banyak pengotor) tidak memenuhi definisi biodiesel dan masuk 38.24."],
           ["27.10", "Campuran yang mengandung minyak bumi 70% berat atau lebih masuk 2710.20."],
           ["29.15 / 29.16", "Ester tunggal murni untuk keperluan kimia masuk Bab 29; biodiesel adalah campuran ester berjenis bahan bakar."]],
-      cek: "Kadar alkil ester, parameter SNI 7182 (titik nyala, angka setana, kekentalan, gliserol total), dan kadar minyak bumi bila berupa campuran." },
+      cek: "Kadar metil ester, parameter SNI 7182 (titik nyala, angka setana, kekentalan, gliserol total), dan kadar minyak bumi bila berupa campuran." },
     "39.07": {
       w: ["Pos 39.07 mencakup poliester, resin alkid, polieter, dan resin epoksi dalam bentuk primer (Catatan 6 Bab 39: cairan, pasta, bubuk, butiran, dan sejenisnya). Resin alkid disebut di subpos 3907.50."],
       n: [["15.18", "Minyak yang hanya dimodifikasi kimia (misalnya diepoksidasi) masih minyak 15.18; setelah menjadi polimer, pindah ke Bab 39."],
@@ -324,8 +325,8 @@
     "inedible-rbdpo": { n: [["15.18", "Pos 15.18 bagian kedua menuntut campuran dari minyak yang BERBEDA. RBDPO non-pangan adalah satu jenis minyak, jadi syaratnya tidak terpenuhi. Denaturasi juga tidak memindahkan pos (Catatan Bab 15)."]] },
     olein: { w: ["Olein adalah fraksi cair minyak dimurnikan. Digit ke-8 dibedakan kemasan (≤ 25 kg di .36) dan angka yodium."] },
     stearin: { w: ["Stearin adalah fraksi padat minyak dimurnikan, pos tarif .31 atau .32 menurut angka yodium."] },
-    dpmo: { w: ["Catatan Penjelasan untuk minyak nabati (dengan analogi teks subpos 1507.10 'kasar, di-degum maupun tidak') memperlakukan minyak yang hanya di-degumming sebagai minyak kasar."] },
-    dbpo: { w: ["Pemucatan tidak disebut sebagai perlakuan yang masih 'kasar', sehingga praktik umum memasukkannya ke 1511.90."] },
+    dpmo: { w: ["Lampiran Permenperin 32/2024 (II.07) mencantumkan PMO tanpa getah di 1511.10.00, dengan syarat warna tetap merah pekat dan break test negatif. Catatan Penjelasan Subpos 1511.10 merujuk definisi 'mentah' di 1507.10, yang menilai antara lain apakah warna, bau, dan rasa minyak berubah."] },
+    dbpo: { w: ["Catatan Penjelasan Subpos 1507.10, yang dirujuk subpos 1511.10, mengecualikan penyaringan dengan adsorpsi dari arti 'mentah'. Pemucatan dengan tanah pemucat adalah penyaringan adsorpsi, sehingga minyak masuk 1511.90.20."] },
     npo: { w: ["Netralisasi dengan soda hanya membuang asam lemak bebas sebagai sabun; trigliseridanya tidak berubah, jadi tetap 'tidak dimodifikasi secara kimia'."] },
     "frying-fat": { b: [["Hanya campuran fraksi minyak sawit (olein + stearin)", "1511.90.3x", "Campuran fraksi dari minyak yang SAMA tidak disebut di 15.17, jadi tetap pos minyak asalnya."],
                         ["Dicampur minyak lain atau lemak terhidrogenasi", "1517.90.90", "Sudah campuran lemak berbeda jenis, sesuai uraian 15.17."]] },
@@ -347,17 +348,17 @@
       b: [["Trigliserida dominan", "1511.10.00", "Masih minyak sawit kasar, walaupun ALB-nya tinggi."], ["ALB dominan", "3823.19.90", "Karakter utama asam lemak industri atau acid oil (KUMHS 3b)."]] },
     "refined-tech-oil": { b: [["100% minyak sawit, tidak teroksidasi", "1511.90.20", "Minyak sawit yang dimurnikan tanpa modifikasi kimia."],
                               ["Campuran minyak berbeda (misalnya dengan jelantah) atau teroksidasi", "1518.00", "Memenuhi uraian 15.18."]] },
-    ivo: { b: [["Sudah degum dan bleach", "1511.90.20", "Dimurnikan sebagian; subpos 1511.90."], ["Hanya degum", "1511.10.00", "Masih minyak kasar."]] },
+    ivo: { b: [["Sudah degum dan bleach", "1511.90.20", "Dimurnikan sebagian; subpos 1511.90."], ["Hanya degum", "1511.10.00", "Sejalan dengan lampiran Permenperin 32/2024 untuk PMO tanpa getah (II.07): warna tetap pekat dan break test negatif."]] },
     rpo: { b: [["Masih mentah", "1511.10.00", "Belum dimurnikan."], ["Sudah dimurnikan (walau tanpa pemucatan)", "1511.90.20", "Sudah keluar dari status kasar."], ["Berupa olein dimurnikan", "1511.90.3x", "Fraksi cair minyak dimurnikan."]] },
     ilo: { b: [["Kasar", "1513.21.10", "Minyak inti sawit kasar."], ["Dimurnikan", "1513.29.95", "Minyak inti sawit dimurnikan."]] },
     hydrofat: { w: ["Hidrogenasi menjenuhkan ikatan rangkap trigliserida. Itu disebut tegas di uraian pos 15.16."] },
     mct: { b: [["Campuran trigliserida C8/C10", "1516.20.2x", "Dibuat dengan re-esterifikasi gliserol dan asam lemak, disebut tegas di 15.16."], ["Satu senyawa murni (misalnya trikaprilin)", "2915.90", "Senyawa tunggal di Bab 29."]] },
     cbs: { b: [["PK stearin terhidrogenasi", "1516.20.35", "Lemak terhidrogenasi asal inti sawit."], ["PK stearin tanpa modifikasi", "1513.29.91", "Fraksi minyak inti sawit dimurnikan."], ["Campuran beberapa lemak", "1517.90.90", "Campuran lemak berbeda jenis."]] },
     cbr: { b: [["Satu lemak terhidrogenasi", "1516.20.34", "Disebut tegas di 15.16."], ["Campuran beberapa lemak", "1517.90.90", "Campuran lemak berbeda jenis."]] },
-    cbe: { b: [["Campuran lemak berbeda", "1517.90.50", "Uraian 15.17."], ["100% fraksi sawit tanpa olahan", "1511.90.31", "Fraksi minyak sawit dimurnikan tetap 15.11."], ["Hasil interesterifikasi", "1516.20.54", "Disebut tegas di 15.16."]] },
+    cbe: { b: [["Campuran lemak berbeda", "1517.90.50", "Uraian 15.17."], ["100% fraksi sawit tanpa olahan", "1511.90.3x", "Fraksi padat minyak sawit dimurnikan tetap 15.11: .31 bila angka yodium 30 sampai < 40, .32 lainnya."], ["Hasil interesterifikasi satu jenis minyak", "1516.20.54", "Disebut tegas di 15.16."]] },
     "coating-fat": { b: [["Campuran beberapa lemak", "1517.90.90", "Uraian 15.17."], ["Satu lemak terhidrogenasi", "1516.20.35", "Uraian 15.16."], ["Satu fraksi inti sawit tanpa modifikasi", "1513.29.91", "Uraian 15.13."]] },
     "bakery-fat": { b: [["Campuran lemak berbeda atau sudah diolah (emulsi, ditekstur)", "1517.90.90", "Uraian 15.17 dan Catatan Penjelasan (lemak yang ditekstur)."], ["Berbentuk margarin pastry", "1517.10", "Margarin padat disebut di subpos 1517.10."], ["Satu fraksi sawit tanpa olahan", "1511.90.31", "Tetap pos minyak asalnya."]] },
-    "functional-fat": { b: [["Campuran atau olahan lemak pangan", "1517.90.90", "Uraian 15.17."], ["Hanya satu fraksi sawit tanpa olahan lain", "1511.90.31", "Tetap 15.11."]] },
+    "functional-fat": { b: [["Campuran atau olahan lemak pangan", "1517.90.90", "Uraian 15.17."], ["Hanya satu fraksi sawit tanpa olahan lain", "1511.90.3x", "Tetap 15.11; digit ke-8 menurut jenis fraksi dan angka yodium."]] },
     "palm-wax": { b: [["Trigliserida terhidrogenasi", "1516.20.34", "Lemak terhidrogenasi."], ["Basis asam lemak", "3823.11.00", "Asam lemak industri."], ["Lilin buatan atau campuran kimia", "3404.90", "Lilin buatan; Catatan 5 Bab 34 mengecualikan produk 15.16 dan 38.23 dari 34.04."]] },
     uco: { w: ["Minyak jelantah sudah dipanaskan berulang (teroksidasi dan terpolimerisasi sebagian) dan biasanya campuran berbagai minyak, jadi memenuhi kedua bagian uraian 15.18."] },
     "crude-glycerin": { w: ["Kemurnian gliserin kasar biasanya 80–88%, di bawah batas 95% subpos 2905.45."] },
@@ -380,31 +381,31 @@
       w: ["Light end adalah fraksi teratas distilasi FAME: metil ester rantai pendek-menengah (C8–C14) ditambah sedikit asam lemak. Nama 'fatty matter' tidak menentukan kode; yang menentukan komponen terbanyak (KUMHS 3b) dan, untuk ester, apakah barangnya berjenis bahan bakar."],
       n: [["15.22", "Pos 15.22 untuk residu ZAT LEMAK (gliserida, pitch, soapstock). Light end didominasi metil ester, yaitu produk kimia, bukan zat lemak."]],
       b: [["Metil ester dominan, sifatnya bukan bahan bakar", "3824.99.99", "Catatan 7 Bab 38 mensyaratkan biodiesel berjenis dipakai sebagai bahan bakar. Light end yang rantainya pendek, titik nyalanya rendah, dan banyak pengotor tidak memenuhi syarat itu. Ester juga bukan asam lemak (38.23) dan bukan senyawa tunggal (Bab 29). Tersisa pos 38.24."],
-          ["Metil ester dominan dan jelas berjenis bahan bakar", "3826.00.90", "Memenuhi definisi biodiesel Catatan 7 Bab 38. Karena tidak memenuhi uraian kadar ester 96,5–98% atau > 98% untuk metil ester sawit, masuk 3826.00.90 'lain-lain'."],
+          ["Metil ester dominan dan jelas berjenis bahan bakar", "3826.00.29", "Memenuhi definisi biodiesel Catatan 7 Bab 38. Karena tidak memenuhi uraian kadar ester 96,5–98% atau > 98% untuk metil ester sawit, masuk 3826.00.29 'lain-lain'."],
           ["Asam lemak bebas dominan", "3823.19.90", "Asam lemak industri; Catatan 1 Bab 15 mengeluarkannya dari Bab 15. Bukan PFAD atau PKFAD, jadi 'lain-lain'."]] },
     "fatty-matter": {
       w: ["Fatty matter dari fasa gliserin terbentuk saat sabun dalam fasa gliserin diasamkan (asidulasi). Sabun berubah kembali menjadi asam lemak bebas, sehingga biasanya asam lemaklah yang dominan."],
       n: [["15.22", "Lampiran Permenperin mencantumkannya di 15.22. Namun bila asam lemak bebas yang dominan, pos 38.23 menyebut barangnya lebih khusus, dan Catatan 1 Bab 15 mengeluarkan asam lemak dari Bab 15."]],
       b: [["Asam lemak bebas dominan", "3823.19.90", "Sejenis acid oil: asam lemak industri yang bukan stearat, oleat, PFAD, atau PKFAD."],
           ["FAME dominan, bukan berjenis bahan bakar", "3824.99.99", "Campuran ester tanpa pos khusus."],
-          ["FAME dominan dan berjenis bahan bakar", "3826.00.90", "Memenuhi definisi biodiesel Catatan 7 Bab 38."],
+          ["FAME dominan dan berjenis bahan bakar", "3826.00.29", "Memenuhi definisi biodiesel Catatan 7 Bab 38; metil ester sawit yang kadarnya di bawah 96,5% masuk 'lain-lain' di bawah metil ester sawit."],
           ["Gliserida atau residu dominan", "1522.00.90", "Residu pengolahan zat lemak."]] },
     "split-fa": { b: [["Asam lemak dominan (splitting tuntas)", "3823.19.90", "Asam lemak industri."], ["Hidrolisis parsial, gliserida masih dominan", "1511.10.00", "Masih minyak (15.11 untuk sawit, 15.13 untuk inti)."]] },
     "foh-residue": { b: [["Alkohol lemak dominan", "3823.70", "Alkohol lemak industri."], ["Campuran lain", "3824.99.99", "Tidak ada pos khusus; pos 15.22 hanya untuk residu ZAT LEMAK."]] },
     pfad: { w: ["PFAD adalah distilat asam lemak dari deodorisasi minyak sawit. BTKI menyebutnya tegas di 3823.19.20 (KUMHS 1 dan 6)."] },
     pkfad: { w: ["Distilat asam lemak inti sawit punya pos tarif tersendiri 3823.19.30."] },
-    "acid-oil": { w: ["Uraian pos 38.23 menyebut 'acid oils from refining' secara tegas; BTKI memberi pos tarif 3823.19.10."] },
+    "acid-oil": { w: ["Uraian pos 38.23 menyebut 'acid oils from refining' secara tegas; BTKI memberi pos tarif 3823.19.11 untuk minyak asam kelapa dan 3823.19.19 untuk lainnya, termasuk acid oil sawit."] },
     "fatty-acid": { b: [["Asam stearat mutu industri", "3823.11.00", "Disebut tegas di subpos."], ["Asam oleat mutu industri", "3823.12.00", "Disebut tegas di subpos."], ["Asam lemak campuran lain", "3823.19.90", "Lain-lain."], ["Satu asam ≥ 90% (oleat ≥ 85%) berat kering", "2915.70", "Senyawa tunggal di Bab 29 (2916.15 untuk oleat)."]] },
     "oleic-acid": { b: [["Mutu industri (< 85%)", "3823.12.00", "Asam oleat industri."], ["Kemurnian ≥ 85% berat kering", "2916.15.00", "Asam monokarboksilat tak jenuh di Bab 29; bukan 29.15 yang khusus asam jenuh."]] },
     "stearic-acid": { b: [["Komersial (campuran stearat-palmitat)", "3823.11.00", "Asam stearat industri."], ["Murni ≥ 90%", "2915.70.20", "Senyawa tunggal."]] },
     "fatty-alcohol": { b: [["Campuran alkohol lemak industri", "3823.70", "Disebut tegas di subpos."], ["Satu alkohol ≥ 90%", "2905.17.00", "Senyawa tunggal di Bab 29."]] },
     "me-oleo": { b: [["Campuran metil ester untuk oleokimia", "3824.99.99", "Bukan biodiesel berjenis bahan bakar, bukan senyawa tunggal."], ["Ester tunggal murni (metil palmitat/stearat)", "2915.70", "Senyawa tunggal di Bab 29."], ["Metil oleat murni", "2916.15", "Ester asam tak jenuh."], ["Berjenis bahan bakar", "3826.00.21", "Biodiesel menurut Catatan 7 Bab 38."]] },
-    fame: { w: ["FAME sawit memenuhi definisi biodiesel Catatan 7 Bab 38. Digit ke-8 ditentukan kadar alkil ester: 96,5–98% di .21, di atas 98% di .22."],
-      b: [["Kadar alkil ester 96,5–98%", "3826.00.21", "Uraian pos tarif."], ["Kadar alkil ester > 98%", "3826.00.22", "Uraian pos tarif."], ["Ester bukan sawit/kelapa, atau campuran", "3826.00.90", "Lain-lain."]] },
+    fame: { w: ["FAME sawit memenuhi definisi biodiesel Catatan 7 Bab 38. Digit ke-8 ditentukan kadar metil ester: 96,5–98% di .21, di atas 98% di .22."],
+      b: [["Kadar metil ester 96,5–98%", "3826.00.21", "Uraian pos tarif."], ["Kadar metil ester > 98%", "3826.00.22", "Uraian pos tarif."], ["Metil ester sawit, kadar di bawah 96,5%", "3826.00.29", "Lain-lain di bawah metil ester sawit."], ["Biodiesel bukan sawit/kelapa", "3826.00.30", "Biodiesel lain tanpa minyak bumi."]] },
     dfame: { w: ["Distilasi hanya memurnikan; barang tetap biodiesel."] },
     blend: { w: ["Batas 70% minyak bumi menentukan pos. B40 dan B50 berisi solar 60% dan 50%, jadi tetap di 38.26."],
       b: [["Minyak bumi < 70% berat (B40, B50)", "3826.00.90", "Uraian pos 38.26: campuran biodiesel dengan minyak bumi kurang dari 70%."], ["Minyak bumi ≥ 70% berat (B5–B30)", "2710.20", "Uraian subpos 2710.20: minyak bumi yang mengandung biodiesel."]] },
-    "crude-fame": { b: [["Memenuhi spesifikasi bahan bakar", "3826.00.90", "Biodiesel menurut Catatan 7 Bab 38."], ["Tidak memenuhi", "3824.99.99", "Campuran ester tanpa pos khusus."]] },
+    "crude-fame": { b: [["Memenuhi spesifikasi bahan bakar", "3826.00.29", "Biodiesel menurut Catatan 7 Bab 38; metil ester sawit dengan kadar di bawah 96,5%."], ["Tidak memenuhi", "3824.99.99", "Campuran ester tanpa pos khusus."]] },
     "esterified-oil": { b: [["Gliserida dominan", "1516.20.2x", "Lemak re-esterifikasi."], ["Metil ester dominan", "3824.99.99", "Campuran ester."], ["Asam lemak dominan", "3823.19.90", "Asam lemak industri."]] },
     emulsifier: { b: [["Campuran mono- dan digliserida", "3824.99.99", "Catatan Penjelasan 38.24 menyebut campuran ini."], ["Sudah olahan pangan", "2106.90", "Olahan makanan."], ["Monogliserida tunggal ≥ 90%", "2915.70.30", "Senyawa tunggal."]] },
     gms: { b: [["Monoester tunggal (distilasi)", "2915.70.30", "Ester asam stearat."], ["Campuran mono/di", "3824.99.99", "Campuran."]] },
@@ -488,7 +489,7 @@
     "26": "abu", "26.21": "abu lainnya",
     "27": "Bahan bakar mineral, minyak mineral dan produk distilasinya", "27.10": null,
     "2710.12": "bensin", "2710.19": "minyak sedang & berat (termasuk solar/minyak diesel)",
-    "28": "Bahan kimia anorganik", "28.06": "Hidrogen klorida (asam klorida)", "28.07": "Asam sulfat", "2807.00.00": "Asam sulfat",
+    "28": "Bahan kimia anorganik", "28.06": "Hidrogen klorida (asam klorida)", "28.07": "Asam sulfat", "2807.00.10": "Asam sulfat",
     "28.09": "asam fosfat", "2809.20": "Asam fosfat",
     "29.05": "Alkohol asiklik", "2905.19.00": "alkoholat logam, mis. natrium metoksida",
     "29.10": "Epoksida", "29.15": "Asam monokarboksilat asiklik JENUH", "2915.70": "Asam palmitat", "2915.70.10": "Asam palmitat",
@@ -505,7 +506,7 @@
     "38.02": "Karbon aktif", "3802.90": "tanah liat yang diaktifkan",
     "38.23": "Asam lemak monokarboksilat industri", "3823.19": "asam lemak industri lainnya",
     "38.24": "produk & olahan kimia dari industri kimia (termasuk campuran produk alami), tidak dirinci di pos lain",
-    "38.26": "Biodiesel", "3826.00": "Biodiesel", "3826.00.90": "campuran biodiesel dengan solar",
+    "38.26": "Biodiesel", "3826.00": "Biodiesel", "3826.00.90": "campuran biodiesel dengan solar", "3826.00.29": "lain-lain", "3826.00.30": "Biodiesel lain",
     "39": "Plastik", "39.07": "poliester", "39.12": "Selulosa",
     "44": "arang kayu", "44.02": "arang tempurung atau biji", "4402.20": "tempurung",
     "47": "bahan berserat selulosa lainnya", "47.06": "bahan berserat selulosa lainnya"
@@ -516,10 +517,10 @@
     "15.18": "Minyak sudah diubah secara kimia (epoksidasi, metatesis, oksidasi, atau polimerisasi karena panas), di luar proses yang disebut pos 15.16.",
     "15.17": "Campuran beberapa jenis lemak/minyak atau fraksinya yang diolah untuk pangan.",
     "27.10": "Bukan minyak bumi, tetapi molekulnya hidrokarbon yang identik dengan fraksi minyak bumi; banyak negara memakai pos ini (lihat bagian kenapa bukan pos lain).",
-    "29.15": "Ester dan garam diklasifikasikan bersama asam pembentuknya (Catatan 5 Bab 29), jadi tetap pos asam monokarboksilat jenuh.",
-    "29.16": "Ester dan garam diklasifikasikan bersama asam pembentuknya (Catatan 5 Bab 29).",
+    "29.15": "Catatan 5 Bab 29: ester ikut pos senyawa pembentuknya yang nomornya paling akhir, yaitu asamnya (29.15) bila alkoholnya dari 29.05; garam dengan basa anorganik juga ikut pos asamnya.",
+    "29.16": "Catatan 5 Bab 29: ester ikut pos senyawa pembentuknya yang nomornya paling akhir, yaitu asamnya (29.16) bila alkoholnya dari 29.05.",
     "38.24": "Bagian pertama (pengikat cetakan/inti tuang untuk pengecoran logam) tidak berlaku. Barang ini masuk bagian kedua: produk kimia atau campuran yang tidak disebut di pos lain mana pun.",
-    "3824.99": "Sisa di pos 38.24: bukan pengikat cetakan (3824.10), karbida logam (3824.30), aditif semen (3824.40), mortar (3824.50), sorbitol (3824.60), atau campuran turunan halogen dan zat tertentu (3824.71 s.d. 3824.92).",
+    "3824.99": "Sisa di pos 38.24: bukan pengikat cetakan (3824.10), karbida logam (3824.30), aditif semen (3824.40), mortar (3824.50), sorbitol (3824.60), atau campuran zat tertentu (3824.81 s.d. 3824.92). Campuran turunan halogen metana, etana, atau propana sejak HS 2022 dipindah ke pos 38.27.",
     "38.26": "Biodiesel menurut Catatan 7 Bab 38: mono-alkil ester asam lemak, berjenis dipakai sebagai bahan bakar."
   };
   const UI = {};
@@ -618,8 +619,59 @@
       <h5>Tingkat keyakinan & yang perlu dibuktikan</h5>
       <p class="hk-conf"><i class="dot ${esc(it.conf)}"></i>${esc(CONF[it.conf] || "")}</p>
       ${P.cek ? `<p class="hk-cek"><b>Cek:</b> ${esc(P.cek)}</p>` : ""}
+      ${deep(id, code, hd)}
     </div>`;
   }
+  /* ---------- catatan Bab yang relevan (ringkasan, bukan teks resmi) ---------- */
+  const CHN = {
+    "15": [["Catatan 1(c)", "Olahan pangan yang mengandung lebih dari 15% menurut berat produk pos 04.05 (lemak susu) tidak masuk Bab 15."],
+           ["Catatan 1(d)", "Bungkil dan residu ekstraksi minyak nabati (pos 23.04 sampai 23.06) tidak masuk Bab 15."],
+           ["Catatan 1(e)", "Asam lemak, malam olahan, sabun, kosmetik, minyak tersulfonasi, dan barang lain dari Bagian VI (industri kimia) tidak masuk Bab 15."],
+           ["Catatan 3", "Pos 15.18 tidak mencakup lemak atau minyak yang hanya didenaturasi; barang itu tetap di pos minyak asalnya."],
+           ["Catatan 4", "Soapstock, oil foots and dregs, stearin pitch, glycerol pitch, dan residu lemak wol masuk pos 15.22."],
+           ["Catatan Penjelasan 15.16 dan 15.17", "Lemak yang dihidrogenasi, diinteresterifikasi, direesterifikasi, atau dielaidinisasi tetap 15.16 hanya bila modifikasinya melibatkan satu jenis lemak atau minyak. Bila lebih dari satu jenis, masuk 15.17 (dapat dimakan) atau 15.18. Lemak yang ditekstur untuk pangan juga masuk 15.17."],
+           ["SEN 2022 (1516.20.34, .35, .46, .47)", "Lemak sawit terhidrogenasi masuk pos tarif ini bila angka yodium (Wijs) maksimum: minyak sawit 46, olein 50, stearin 25, minyak inti sawit 15, olein inti 15, stearin inti 3."]],
+    "23": [["Catatan 1", "Pos 23.09 mencakup produk untuk makanan hewan dari pengolahan bahan nabati atau hewani yang sudah kehilangan ciri asalnya, selain sisa yang disebut di pos lain."]],
+    "27": [["Catatan 2", "'Minyak bumi' di pos 27.10 mencakup juga minyak serupa yang diperoleh dengan proses apa pun, asalkan bagian non-aromatiknya lebih berat dari bagian aromatiknya. Ketentuan ini sering dipakai sebagai dasar memasukkan HVO ke 27.10."],
+           ["Uraian pos", "Olahan masuk 27.10 bila minyak bumi 70% atau lebih menurut berat sebagai unsur utama. Subpos 2710.20 untuk yang mengandung biodiesel."]],
+    "29": [["Catatan 1", "Bab 29 hanya untuk senyawa organik tunggal yang ditentukan secara kimia, termasuk yang mengandung pengotor dan larutannya dalam air."],
+           ["Catatan 5", "Ester ikut pos senyawa pembentuknya yang nomor posnya paling akhir; garam dengan basa anorganik ikut pos asamnya."],
+           ["Catatan Penjelasan", "Ambang atas berat kering: asam lemak tunggal 90% atau lebih (asam oleat 85% atau lebih) dan alkohol lemak 90% atau lebih masuk Bab 29; gliserol 95% atau lebih masuk 2905.45."]],
+    "33": [["Catatan 3", "Pos 33.03 sampai 33.07 berlaku untuk barang yang cocok dipakai untuk keperluan pos itu dan dikemas untuk penjualan eceran."]],
+    "34": [["Catatan 2", "Di pos 34.01, 'sabun' hanya sabun yang larut air. Sabun logam yang tidak larut (kalsium, seng, magnesium stearat) tidak masuk 34.01."],
+           ["Catatan 3", "Zat aktif permukaan di pos 34.02: larutan 0,5% pada 20 °C, didiamkan satu jam, membentuk cairan bening atau emulsi stabil tanpa pemisahan, dan menurunkan tegangan permukaan air menjadi 45 dyne/cm atau kurang."]],
+    "38": [["Catatan 7", "Biodiesel di pos 38.26 adalah mono-alkil ester asam lemak yang berjenis dipakai sebagai bahan bakar, dari lemak atau minyak hewani, nabati, atau mikroba, bekas pakai atau tidak."],
+           ["Catatan Penjelasan 38.23", "Pos 38.23 untuk asam lemak monokarboksilat industri (campuran), acid oil dari pemurnian, dan alkohol lemak industri. Yang kemurniannya melewati ambang Bab 29 dikeluarkan."],
+           ["Uraian 38.24", "Pos sisa untuk produk dan olahan kimia yang tidak disebut di pos lain; dipakai hanya bila pos yang lebih khusus tidak cocok."]],
+    "39": [["Catatan 6", "'Bentuk primer' adalah cairan, pasta, larutan, bubuk, granul, butiran, serpih, dan massa tak beraturan sejenisnya."]],
+    "44": [["Uraian 44.10 dan 44.11", "Papan partikel dan papan serat mencakup papan dari kayu atau bahan berkayu lain, sehingga biomassa sawit yang dipres dengan perekat dapat masuk ke sini."]]
+  };
+  // pos/subpos sejajar dalam induk yang sama, sejauh ada di kamus situs
+  function siblings(code) {
+    const d = DICT();
+    let re, label;
+    if (/^\d{4}\.\d{2}$/.test(code)) { re = new RegExp("^" + code.slice(0, 4) + "\\.\\d{2}$"); label = "Subpos lain di pos " + code.slice(0, 2) + "." + code.slice(2, 4); }
+    else if (/^\d{4}\.\d{2}\.[0-9x]{2}$/.test(code)) { re = new RegExp("^" + code.slice(0, 7).replace(".", "\\.") + "\\.[0-9x]{2}$"); label = "Pos tarif lain di subpos " + code.slice(0, 7); }
+    else return null;
+    const ks = Object.keys(d).filter((k) => re.test(k)).sort();
+    return ks.length > 1 ? { label, ks } : null;
+  }
+  const DOCS = {
+    tinggi: ["Faktur dan spesifikasi produk yang menyebut nama dagang dan bentuk barang."],
+    sedang: ["Spesifikasi teknis lengkap (termasuk angka yodium, bentuk, dan berat kemasan bila menentukan digit ke-7 dan ke-8).", "Uraian proses singkat: dari bahan apa, diolah dengan cara apa."],
+    uji: ["Sertifikat analisis yang mewakili barang yang dikirim, menyebut metode uji, laboratorium, dan tanggal.", "Komposisi utama (misalnya asam lemak bebas, gliserida, metil ester, air dan pengotor) yang menentukan karakter barang.", "Uraian proses dan peruntukan barang (bahan bakar, pangan, pakan, bahan kimia)."]
+  };
+  function deep(id, code, hd) {
+    const ch = code.slice(0, 2), notes = CHN[ch] || [];
+    const lv = [code.length >= 7 ? code.slice(0, 7) : null, code.length >= 10 ? code : null].filter(Boolean);
+    const sib = lv.map((c) => ({ c, s: siblings(c) })).filter((x) => x.s);
+    const it = D.items[id] || {};
+    const docs = DOCS[it.conf] || DOCS.sedang;
+    return (notes.length ? `<h5>Catatan Bab ${esc(ch)} yang relevan</h5><dl class="hk-not hk-notes">${notes.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${codeText(v)}</dd>`).join("")}</dl><p class="small muted">Ringkasan penyusun; teks resmi ada di BTKI dan nomenklatur HS.</p>` : "")
+      + sib.map(({ c, s }) => `<h5>${esc(s.label)} (yang ada di kamus situs)</h5><ul class="hk-sib">${s.ks.map((k) => `<li class="${k === c ? "on" : ""}"><button type="button" class="hs-link" data-hs="${esc(k)}">${esc(k)}</button> ${esc(DICT()[k].desc)}${k === c ? ` <b class="hk-pick">dipilih</b>` : ""}</li>`).join("")}</ul>`).join("")
+      + `<h5>Dokumen yang biasanya diperlukan untuk mendukung kode ini</h5><ul class="tight">${docs.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>`;
+  }
+
   function stepList(id, st, hd) {
     let cut = false;
     const li = st.map(([lab, desc, rule, key]) => {

@@ -155,6 +155,8 @@
       tabel: "Semua produk dan kodenya, bisa dicari.",
       fatty: "Produk samping biodiesel: satu nama, beberapa barang.",
       olahan: "Produk ekspor terbesar: pungutan ekspor, bea keluar, EUDR, dan 3-MCPD.",
+      mentah: "Arti 'mentah' di kode HS, parameter pembeda CPO dan RBDPO, penanda proses, dan kasus batas.",
+      interester: "Apa yang berubah, parameter spesifikasi, cara membuktikan, dan kode HS lemak interesterifikasi.",
       residu: "Produk samping PKS: POME oil, HAPOR, EFB oil & uji kewajaran jumlah.",
       permenperin: "Pendapat pribadi penyusun tentang perbedaan kode HS.",
       latihan: "Ratusan soal: pilihan ganda, benar/salah, mengurutkan, menjodohkan, isian angka.",

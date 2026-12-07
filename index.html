@@ -6,8 +6,8 @@
   <title>Peta Produk Sawit: dari buah, CPO, sampai produk turunan dan kode HS</title>
   <meta name="description" content="Panduan interaktif untuk orang awam: kelapa sawit dari TBS, pabrik kelapa sawit, CPO, sampai ratusan produk turunan: prosesnya, produk sampingnya, dan analisis kode HS (BTKI 2022).">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='fg' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23d92e1e'/%3E%3Cstop offset='.5' stop-color='%23f26b1d'/%3E%3Cstop offset='1' stop-color='%23fbbf33'/%3E%3C/linearGradient%3E%3CclipPath id='fc'%3E%3Crect x='32' y='0' width='32' height='64'/%3E%3C/clipPath%3E%3C/defs%3E%3Cpath d='M32 5 C34 6 36 7.5 38 8.6 C48 12 54 23 54 36 C54 49 44 58 32 58 C20 58 10 49 10 36 C10 23 16 12 26 8.6 C28 7.5 30 6 32 5 Z' fill='url(%23fg)'/%3E%3Cg clip-path='url(%23fc)'%3E%3Cpath d='M32 5 C34 6 36 7.5 38 8.6 C48 12 54 23 54 36 C54 49 44 58 32 58 C20 58 10 49 10 36 C10 23 16 12 26 8.6 C28 7.5 30 6 32 5 Z' fill='%23ea5a1f'/%3E%3Cpath d='M32 5 C34 6 36 7.5 38 8.6 C48 12 54 23 54 36 C54 49 44 58 32 58 C20 58 10 49 10 36 C10 23 16 12 26 8.6 C28 7.5 30 6 32 5 Z' transform='translate(32 35) scale(.88) translate(-32 -35)' fill='%23ffcf5a'/%3E%3Cellipse cx='32' cy='36' rx='10' ry='12.5' fill='%23b8692a'/%3E%3Cellipse cx='32' cy='36.4' rx='6.4' ry='8.4' fill='%23fff6dc'/%3E%3C/g%3E%3Cellipse cx='21' cy='26' rx='3.6' ry='8.5' transform='rotate(18 21 26)' fill='%23fff' opacity='.35'/%3E%3Cpath d='M32 58 C25 59 18 58 14 54 C20 52 26 54 30 56 Z' fill='%239ccc65'/%3E%3Cpath d='M32 58 C39 59 46 58 50 54 C44 52 38 54 34 56 Z' fill='%239ccc65'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="assets/css/style.css?v=19">
-  <link rel="stylesheet" href="assets/css/shell.css?v=60">
+  <link rel="stylesheet" href="assets/css/style.css?v=25">
+  <link rel="stylesheet" href="assets/css/shell.css?v=63">
   <script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body>
@@ -112,6 +112,8 @@
           </svg>
           <div><b>Mind map</b><span>Seluruh topik dalam satu peta. Buka cabang yang ingin Anda dalami.</span></div>
         </a>
+        <h2 class="h-sec">Tanya-jawab</h2>
+        <div class="faq" data-faq="mulai"></div>
       </section>
 
       <!-- ===================================================== MINDMAP -->
@@ -152,6 +154,8 @@
         <p class="small muted swipe-hint">Geser bagan ke samping dan ke bawah →</p>
         <div class="diagram-wrap flow-all-wrap"><div class="diagram" id="allFlow"></div></div>
         <p class="small muted" id="allStat"></p>
+        <h2 class="h-sec">Tanya-jawab</h2>
+        <div class="faq" data-faq="mindmap"></div>
       </section>
 
       <!-- ===================================================== BAHAN -->
@@ -351,6 +355,8 @@
         <div class="card"><div class="table-wrap plain"><table class="simple-table hs-out" data-hsout="ref"></table></div>
           <p class="small muted">Ketuk nama produk untuk penjelasan lengkap. Kode 8 digit tetap harus dicocokkan dengan BTKI yang berlaku.</p></div>
 
+        <p class="isu-links">Pelajari juga: <a href="#mentah">Mentah vs dimurnikan: cara membedakannya</a></p>
+
         <h2 class="h-sec">Tanya-jawab</h2>
         <div class="faq" data-faq="ref"></div>
       </section>
@@ -439,6 +445,7 @@
             <li>Minyak tersusun dari <b>trigliserida</b>: satu gliserol yang mengikat tiga asam lemak lewat <b>ikatan ester</b>.</li>
             <li>Asam lemak berbeda panjang rantai dan jumlah ikatan rangkapnya; inilah yang membuat lemak padat atau cair.</li>
             <li>Sebagian reaksi <b>bolak-balik</b> (hidrolisis, esterifikasi, transesterifikasi) dan berhenti di titik setimbang; sebagian <b>searah</b> (penyabunan, hidrogenasi, oksidasi).</li>
+            <li>Komponen minor (karoten, vitamin E, fosfatida, ALB) dan sifat fisik (leleh, kristal, mudah menguap) menentukan mutu CPO dan cara memurnikannya.</li>
             <li>Makin jauh molekulnya diubah, makin mungkin kode HS-nya pindah Bab.</li>
           </ul>
         </header>
@@ -448,14 +455,39 @@
         <p>Di sepanjang rantai bisa menempel "tangan" kecil yang disebut gugus fungsi. Gugus inilah yang menentukan cara molekul bereaksi. Tiga yang paling sering muncul: <b>–COOH</b> (gugus asam karboksilat), <b>–OH</b> (gugus hidroksil, ciri alkohol), dan <b>–COO–</b> (ikatan ester, sambungan antara keduanya).</p>
 
         <h2 class="h-sec" id="ikatan">2. Elektron, ikatan kimia, polar dan nonpolar</h2>
-        <p>Atom saling menempel karena elektronnya, yaitu partikel bermuatan negatif yang mengelilingi inti atom. Yang berperan hanya elektron di kulit paling luar (elektron valensi): karbon punya 4, nitrogen 5, oksigen 6, hidrogen 1. Atom cenderung mencari susunan yang stabil, umumnya 8 elektron di kulit luar (hidrogen cukup 2), dengan cara berbagi atau menyerahkan elektron.</p>
-        <figure class="card illus" data-illus="lewis"></figure>
+        <p>Atom saling menempel karena elektronnya, yaitu partikel bermuatan negatif yang mengelilingi inti atom. Yang berperan hanya elektron di kulit paling luar (elektron valensi): karbon punya 4, nitrogen 5, oksigen 6, hidrogen 1. Atom cenderung mencari susunan yang stabil, umumnya 8 elektron di kulit luar (hidrogen cukup 2), dengan cara berbagi atau menyerahkan elektron. Cara menggambar susunan elektron ini dibahas di bagian 3.</p>
         <figure class="card illus" data-illus="ikatan"></figure>
         <p><b>Elektronegativitas</b> adalah kekuatan sebuah atom menarik elektron yang dipakai bersama. Skala Pauling: oksigen 3,44, nitrogen 3,04, karbon 2,55, hidrogen 2,20, natrium 0,93. Bila dua atom yang berikatan berbeda jauh kekuatannya, elektron lebih condong ke salah satu sehingga ikatan itu bermuatan sebagian (polar), seperti O–H dan C=O. Karbon dan hidrogen hampir setara, sehingga rantai C–H panjang pada minyak bersifat nonpolar.</p>
         <figure class="card illus" data-illus="polar"></figure>
         <p>Konsep ini menjelaskan banyak hal di bab-bab berikutnya: air dan minyak harus diaduk kuat dengan katalis agar bisa bereaksi, gliserol turun ke bawah dan terpisah dari biodiesel, sabun bisa membersihkan lemak, dan getah (fosfatida) bisa diikat air saat degumming.</p>
 
-        <h2 class="h-sec">3. Asam lemak: bahan dasar semua minyak</h2>
+        <h2 class="h-sec" id="lewis">3. Struktur Lewis: menggambar dan membaca elektron</h2>
+        <p>Struktur Lewis menggambar molekul hanya dengan elektron valensinya. Garis berarti sepasang elektron yang dipakai bersama (ikatan), titik berarti pasangan elektron bebas yang tidak dipakai berikatan. Gambarnya sederhana, tetapi cukup untuk menjawab tiga pertanyaan yang sering muncul di situs ini: atom mana yang kaya atau kurang elektron, di bagian mana molekul akan diserang, dan kenapa suatu gugus bersifat asam, basa, atau netral.</p>
+        <figure class="card illus" data-illus="lewis"></figure>
+        <p><b>Langkah menggambarnya</b></p>
+        <ol class="tight">
+          <li>Jumlahkan elektron valensi semua atom. Untuk ion, tambah satu elektron per muatan negatif dan kurangi satu per muatan positif.</li>
+          <li>Susun kerangka. Hidrogen selalu di pinggir karena hanya bisa membentuk satu ikatan; karbon biasanya di tengah.</li>
+          <li>Hubungkan atom dengan ikatan tunggal. Setiap garis memakai 2 elektron.</li>
+          <li>Bagikan sisa elektron sebagai pasangan bebas, mulai dari atom luar (O, N, Cl) sampai masing-masing genap 8, lalu ke atom tengah.</li>
+          <li>Bila atom tengah belum genap 8, geser satu pasangan bebas dari atom tetangganya menjadi ikatan kedua. Begitulah ikatan rangkap C=O dan C=C muncul.</li>
+          <li>Periksa muatan formal. Susunan yang paling mungkin adalah yang muatan formalnya paling kecil, dan muatan negatif (bila ada) berada di atom yang paling elektronegatif.</li>
+        </ol>
+        <div class="callout">
+          <b>Contoh: metil format (HCOOCH₃), ester paling sederhana.</b> Elektron valensi: 2 karbon × 4 + 2 oksigen × 6 + 4 hidrogen × 1 = 24. Kerangkanya H–C(–O)–O–CH₃. Tujuh ikatan tunggal memakai 14 elektron, sisa 10. Oksigen ujung mendapat 3 pasangan bebas (6 elektron) dan oksigen tengah 2 pasangan (4 elektron), sisa 0. Karbon pertama baru punya 3 ikatan (6 elektron), maka satu pasangan bebas oksigen ujung dijadikan ikatan kedua dan terbentuk C=O. Hasil akhir: 8 ikatan (16 elektron) dan 4 pasangan bebas (8 elektron), jumlahnya tetap 24. Pada metil ester biodiesel, H di depan diganti rantai karbon panjang R, tetapi susunan elektron di kepala esternya sama.
+        </div>
+        <p><b>Muatan formal</b> menunjukkan atom mana yang memegang muatan pada ion. Rumusnya: elektron valensi dikurangi elektron pasangan bebas dikurangi separuh elektron ikatan. Oksigen di air: 6 − 4 − 2 = 0. Oksigen di ion metoksida CH₃O⁻, katalis biodiesel: 6 − 6 − 1 = −1, jadi muatan negatifnya ada di oksigen. Oksigen di ion hidronium H₃O⁺: 6 − 2 − 3 = +1. Muatan formal adalah alat hitung, bukan muatan sebenarnya; sebaran muatan nyata ditentukan elektronegativitas (bagian 2).</p>
+        <figure class="card illus" data-illus="lewisminyak"></figure>
+        <p><b>Membaca reaksi dari gambarnya.</b> Pada transesterifikasi, oksigen C=O menarik elektron sehingga karbonnya kekurangan elektron (bermuatan positif sebagian). Ion metoksida membawa pasangan bebas di oksigen yang bermuatan negatif. Pasangan itu masuk ke karbon tadi dan terbentuk zat antara dengan empat ikatan tunggal di karbon itu. Sesaat kemudian C=O terbentuk kembali dan ikatan ke gliserida lepas. Hasilnya satu metil ester dan gliserida yang kehilangan satu rantai. Pola serangan yang sama terjadi pada penyabunan (penyerangnya OH⁻) dan hidrolisis (penyerangnya air). Air dan asam lemak bebas mengganggu karena keduanya menghabiskan metoksida: asam lemak menetralkannya menjadi sabun, dan air mengubahnya menjadi metanol dan hidroksida yang kemudian ikut menyabunkan minyak.</p>
+        <p><b>Yang tidak diperlihatkan struktur Lewis</b></p>
+        <ul class="tight">
+          <li><b>Bentuk ruang.</b> Air sering digambar lurus, padahal sudut H–O–H sekitar 104,5°. Bentuk molekul diperkirakan dengan teori VSEPR atau dilihat langsung di model 3D (bagian 13).</li>
+          <li><b>Resonansi.</b> Pada kepala sabun (–COO⁻) kedua ikatan C–O sama panjang dan muatan negatifnya terbagi ke dua oksigen. Satu gambar Lewis tidak cukup; perlu dua gambar yang dianggap berlaku bersamaan.</li>
+          <li><b>Oksigen di udara.</b> Gambar O=O memperlihatkan semua elektron berpasangan, padahal O₂ biasa (triplet) punya dua elektron tak berpasangan. Karena itu O₂ tidak langsung menyerang ikatan rangkap minyak; oksidasi berjalan lewat radikal bebas yang dipicu panas, cahaya, atau logam seperti besi dan tembaga. Oksigen singlet, yang terbentuk dari cahaya dengan bantuan klorofil, bisa menyerang langsung. Itu sebabnya minyak yang terkena cahaya lebih cepat tengik.</li>
+          <li><b>Ikatan ion.</b> Na⁺ dan –COO⁻ pada sabun tidak berbagi elektron; hanya tanda muatannya yang ditulis.</li>
+        </ul>
+
+        <h2 class="h-sec">4. Asam lemak: bahan dasar semua minyak</h2>
         <figure class="card illus" data-illus="asamlemak"></figure>
         <div class="table-wrap plain">
           <table class="simple-table">
@@ -473,12 +505,80 @@
         </div>
         <p class="small muted">Angka khas; tiap kebun dan varietas sedikit berbeda.</p>
 
-        <h2 class="h-sec">4. Gliserol dan trigliserida</h2>
+        <h2 class="h-sec">5. Gliserol dan trigliserida</h2>
         <figure class="card illus" data-illus="trigliserida"></figure>
         <p>Minyak sawit segar ±95% berupa trigliserida. Bila salah satu asam lemaknya lepas, tersisa <b>digliserida</b> (dua ekor) atau <b>monogliserida</b> (satu ekor), sedangkan asam lemak yang lepas disebut <b>asam lemak bebas (ALB)</b>. Karena itu ALB adalah tanda kerusakan: makin tinggi, makin banyak molekul yang sudah "patah".</p>
         <p>Satu molekul trigliserida bisa membawa tiga asam lemak yang berbeda. Pada sawit yang paling banyak adalah POP (palmitat–oleat–palmitat) dan POO. Perbedaan susunan inilah yang dimanfaatkan saat fraksinasi: trigliserida yang lebih jenuh mengkristal lebih dulu ketika didinginkan.</p>
 
-        <h2 class="h-sec">5. Katalis dan reaksi bolak-balik</h2>
+        <h2 class="h-sec" id="minor">6. Komponen minor: lima persen yang menentukan mutu</h2>
+        <p>Trigliserida mengisi sekitar 95% CPO. Sisanya sedikit, tetapi menentukan warna, nilai gizi, daya simpan, dan seberapa mudah minyak dimurnikan. Sebagian besar komponen ini tidak bereaksi dengan basa saat penyabunan, sehingga dikelompokkan sebagai bahan tak tersabunkan (umumnya kurang dari 1% berat).</p>
+        <div class="table-wrap plain">
+          <table class="simple-table">
+            <thead><tr><th>Komponen</th><th>Kadar di CPO</th><th>Kimianya</th><th>Nasibnya di pengolahan</th></tr></thead>
+            <tbody>
+              <tr><td>Digliserida dan monogliserida</td><td>Digliserida sekitar 4–8%</td><td>Trigliserida yang kehilangan satu atau dua asam lemak, hasil hidrolisis di buah</td><td>Tidak hilang saat pemurnian. Digliserida memperlambat kristalisasi dan menjadi bahan pembentuk glisidil ester saat deodorisasi.</td></tr>
+              <tr><td>Asam lemak bebas (ALB)</td><td>Umumnya 3–5%</td><td>Asam lemak yang lepas dari gliserol</td><td>Dibuang dengan basa (pemurnian kimia) atau disuling saat deodorisasi (pemurnian fisik), lalu menjadi PFAD.</td></tr>
+              <tr><td>Karotenoid</td><td>Sekitar 500–700 ppm</td><td>Rantai panjang dengan sampai 11 ikatan rangkap berselang-seling (terkonjugasi) yang menyerap cahaya biru, sehingga minyak tampak jingga-merah. Terutama β- dan α-karoten, provitamin A.</td><td>Terurai oleh panas di deodorizer (pemucatan termal), sehingga RBDPO berwarna kuning muda. Minyak sawit merah dibuat dengan suhu lebih rendah agar karotennya tetap ada.</td></tr>
+              <tr><td>Tokoferol dan tokotrienol (vitamin E)</td><td>Sekitar 600–1.000 ppm, sebagian besar tokotrienol</td><td>Cincin fenol yang mudah menyerahkan atom H ke radikal bebas: antioksidan alami</td><td>Sebagian ikut tersuling ke PFAD, yang karena itu menjadi bahan baku konsentrat vitamin E.</td></tr>
+              <tr><td>Fitosterol dan skualen</td><td>Sterol sekitar 300–600 ppm; skualen sekitar 200–500 ppm</td><td>Sterol: kerangka empat cincin dengan satu gugus –OH. Skualen: hidrokarbon tak jenuh 30 karbon.</td><td>Sebagian tersuling ke PFAD. Sterol glukosida yang ikut ke biodiesel bisa mengendap dan menyumbat saringan.</td></tr>
+              <tr><td>Fosfatida (getah)</td><td>Sekitar 300–500 ppm</td><td>Mirip trigliserida, tetapi satu asam lemak diganti gugus fosfat yang suka air. Ada yang mudah terhidrasi dan ada yang tidak (garam kalsium dan magnesium).</td><td>Dibuang saat degumming. Asam fosfat dipakai untuk mengubah fosfatida yang sulit terhidrasi menjadi bentuk yang bisa diikat air.</td></tr>
+              <tr><td>Logam (besi, tembaga)</td><td>Beberapa ppm</td><td>Mempercepat penguraian hidroperoksida menjadi radikal (prooksidan)</td><td>Diikat asam sitrat atau fosfat dan tanah pemucat.</td></tr>
+              <tr><td>Hasil oksidasi</td><td>Bervariasi</td><td>Hidroperoksida, aldehida, keton, karoten yang teroksidasi</td><td>Diserap tanah pemucat dan diuapkan saat deodorisasi; yang sudah banyak membuat minyak sulit dipucatkan.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p><b>DOBI</b> (indeks daya pemucatan) adalah perbandingan serapan cahaya CPO pada 446 nm, panjang gelombang yang diserap karoten utuh, dengan serapan pada 269 nm, yang diserap hasil oksidasi sekunder. Buah segar yang diolah cepat memberi karoten utuh banyak dan hasil oksidasi sedikit, sehingga DOBI tinggi (2,5 sampai 3 ke atas). Buah yang terlambat diolah atau CPO yang lama disimpan panas memberi DOBI rendah (di bawah 2) dan perlu lebih banyak tanah pemucat.</p>
+
+        <h2 class="h-sec" id="fisik">7. Sifat fisik: leleh, kristal, dan pemisahan</h2>
+        <p><b>Titik leleh mengikuti bentuk molekul.</b> Rantai jenuh lurus mudah tersusun rapat seperti batang korek api dalam kotak, sehingga perlu panas lebih besar untuk dilelehkan. Ikatan rangkap cis membuat rantai bengkok dan susunannya longgar, sehingga titik lelehnya rendah. Ikatan rangkap trans membuat rantai hampir lurus lagi; karena itu lemak trans hasil hidrogenasi parsial lebih padat dari minyak asalnya. Minyak sawit, dengan sekitar separuh asam lemak jenuh, setengah padat pada suhu ruang: titik leleh RBDPO sekitar 33–39 °C.</p>
+        <p><b>Lemak tidak meleleh pada satu suhu.</b> Minyak adalah campuran ratusan trigliserida yang masing-masing punya titik leleh sendiri. Karena itu dipakai kurva kandungan lemak padat (SFC): berapa persen yang masih padat pada 10, 20, 30, dan 40 °C. Fraksinasi memanfaatkan sifat ini: minyak didinginkan perlahan, trigliserida yang lebih jenuh (PPP, POP) mengkristal lebih dulu sebagai stearin, dan bagian yang tetap cair diambil sebagai olein.</p>
+        <p><b>Bentuk kristal (polimorfi).</b> Lemak yang sama bisa mengkristal dalam beberapa bentuk: α yang tidak stabil, β' dengan kristal halus yang membuat margarin dan shortening terasa lembut, dan β yang paling stabil tetapi kristalnya besar dan berpasir. Minyak sawit cenderung membentuk β', salah satu alasan ia disukai untuk margarin. Lemak kakao justru diatur agar mengkristal dalam salah satu bentuk β supaya cokelat mengilap dan patah dengan bunyi.</p>
+        <div class="table-wrap plain">
+          <table class="simple-table">
+            <thead><tr><th>Sifat</th><th>Prinsipnya</th><th>Dipakai di mana</th></tr></thead>
+            <tbody>
+              <tr><td>Massa jenis</td><td>Minyak sekitar 0,89–0,92 kg/L, air 1,0, gliserol 1,26</td><td>Pemisahan minyak dari air di klarifikasi PKS; gliserol turun di dasar tangki biodiesel</td></tr>
+              <tr><td>Kelarutan</td><td>Yang mirip melarutkan yang mirip: minyak nonpolar, air dan gliserol polar</td><td>Ekstraksi minyak inti dengan heksana; pencucian biodiesel dengan air</td></tr>
+              <tr><td>Kemudahan menguap</td><td>ALB, tokoferol, dan senyawa bau lebih mudah menguap daripada trigliserida yang molekulnya jauh lebih besar</td><td>Deodorisasi dan pemurnian fisik: uap air dialirkan melalui minyak panas (sekitar 240–270 °C) dalam vakum, membawa komponen yang mudah menguap menjadi PFAD</td></tr>
+              <tr><td>Adsorpsi</td><td>Permukaan padat yang sangat luas menahan molekul polar dan berwarna</td><td>Tanah pemucat mengikat sisa getah, sabun, logam, dan hasil oksidasi</td></tr>
+              <tr><td>Kekentalan</td><td>Molekul besar saling menghambat saat mengalir. Minyak sawit sekitar 40 mm²/s pada 40 °C; metil ester yang molekulnya sepertiga ukuran trigliserida sekitar 4–5 mm²/s.</td><td>Alasan minyak diubah menjadi biodiesel sebelum dipakai di mesin diesel</td></tr>
+              <tr><td>Sifat dingin</td><td>Metil palmitat jenuh mulai mengkristal lebih dulu saat suhu turun</td><td>Titik kabut biodiesel sawit relatif tinggi (sekitar 13–16 °C); monogliserida jenuh dan sterol glukosida dapat mengendap</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 class="h-sec" id="kerusakan">8. Kerusakan minyak: hidrolisis, oksidasi, dan cemaran proses</h2>
+        <p><b>Hidrolisis.</b> Air memutus ikatan ester sehingga asam lemak lepas menjadi ALB. Di buah, reaksi ini dipercepat enzim lipase yang aktif begitu buah memar atau lepas dari tandan. Sterilisasi di PKS menghentikan lipase, sehingga buah yang diolah cepat menghasilkan CPO dengan ALB rendah. ALB yang sudah terbentuk tidak bisa dikembalikan; hanya bisa dibuang saat pemurnian.</p>
+        <p><b>Oksidasi berantai.</b> Oksidasi minyak oleh udara berjalan lewat radikal bebas dalam tiga tahap.</p>
+        <ol class="tight">
+          <li><b>Awal.</b> Panas, cahaya, atau logam melepas satu atom H dari karbon di sebelah ikatan rangkap, sehingga terbentuk radikal. Karbon yang diapit dua ikatan rangkap (pada linoleat) jauh lebih mudah kehilangan H; linoleat teroksidasi kira-kira 10 sampai 40 kali lebih cepat dari oleat.</li>
+          <li><b>Rambatan.</b> Radikal mengikat O₂ menjadi radikal peroksi, yang lalu mencuri H dari molekul minyak lain. Terbentuk hidroperoksida (hasil oksidasi primer) dan radikal baru, sehingga reaksi berulang seperti rantai.</li>
+          <li><b>Akhir.</b> Dua radikal bergabung dan rantai berhenti. Sementara itu hidroperoksida yang tidak stabil terurai menjadi aldehida dan keton (hasil oksidasi sekunder) yang berbau tengik.</li>
+        </ol>
+        <p>Angka peroksida mengukur hasil primer, angka anisidin mengukur aldehida sekunder, dan totox (2 × angka peroksida + angka anisidin) menggabungkan keduanya. Angka peroksida bisa rendah pada minyak yang sudah lama rusak karena hidroperoksidanya sudah terurai; karena itu keduanya dibaca bersama. Antioksidan seperti tokoferol, BHT, atau TBHQ memutus rantai dengan menyerahkan atom H ke radikal. Asam sitrat mengikat logam sehingga logam tidak lagi mempercepat oksidasi. Karoten di minyak sawit membantu meredam oksigen singlet yang terbentuk karena cahaya.</p>
+        <p><b>Cemaran proses: ester 3-MCPD dan glisidil ester.</b> Keduanya terbentuk dari gliserida pada suhu tinggi, terutama saat deodorisasi. Ester 3-MCPD memerlukan sumber klorida, misalnya dari pupuk, air proses, atau tanah; glisidil ester terbentuk terutama dari digliserida di atas sekitar 230 °C. Karena itu upaya menekannya dimulai dari kebun dan PKS (buah segar yang ALB dan digliseridanya rendah, klorida rendah) sampai refinery (pencucian, suhu deodorisasi lebih rendah, atau pemucatan ulang setelah deodorisasi).</p>
+
+        <h2 class="h-sec" id="angka-mutu">9. Membaca angka hasil uji</h2>
+        <p>Setiap angka mutu adalah hasil reaksi atau pengukuran kimia tertentu. Mengetahui apa yang sebenarnya diukur membantu membaca sertifikat analisis dan nilai di peraturan.</p>
+        <div class="table-wrap plain">
+          <table class="simple-table">
+            <thead><tr><th>Parameter</th><th>Satuan</th><th>Yang diukur</th><th>Angka khas</th></tr></thead>
+            <tbody>
+              <tr><td>ALB</td><td>%-massa, dihitung sebagai asam palmitat (sawit) atau laurat (inti sawit)</td><td>Asam lemak bebas dititrasi dengan basa. Hasilnya dihitung seolah semua asam lemak bebas adalah satu jenis.</td><td>CPO ≤ 5% (SNI); RBDPO umumnya ≤ 0,1%</td></tr>
+              <tr><td>Bilangan asam</td><td>mg KOH/g</td><td>Hal yang sama, dinyatakan sebagai basa yang diperlukan. Untuk ALB sebagai palmitat, bilangan asam ≈ 2,19 × ALB.</td><td>Dipakai pada biodiesel dan produk oleokimia</td></tr>
+              <tr><td>Angka yodium</td><td>g I₂/100 g</td><td>Banyaknya halogen yang diikat ikatan rangkap; makin tak jenuh makin tinggi</td><td>Minyak sawit 50–55; olein ≥ 56; stearin ≤ 48; minyak inti sawit sekitar 14–21</td></tr>
+              <tr><td>Angka penyabunan</td><td>mg KOH/g</td><td>Basa yang diperlukan untuk menyabunkan semua ester; makin pendek rantai makin tinggi</td><td>Minyak sawit sekitar 190–209; minyak inti sawit sekitar 230–254</td></tr>
+              <tr><td>Angka peroksida</td><td>meq O₂/kg</td><td>Hidroperoksida, hasil oksidasi primer</td><td>Minyak murni segar mendekati 0</td></tr>
+              <tr><td>Angka anisidin</td><td>tanpa satuan</td><td>Aldehida, hasil oksidasi sekunder</td><td>Dibaca bersama angka peroksida (totox)</td></tr>
+              <tr><td>DOBI</td><td>rasio serapan 446/269 nm</td><td>Karoten utuh dibanding hasil oksidasi</td><td>Baik ≥ 2,5–3; buruk &lt; 2</td></tr>
+              <tr><td>Kadar air dan kotoran</td><td>%-massa</td><td>Air yang mempercepat hidrolisis dan padatan yang tidak larut</td><td>CPO ≤ 0,5% (SNI)</td></tr>
+              <tr><td>ppm</td><td>mg/kg</td><td>Satuan untuk komponen sedikit: karoten, fosfor, logam, klorida</td><td>1% = 10.000 ppm</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="small muted">Angka khas bersifat umum; batas yang mengikat mengikuti standar, kontrak, atau peraturan yang berlaku untuk barang itu. Untuk metode uji per parameter, lihat <a href="#ujilab">Uji laboratorium</a>.</p>
+
+        <h2 class="h-sec">10. Katalis dan reaksi bolak-balik</h2>
         <div class="why-grid">
           <div class="card">
             <h3 class="h-card">Katalis</h3>
@@ -494,7 +594,7 @@
           </div>
         </div>
 
-        <h2 class="h-sec" id="reaksi">6. Katalog reaksi: semua yang dipakai di situs ini</h2>
+        <h2 class="h-sec" id="reaksi">11. Katalog reaksi: semua yang dipakai di situs ini</h2>
         <div class="rx-legend small">
           <span><i style="background:var(--c-penolong)"></i>gliserol</span>
           <span><i style="background:var(--c-bahan)"></i>asam lemak jenuh</span>
@@ -515,7 +615,7 @@
         <div class="rx-grid" id="rxCatalog"></div>
         <p class="small muted">Piktogram dan rumus struktur di sini dua dimensi. Bentuk molekul yang sebenarnya bisa diputar di peraga 3D di bawah.</p>
 
-        <h2 class="h-sec" id="pola-rumus">7. Pola rumus: dari kode ke rumus kimia</h2>
+        <h2 class="h-sec" id="pola-rumus">12. Pola rumus: dari kode ke rumus kimia</h2>
         <p>Rantai asam lemak tersusun dari unit –CH₂– yang berulang: setiap karbon di tengah rantai membawa dua hidrogen. Karena itu rumus kimianya mengikuti pola yang tetap. Cukup dua angka dari kodenya, misalnya C18:1: <b>n</b> = jumlah karbon (18) dan <b>d</b> = jumlah ikatan rangkap C=C (1).</p>
         <div class="table-wrap plain">
           <table class="simple-table pola-tab">
@@ -559,18 +659,18 @@
           <p class="small muted" id="pcNote"></p>
         </div>
 
-        <h2 class="h-sec" id="molekul3d">8. Molekulnya dalam 3D</h2>
+        <h2 class="h-sec" id="molekul3d">13. Molekulnya dalam 3D</h2>
         <p>Rumus di atas digambar datar. Di sini 28 molekul bisa diputar ke segala arah: asam lemak dari C12 sampai C18 dengan nol sampai tiga ikatan rangkap, trigliserida, hasil olahan (FAME, HVO, alkohol lemak, sabun), dan bahan penolong. Tekan <b>Bandingkan</b> untuk menaruh dua molekul berdampingan. Keduanya berputar bersama pada skala yang sama, dan tabel di bawahnya membandingkan rumus, jumlah ikatan rangkap, dan titik lelehnya. Mulailah dari pasangan siap pakai, misalnya C18:0 dengan C18:1 cis, cis dengan trans, atau minyak sebelum dan sesudah hidrogenasi.</p>
         <div class="card mol3d" id="mol3d"></div>
 
-        <h2 class="h-sec">9. Dari perubahan kimia ke kode HS</h2>
+        <h2 class="h-sec">14. Dari perubahan kimia ke kode HS</h2>
         <p>Kode HS banyak ditentukan oleh seberapa jauh molekul minyak sudah diubah. Pola kasarnya:</p>
         <div class="table-wrap plain">
           <table class="simple-table">
             <thead><tr><th>Yang terjadi pada molekul</th><th>Contoh</th><th>Arah kode HS</th></tr></thead>
             <tbody>
               <tr><td>Tidak berubah, hanya dibersihkan atau dipisah (pemurnian, fraksinasi)</td><td>CPO, RBDPO, olein, stearin</td><td><span class="code-pill">15.11</span></td></tr>
-              <tr><td>Ikatan rangkap dijenuhkan, atau asam lemak ditata ulang di dalam trigliserida (hidrogenasi, interesterifikasi, re-esterifikasi)</td><td>Hydrofat, lemak IE</td><td><span class="code-pill">15.16</span></td></tr>
+              <tr><td>Ikatan rangkap dijenuhkan, atau asam lemak ditata ulang di dalam trigliserida (hidrogenasi, interesterifikasi, re-esterifikasi), dari satu jenis minyak</td><td>Hydrofat, lemak IE</td><td><span class="code-pill">15.16</span>; bila lebih dari satu jenis minyak 15.17</td></tr>
               <tr><td>Dimodifikasi kimia dengan cara lain (dioksidasi, dipolimerisasi dengan panas, dan sebagainya)</td><td>Minyak teroksidasi, minyak terpolimerisasi</td><td><span class="code-pill">15.18</span></td></tr>
               <tr><td>Ikatan ester diputus air (hidrolisis): asam lemak lepas</td><td>Asam lemak industri, PFAD</td><td><span class="code-pill">38.23</span>; bila senyawa tunggal kemurnian ≥90% → Bab 29</td></tr>
               <tr><td>Gliserol yang terlepas</td><td>Gliserin kasar · gliserin murni</td><td><span class="code-pill">1520.00</span> · <span class="code-pill">2905.45</span></td></tr>
@@ -664,8 +764,12 @@
             <select id="dtProduct"></select>
           </div>
           <div class="dtree" id="dtree"></div>
-          <p class="small muted">Disederhanakan untuk edukasi. Aturan resmi: KUMHS 1 (teks pos &amp; catatan) selalu didahulukan, baru KUMHS 2–6. Ketuk kotak kode untuk membukanya di Kamus HS.</p>
+          <p class="small muted">Ketuk kotak kode untuk membukanya di Kamus HS. Buka "Catatan &amp; pengecualian" di tiap pertanyaan untuk melihat kapan jawabannya bisa berubah.</p>
         </div>
+        <details class="more dt-simple" open>
+          <summary>Disederhanakan untuk edukasi: apa saja yang disederhanakan</summary>
+          <ol class="tight" id="dtSimple"></ol>
+        </details>
       
         <h2 class="h-sec">Tanya-jawab</h2>
         <div class="faq" data-faq="hs"></div>
@@ -839,7 +943,7 @@
           <ul class="tldr">
             <li>Tiga aliran: hasil asidulasi fasa gliserin, light end, dan heavy end distilasi FAME.</li>
             <li>Komponen dominan menentukan pos: asam lemak → 38.23, metil ester → 38.24/38.26, gliserida → 15.11/15.22.</li>
-            <li>Alasan tiap kode (kenapa 3823.19.90, 3824.99.99, atau 3826.00.90) dijelaskan langkah demi langkah, lalu bisa dicoba dengan pemeriksa komposisi.</li>
+            <li>Alasan tiap kode (kenapa 3823.19.90, 3824.99.99, atau 3826.00.29) dijelaskan langkah demi langkah, lalu bisa dicoba dengan pemeriksa komposisi.</li>
           </ul>
         </header>
 
@@ -906,16 +1010,16 @@
           </article>
           <article class="card why-card">
             <p class="why-if">Jika jelas <b>berjenis yang dipakai sebagai bahan bakar</b></p>
-            <p class="why-code">3826.00.90</p>
+            <p class="why-code">3826.00.29</p>
             <h4>Kenapa ke sini</h4>
             <ol class="tight">
               <li>Barang memenuhi definisi Catatan 7 Bab 38: mono-alkil ester asam lemak dari minyak nabati yang berjenis dipakai sebagai bahan bakar. Yang dinilai sifat barangnya, bukan rencana pemakaian pembelinya.</li>
               <li>Pos 38.26 menyebut biodiesel secara tegas, jadi lebih spesifik daripada pos sisa 38.24 (KUMHS 3a).</li>
-              <li>Di tingkat 8 digit, BTKI memisahkan metil ester kelapa (3826.00.10) dan metil ester sawit dengan kadar alkil ester 96,5–98% (3826.00.21) atau di atas 98% (3826.00.22). Fatty matter berjenis bahan bakar yang tidak memenuhi uraian itu, misalnya kadar esternya di bawah 96,5% atau berupa campuran, masuk 3826.00.90 "lain-lain".</li>
+              <li>Di tingkat 8 digit, BTKI memisahkan metil ester kelapa (3826.00.10) dan metil ester sawit dengan kadar metil ester 96,5–98% (3826.00.21) atau di atas 98% (3826.00.22). Metil ester sawit berjenis bahan bakar yang kadar metil esternya di bawah 96,5% masuk 3826.00.29 "lain-lain" di bawah metil ester sawit. Pos tarif 3826.00.90 hanya untuk campuran biodiesel yang mengandung minyak bumi.</li>
             </ol>
             <h4>Kenapa bukan…</h4>
             <ul class="tight">
-              <li><b>3826.00.21/.22:</b> uraiannya mensyaratkan kadar alkil ester tertentu. Bila kadar itu tidak tercapai, uraiannya tidak terpenuhi.</li>
+              <li><b>3826.00.21/.22:</b> uraiannya mensyaratkan kadar metil ester tertentu. Bila kadar itu tidak tercapai, uraiannya tidak terpenuhi.</li>
               <li><b>27.10:</b> hanya untuk campuran yang mengandung minyak bumi ≥ 70% berat. Biodiesel murni atau campuran dengan minyak bumi di bawah 70% tetap di 38.26.</li>
             </ul>
           </article>
@@ -1087,6 +1191,392 @@
         <div class="faq" data-faq="olahan"></div>
       </section>
 
+      <section class="page wide" id="mentah" data-part="D · Pendalaman" data-short="Mentah vs dimurnikan" hidden>
+        <header class="page-head">
+          <p class="eyebrow" data-auto-eb></p>
+          <h1>Minyak sawit mentah dan dimurnikan: cara membedakannya</h1>
+          <p class="lead">CPO dan RBDPO adalah minyak yang sama: komposisi asam lemak dan angka yodiumnya praktis tidak berubah oleh pemurnian. Yang berbeda adalah apa yang ikut terbawa di dalamnya dan jejak yang ditinggalkan proses. Karena kode HS keduanya berbeda (1511.10.00 dan 1511.90.20), cara membedakannya perlu dipahami, baik dari sisi aturan maupun dari hasil uji.</p>
+          <ul class="tldr">
+            <li>Menurut Catatan Penjelasan, minyak tetap "mentah" bila hanya didekantasi, disentrifus, atau disaring secara mekanis. Pemucatan dengan adsorben, fraksinasi, dan proses fisika atau kimia lain membuatnya keluar dari subpos 1511.10.</li>
+            <li>Pembeda terkuat: ALB, warna, karoten, dan DOBI. Penanda proses seperti glisidil ester dan stigmastadiena membuktikan minyak pernah dipanaskan tinggi atau dipucatkan. Komposisi asam lemak dan angka yodium bukan pembeda.</li>
+            <li>Lampiran Permenperin 32/2024 memisahkan CPO (I.01) dari RBDPO (III.02) dengan ALB dan warna Lovibond, dan mengukur warna keduanya pada tebal sel yang berbeda.</li>
+          </ul>
+        </header>
+
+        <h2 class="h-sec">Arti "mentah" dalam kode HS</h2>
+        <p>Pos 15.11 mencakup minyak sawit dan fraksinya, dimurnikan maupun tidak, tetapi tidak dimodifikasi secara kimia. Di dalamnya BTKI 2022 membagi:</p>
+        <div class="table-wrap plain">
+          <table class="simple-table">
+            <thead><tr><th>Kode</th><th>Uraian BTKI 2022</th><th>Contoh barang</th></tr></thead>
+            <tbody>
+              <tr><td class="mono">1511.10.00</td><td>Minyak mentah</td><td>CPO, minyak daging buah (PMO), CPO ALB rendah</td></tr>
+              <tr><td class="mono">1511.90.20</td><td>Minyak dimurnikan</td><td>RBDPO, RBDPO non-pangan, minyak yang dipucatkan atau dideasidifikasi</td></tr>
+              <tr><td class="mono">1511.90.31 · .32</td><td>Fraksi padat dari minyak dimurnikan (menurut angka yodium)</td><td>RBD stearin, PMF, super hard stearin</td></tr>
+              <tr><td class="mono">1511.90.36 · .37 · .39</td><td>Fraksi cair dari minyak dimurnikan (menurut kemasan dan angka yodium)</td><td>RBD olein, super olein</td></tr>
+              <tr><td class="mono">1511.90.41 · .42 · .49</td><td>Fraksi dari minyak tidak dimurnikan</td><td>Stearin mentah, olein mentah</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>Batas antara mentah dan bukan mentah tidak ditulis di uraian pos. Catatan Penjelasan Subpos 1511.10 merujuk ke Catatan Penjelasan Subpos 1507.10, yang isinya kira-kira sebagai berikut:</p>
+        <div class="callout">
+          <div><b>Catatan Penjelasan Subpos 1507.10 (berlaku juga untuk 1511.10).</b> Minyak nabati yang diperoleh dengan pengempaan dianggap "mentah" bila tidak mengalami pengolahan selain dekantasi, sentrifugasi, atau penyaringan, dengan syarat pemisahan dari partikel padat hanya memakai gaya mekanis seperti gravitasi, tekanan, atau gaya sentrifugal. Penyaringan dengan adsorpsi, fraksinasi, dan proses fisika atau kimia lain tidak termasuk. Minyak hasil ekstraksi pelarut tetap dianggap mentah bila warna, bau, dan rasanya tidak berubah dibanding minyak hasil pengempaan.</div>
+        </div>
+        <p>Bagian umum Catatan Penjelasan Bab 15 untuk pos 15.07 sampai 15.15 menyebut contoh cara memurnikan: menjernihkan, mencuci, menyaring, memucatkan, menghilangkan asam (deasidifikasi), dan menghilangkan bau (deodorisasi). Dari dua teks itu, perlakuan di sepanjang rantai sawit bisa dipetakan:</p>
+        <div class="table-wrap plain">
+          <table class="simple-table">
+            <thead><tr><th>Perlakuan</th><th>Status</th><th>Kode</th><th>Alasan</th></tr></thead>
+            <tbody>
+              <tr><td>Klarifikasi di PKS: pengendapan, sentrifus, saringan mekanis</td><td>Mentah</td><td class="mono">1511.10.00</td><td>Disebut tegas sebagai perlakuan yang masih mentah.</td></tr>
+              <tr><td>Degumming saja</td><td>Mentah menurut lampiran Permenperin 32/2024</td><td class="mono">1511.10.00</td><td>Lampiran mencantumkan PMO tanpa getah (II.07) di 1511.10.00, dengan syarat warna tetap merah pekat dan break test negatif. Lihat kasus batas di bawah.</td></tr>
+              <tr><td>Pemucatan dengan tanah pemucat</td><td>Bukan mentah</td><td class="mono">1511.90.20</td><td>Penyaringan dengan adsorpsi dikecualikan tegas, dan warnanya berubah.</td></tr>
+              <tr><td>Deasidifikasi atau deodorisasi</td><td>Bukan mentah</td><td class="mono">1511.90.20</td><td>Proses fisika atau kimia di luar cara mekanis; bau, rasa, dan ALB berubah.</td></tr>
+              <tr><td>Fraksinasi CPO tanpa pemurnian</td><td>Fraksi dari minyak tidak dimurnikan</td><td class="mono">1511.90.4x</td><td>Fraksinasi dikecualikan dari "mentah", tetapi BTKI menyediakan pos tarif sendiri untuk fraksi yang belum dimurnikan.</td></tr>
+              <tr><td>Fraksinasi RBDPO</td><td>Fraksi dari minyak dimurnikan</td><td class="mono">1511.90.3x</td><td>Digit ke-8 menurut angka yodium dan kemasan.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>Perhatikan bahwa olein dan stearin mentah tidak pernah masuk 1511.10. Kata "mentah" di subpos itu hanya untuk minyak utuh. SEN 2022 menjelaskan fraksi dari minyak sawit tidak dimurnikan (1511.90.41 sampai .49) sebagai fraksi padat atau cair hasil fraksinasi CPO, misalnya dengan kristalisasi pada suhu terkendali, yang belum diolah untuk memperbaiki sifat fisiknya.</p>
+
+        <h2 class="h-sec">Apa yang berubah dan apa yang tetap</h2>
+        <div class="two-col">
+          <div class="card">
+            <h3 class="h-card">Tetap, jadi tidak bisa dipakai membedakan</h3>
+            <ul class="tight">
+              <li><b>Komposisi asam lemak.</b> Palmitat sekitar 44%, oleat sekitar 39%, linoleat sekitar 10%, sebelum maupun sesudah pemurnian.</li>
+              <li><b>Angka yodium.</b> 50 sampai 55 untuk keduanya. Lampiran memakai rentang yang sama untuk CPO (I.01) dan RBDPO (III.02).</li>
+              <li><b>Angka penyabunan dan susunan trigliserida.</b> Pemurnian tidak menyentuh trigliserida.</li>
+              <li><b>Titik leleh dan SFC.</b> Hampir sama; perbedaan kecil datang dari ALB dan digliserida, bukan dari trigliseridanya.</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3 class="h-card">Berubah atau terbentuk</h3>
+            <ul class="tight">
+              <li><b>Dibuang:</b> ALB, fosfatida, logam (besi, tembaga), air dan kotoran, senyawa bau, sebagian tokoferol dan tokotrienol.</li>
+              <li><b>Dirusak:</b> karoten terurai oleh panas di deodorizer, sehingga warna jingga-merah menjadi kuning muda; peroksida terurai.</li>
+              <li><b>Terbentuk:</b> glisidil ester dan 3-MCPD ester, stigmastadiena dari sterol, sedikit asam lemak trans, dan produk oksidasi terkonjugasi.</li>
+            </ul>
+          </div>
+        </div>
+        <p>Karena itu, uji identitas seperti angka yodium dan komposisi asam lemak dengan GC hanya menjawab "apakah ini minyak sawit". Pertanyaan "mentah atau dimurnikan" dijawab oleh komponen minor dan jejak proses.</p>
+
+        <h2 class="h-sec">Parameter pembeda</h2>
+        <div class="oil-swatches" aria-label="Perubahan warna minyak sawit di sepanjang pemurnian">
+          <div class="oil-sw"><span style="background:#b8320f"></span><b>CPO</b><small>ALB 3–5% · karoten 500–700 ppm</small></div>
+          <div class="oil-sw"><span style="background:#b23a12"></span><b>Setelah degumming</b><small>Warna dan ALB hampir tetap</small></div>
+          <div class="oil-sw"><span style="background:#d9822b"></span><b>Setelah pemucatan</b><small>Warna turun; ALB masih tinggi</small></div>
+          <div class="oil-sw"><span style="background:#f2d27a"></span><b>RBDPO</b><small>ALB ≤ 0,1% · karoten praktis nol</small></div>
+          <div class="oil-sw"><span style="background:#c4400f"></span><b>Minyak makan merah</b><small>Dimurnikan, karoten ≥ 400 ppm</small></div>
+        </div>
+        <p class="small muted">Warna hanya ilustrasi. Warna minyak yang sebenarnya diukur dengan Lovibond.</p>
+        <div class="table-wrap plain">
+          <table class="simple-table">
+            <thead><tr><th>Parameter</th><th>CPO</th><th>RBDPO</th><th>Kenapa berbeda</th><th>Kekuatan sebagai pembeda</th></tr></thead>
+            <tbody>
+              <tr><td>ALB</td><td>Umumnya 3–5%; lampiran ≤ 10,0%</td><td>Umumnya ≤ 0,1%; lampiran ≤ 0,2%</td><td>Pada rafinasi fisik, asam lemak bebas diuapkan di deodorizer dan keluar sebagai PFAD.</td><td>Kuat. Jaraknya puluhan kali lipat. Pengecualian: CPO ALB rendah dan minyak dimurnikan yang rusak dalam penyimpanan mendekati satu sama lain, tetapi tetap jauh.</td></tr>
+              <tr><td>Warna Lovibond</td><td>Jingga-merah pekat. Lampiran: Red ≥ 20,0 pada sel 1 inci</td><td>Kuning muda. Lampiran: Red ≤ 3,0 pada sel 5¼ inci</td><td>Karoten dan klorofil dibuang oleh tanah pemucat dan dirusak panas.</td><td>Kuat, kecuali untuk minyak sawit merah yang sengaja dimurnikan tanpa membuang karoten.</td></tr>
+              <tr><td>Karoten</td><td>500–700 ppm</td><td>Praktis nol</td><td>Terurai pada suhu deodorisasi (pemucatan termal).</td><td>Kuat, dengan pengecualian yang sama.</td></tr>
+              <tr><td>DOBI</td><td>Sekitar 2–3,5; makin tinggi makin mudah dipucatkan</td><td>Tidak bermakna</td><td>DOBI adalah rasio serapan karoten (446 nm) terhadap produk oksidasi (269 nm). Tanpa karoten, angkanya runtuh.</td><td>Kuat untuk memastikan minyak belum dipucatkan.</td></tr>
+              <tr><td>Fosfor (dari fosfatida)</td><td>Belasan sampai puluhan ppm</td><td>Beberapa ppm atau kurang</td><td>Fosfatida diikat asam fosfat dan air saat degumming, sisanya terserap tanah pemucat.</td><td>Sedang. Membedakan minyak yang sudah di-degum, tetapi belum tentu yang sudah dipucatkan.</td></tr>
+              <tr><td>Besi dan tembaga</td><td>Beberapa ppm besi</td><td>Jauh di bawah 1 ppm</td><td>Terikat asam sitrat atau fosfat dan terserap tanah pemucat.</td><td>Sedang. Perlu alat ICP atau AAS.</td></tr>
+              <tr><td>Bau dan rasa</td><td>Khas buah sawit</td><td>Hambar</td><td>Senyawa bau yang mudah menguap dibuang dengan uap di deodorizer.</td><td>Indikatif. Berguna di lapangan, bukan bukti.</td></tr>
+              <tr><td>Bilangan peroksida</td><td>Rendah sampai sedang</td><td>Mendekati nol tepat setelah deodorisasi</td><td>Panas menguraikan peroksida menjadi aldehida, yang sebagian ikut terbuang.</td><td>Lemah. Peroksida RBDPO naik lagi selama penyimpanan.</td></tr>
+              <tr><td>Glisidil ester (GE) dan 3-MCPD ester</td><td>Praktis tidak terdeteksi</td><td>Terdeteksi; GE naik tajam di atas sekitar 230 °C</td><td>Terbentuk dari digliserida dan klorida pada suhu deodorisasi.</td><td>Sangat kuat sebagai penanda satu arah. Keberadaannya menunjukkan minyak pernah dideodorisasi; minyak yang deodorisasinya ditekan suhunya tetap menyisakan jejak.</td></tr>
+              <tr><td>Stigmastadiena</td><td>Praktis tidak ada</td><td>Ada, umumnya beberapa mg/kg</td><td>Sterol (β-sitosterol) kehilangan air saat dipanaskan dengan tanah pemucat yang diaktifkan asam dan saat deodorisasi.</td><td>Sangat kuat. Metode bakunya (ISO 15788) dipakai Uni Eropa untuk mendeteksi minyak zaitun dimurnikan di dalam minyak zaitun virgin.</td></tr>
+              <tr><td>Asam lemak trans</td><td>Praktis nol</td><td>Sedikit, umumnya di bawah 1%</td><td>Sebagian kecil ikatan rangkap cis berubah menjadi trans pada suhu deodorisasi yang tinggi.</td><td>Lemah sampai sedang. Nilainya kecil dan bergantung pada suhu deodorizer.</td></tr>
+              <tr><td>Angka yodium dan komposisi asam lemak</td><td>50–55</td><td>50–55</td><td>Trigliserida tidak disentuh pemurnian.</td><td>Bukan pembeda. Hanya memastikan bahwa barangnya minyak sawit.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="small muted">Angka khas dari literatur teknis minyak sawit dan spesifikasi dagang (PORAM). Nilai lampiran dari Permenperin 32/2024. Angka sebenarnya bergantung pada mutu bahan, cara proses, dan umur simpan.</p>
+
+        <h3>Kenapa sel Lovibond untuk CPO lebih tipis</h3>
+        <p>Warna Lovibond dibaca dengan menembakkan cahaya melewati minyak di dalam sel kaca. CPO terlalu pekat untuk sel 5¼ inci, sehingga angkanya melampaui skala. Karena itu lampiran mengukur CPO, olein dan stearin mentah, dan PMO pada sel 1 inci, sedangkan RBDPO, RBD olein, dan minyak dimurnikan lain pada sel 5¼ inci. Warna yang terbaca kira-kira sebanding dengan tebal lapisan minyak, sehingga Red 20 pada sel 1 inci setara dengan angka sekitar seratus pada sel 5¼ inci, lebih dari tiga puluh kali batas RBDPO. Perbedaan tebal sel di lampiran itu sendiri sudah menunjukkan seberapa jauh jarak warna kedua minyak.</p>
+
+        <h3>Penanda proses: bukti bahwa minyak pernah dimurnikan</h3>
+        <p>ALB dan warna menunjukkan keadaan minyak sekarang. Penanda proses menunjukkan riwayatnya. Glisidil ester dan stigmastadiena hanya terbentuk bila minyak dipanaskan tinggi atau dipucatkan dengan tanah aktif, dan tidak hilang lagi pada penyimpanan biasa. Karena itu keduanya berguna untuk dua pertanyaan yang tidak bisa dijawab ALB:</p>
+        <ul>
+          <li><b>Minyak yang dinyatakan mentah.</b> Bila "CPO" mengandung glisidil ester atau stigmastadiena dalam jumlah terukur, ada kemungkinan minyak itu pernah dipucatkan atau dideodorisasi, atau tercampur minyak yang sudah dimurnikan.</li>
+          <li><b>Minyak dimurnikan yang mutunya turun.</b> RBDPO yang lama disimpan dalam keadaan lembap bisa naik ALB-nya, tetapi glisidil ester dan stigmastadiena tetap ada sebagai bukti bahwa ia pernah dimurnikan.</li>
+        </ul>
+        <p>Kedua uji itu memakai GC-MS atau GC-FID dan tidak rutin dikerjakan di pelabuhan. Uji ini dipakai bila hasil ALB, warna, dan karoten tidak saling cocok.</p>
+
+        <h2 class="h-sec">Membaca lampiran Permenperin 32/2024</h2>
+        <p>Lampiran memuat beberapa komoditas yang posisinya di antara mentah dan dimurnikan. Bila diletakkan berdampingan, polanya terlihat:</p>
+        <div class="table-wrap plain">
+          <table class="simple-table">
+            <thead><tr><th>No.</th><th>Komoditas</th><th>Nilai di lampiran</th><th>Yang ditunjukkan</th></tr></thead>
+            <tbody>
+              <tr><td class="mono">I.01</td><td>Minyak sawit (CPO)</td><td>ALB ≤ 10,0%; angka yodium 50,0–55,0; air dan impurities &lt; 0,5%; Lovibond 1" Red ≥ 20,0</td><td>Warna pekat dan air serta kotoran menandai minyak yang belum diolah.</td></tr>
+              <tr><td class="mono">I.12</td><td>Minyak daging buah (PMO)</td><td>ALB &lt; 5,0%; DOBI &gt; 2,4; Lovibond 1" Red &gt; 30,0; batas logam, fosfat, klorida</td><td>DOBI dan warna memastikan karoten masih utuh.</td></tr>
+              <tr><td class="mono">II.07</td><td>PMO tanpa getah (DPMO)</td><td>ALB ≤ 5,0%; Lovibond 1" Red ≥ 25,0; break test negatif</td><td>Getah sudah dibuang (break test negatif), tetapi warna tetap merah pekat.</td></tr>
+              <tr><td class="mono">II.08</td><td>CPO ALB rendah</td><td>ALB ≤ 3,0%; DOBI ≥ 2,5; fosfor ≤ 7,0 ppm; klorida ≤ 3,0 ppm</td><td>ALB rendah, tetapi DOBI tinggi membuktikan minyak belum dipucatkan.</td></tr>
+              <tr><td class="mono">III.02</td><td>RBD Palm Oil</td><td>ALB ≤ 0,2%; angka yodium 50,0–55,0; Lovibond 5¼" Red ≤ 3,0</td><td>Mutu dimurnikan penuh.</td></tr>
+              <tr><td class="mono">III.07</td><td>Inedible Refined Palm Oil</td><td>ALB 0,2–0,5%; Lovibond 5¼" Red &gt; 3,0</td><td>Sudah dimurnikan, tetapi di luar mutu RBDPO pangan.</td></tr>
+              <tr><td class="mono">III.08</td><td>Refined POME Oil</td><td>ALB 0,2–5,0%; Lovibond 5¼" Red &gt; 3,0</td><td>Dimurnikan, dengan ALB yang bisa setinggi CPO ALB rendah.</td></tr>
+              <tr><td class="mono">IV.01</td><td>Minyak makan merah</td><td>ALB &lt; 0,5%; karotenoid ≥ 400 ppm; angka yodium ≥ 56,0; peroksida ≤ 10</td><td>Dimurnikan, tetapi karotennya dipertahankan.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>Dari tabel itu ada tiga hal yang bisa dibaca. Ini bacaan teknis penyusun, bukan tafsir resmi.</p>
+        <ul>
+          <li><b>Angka yodium sama untuk mentah dan dimurnikan.</b> Angka yodium hanya memastikan identitas minyak sawit; yang memisahkan status adalah ALB dan warna.</li>
+          <li><b>ALB saja tidak selalu cukup.</b> Rentang ALB CPO ALB rendah (≤ 3,0) dan Refined POME Oil (0,2–5,0) bertumpuk. Yang memisahkan keduanya adalah warna dan sel pengukurnya: minyak mentah diukur pada sel 1 inci dengan Red tinggi, minyak dimurnikan pada sel 5¼ inci.</li>
+          <li><b>Warna saja juga tidak selalu cukup.</b> Minyak makan merah dimurnikan tetapi tetap berkaroten tinggi. Di sini ALB rendah (&lt; 0,5) yang menunjukkan minyak sudah dideasidifikasi.</li>
+        </ul>
+
+        <h2 class="h-sec">Kasus yang sering membingungkan</h2>
+        <h3>Minyak sawit merah</h3>
+        <p>Minyak sawit merah untuk pangan dibuat dengan degumming, deasidifikasi, dan deodorisasi pada suhu rendah tanpa pemucatan, sehingga karotennya tetap tinggi. Warnanya mirip CPO, tetapi ALB, fosfor, dan baunya mirip minyak dimurnikan. Untuk minyak seperti ini, ALB dan bau lebih menentukan daripada warna. Lampiran Permenperin 32/2024 mencantumkan Minyak Sawit Merah (I.13) dengan karotenoid ≥ 1.000 ppm di kelompok I dan Minyak Makan Merah (IV.01) di kelompok IV; keduanya dibedakan terutama oleh ALB.</p>
+
+        <h3>Minyak yang hanya di-degum</h3>
+        <p>Degumming memakai asam fosfat dan air untuk mengikat fosfatida. Subpos 1507.10 (minyak kedelai) menyebut tegas "minyak mentah, dihilangkan getahnya maupun tidak", sedangkan uraian 1511.10 hanya "minyak mentah". Catatan Penjelasan Subpos 1511.10 merujuk definisi "mentah" di 1507.10. Untuk keperluan yang diatur Permenperin 32/2024, PMO tanpa getah (II.07) tercantum di 1511.10.00, dengan syarat warna tetap merah pekat (Lovibond 1" Red ≥ 25,0) dan break test negatif. Syarat warna itu sejalan dengan Catatan Penjelasan, yang menilai minyak tetap mentah selama warna, bau, dan rasanya tidak berubah.</p>
+
+        <h3>Minyak yang dipucatkan tetapi belum dideodorisasi</h3>
+        <p>Minyak yang di-degum dan dipucatkan (sering disebut DBPO) masih ber-ALB tinggi, karena pada rafinasi fisik ALB baru dibuang di deodorizer. Namun pemucatan adalah penyaringan dengan adsorpsi, yang dikecualikan tegas dari "mentah", dan warnanya sudah berubah. Minyak ini masuk 1511.90.20, satu-satunya pos tarif di 1511.90 untuk minyak utuh yang bukan fraksi. ALB tinggi di sini tidak berarti mentah; warna, DOBI, dan stigmastadiena yang menunjukkan statusnya.</p>
+
+        <h3>CPO ALB rendah</h3>
+        <p>ALB-nya bisa di bawah 2%, jauh lebih dekat ke minyak dimurnikan daripada CPO biasa. Statusnya tetap mentah selama ALB rendah itu berasal dari buah yang segar dan penanganan yang baik, bukan dari deasidifikasi. Lampiran (II.08) memasang DOBI ≥ 2,5 sebagai penjaga: minyak yang sudah dipucatkan tidak akan mencapai DOBI setinggi itu.</p>
+
+        <h3>RBDPO non-pangan dan minyak teknis dimurnikan</h3>
+        <p>Status dimurnikan ditentukan oleh prosesnya, bukan oleh layak makan atau tidak. RBDPO yang tidak memenuhi mutu pangan (III.07) dan minyak residu yang dimurnikan (III.08) tetap minyak dimurnikan selama 100% asal sawit dan tidak dimodifikasi kimia. Bila tercampur minyak lain atau sudah teroksidasi dan terpolimerisasi, pembahasannya pindah ke pos 15.18. Lihat <a href="#residu">Minyak residu PKS</a>.</p>
+
+        <h3>Olein dan stearin</h3>
+        <p>Pertanyaannya sama, hanya kodenya bergeser: olein dan stearin dari CPO masuk 1511.90.4x, dari RBDPO masuk 1511.90.3x. Parameter pembedanya juga sama: lampiran memakai ALB ≤ 5,0 untuk olein dan stearin mentah (II.03, II.04) dan ALB ≤ 0,2 untuk RBD olein dan RBD stearin (III.09, III.10).</p>
+
+        <h2 class="h-sec">Contoh membaca hasil uji</h2>
+        <div class="table-wrap plain">
+          <table class="simple-table">
+            <thead><tr><th>Contoh</th><th>Hasil uji</th><th>Bacaan</th></tr></thead>
+            <tbody>
+              <tr><td>A</td><td>ALB 3,8%; Lovibond 1" Red 24; DOBI 2,9; angka yodium 52</td><td>Minyak sawit mentah: ALB khas CPO, warna pekat, karoten utuh. <span class="code-pill">1511.10.00</span></td></tr>
+              <tr><td>B</td><td>ALB 0,07%; Lovibond 5¼" Red 2,6; angka yodium 53; GE terdeteksi</td><td>RBDPO: ALB dan warna mutu dimurnikan, GE menandai deodorisasi. <span class="code-pill">1511.90.20</span></td></tr>
+              <tr><td>C</td><td>ALB 3,5%; warna jauh lebih pucat dari CPO; DOBI rendah; stigmastadiena terdeteksi</td><td>Minyak sudah dipucatkan tetapi belum dideodorisasi. ALB tinggi tidak membuatnya mentah. <span class="code-pill">1511.90.20</span></td></tr>
+              <tr><td>D</td><td>ALB 0,3%; karotenoid 520 ppm; fosfor 1 ppm; bau hambar</td><td>Minyak makan merah: dimurnikan, karoten dipertahankan. <span class="code-pill">1511.90.20</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 class="h-sec">Urutan memeriksa</h2>
+        <ol>
+          <li><b>Baca dokumen proses.</b> Dari mana barang dibuat dan tahap apa saja yang dilalui: PKS saja, degumming, pemucatan, deodorisasi, atau fraksinasi.</li>
+          <li><b>Pastikan identitas.</b> Angka yodium dan, bila perlu, komposisi asam lemak dengan GC untuk memastikan barangnya minyak sawit dan bukan campuran.</li>
+          <li><b>Ukur ALB dan warna.</b> Catat tebal sel Lovibond yang dipakai. Dua angka ini sudah memisahkan sebagian besar kasus.</li>
+          <li><b>Cek karoten atau DOBI</b> bila warna dan ALB tidak sejalan, misalnya ALB rendah tetapi warna pekat.</li>
+          <li><b>Cek penanda proses</b> (glisidil ester, stigmastadiena) bila masih ragu apakah minyak pernah dipucatkan atau dideodorisasi.</li>
+          <li><b>Cocokkan dengan uraian BTKI dan lampiran.</b> Minyak utuh: 1511.10.00 atau 1511.90.20. Fraksi: 1511.90.3x atau .4x.</li>
+        </ol>
+        <p class="isu-links">Pelajari juga: <a href="#pabrikref">Di refinery</a> · <a href="#kimia">Kimia minyak &amp; lemak</a> · <a href="#olahan">Olein &amp; RBDPO</a> · <a href="#residu">Minyak residu PKS</a></p>
+        <p class="small muted">Sumber: BTKI 2022 (pos 15.11); Catatan Penjelasan HS 2022 (bagian umum Bab 15 untuk pos 15.07–15.15, Catatan Penjelasan Subpos 1507.10 dan 1511.10); SEN 2022 (1511.90.41–.49); lampiran Permenperin 32/2024; PORAM Standard Specifications; ISO 15788 (stigmastadiena); AOCS Cd 29a-13 dan ISO 18363-1 (3-MCPD ester dan glisidil ester). Angka khas dapat berbeda antarpabrik.</p>
+
+        <h2 class="h-sec">Tanya-jawab</h2>
+        <div class="faq" data-faq="mentah"></div>
+      </section>
+
+      <section class="page wide" id="interester" data-part="D · Pendalaman" data-short="Lemak interesterifikasi" hidden>
+        <header class="page-head">
+          <p class="eyebrow" data-auto-eb></p>
+          <h1>Lemak interesterifikasi: parameter spesifikasi dan cara membuktikannya</h1>
+          <p class="lead">Interesterifikasi menata ulang letak asam lemak pada trigliserida tanpa mengubah asam lemaknya sendiri. Hasilnya lemak dengan titik leleh dan tekstur baru, dipakai untuk margarin, shortening, dan lemak khusus tanpa lemak trans dari hidrogenasi parsial. Karena komposisi asam lemaknya tidak berubah, membuktikan bahwa sebuah lemak memang diinteresterifikasi butuh parameter yang tepat.</p>
+          <ul class="tldr">
+            <li>Yang berubah: susunan trigliserida, kurva kandungan lemak padat (SFC), titik leleh, dan cara mengkristal. Yang tidak berubah: komposisi asam lemak dan angka yodium.</li>
+            <li>Kodenya 1516.20.54 bila hanya satu jenis minyak yang diinteresterifikasi dan belum diolah lebih lanjut. Interesterifikasi bersama lebih dari satu jenis minyak, dan lemak yang sudah diolah menjadi margarin atau shortening, masuk 15.17.</li>
+            <li>Lampiran Permenperin 32/2024 menetapkan nilai ALB untuk komoditas IV.10 dan menyebut uji komposisi asam lemak dengan GC-FID dan/atau NMR untuk identifikasi lanjut.</li>
+          </ul>
+        </header>
+
+        <h2 class="h-sec">Apa yang berubah dan apa yang tidak</h2>
+        <div class="two-col">
+          <div class="card">
+            <h3 class="h-card">Tidak berubah</h3>
+            <ul class="tight">
+              <li><b>Komposisi asam lemak.</b> Asam palmitat, oleat, laurat, dan lainnya tetap sama jumlahnya; yang berpindah hanya letaknya.</li>
+              <li><b>Angka yodium.</b> Jumlah ikatan rangkap tidak berubah, berbeda dari hidrogenasi yang menurunkan angka yodium.</li>
+              <li><b>Angka penyabunan.</b> Panjang rata-rata rantai tetap.</li>
+              <li><b>Lemak trans.</b> Tidak terbentuk lemak trans baru, karena tidak ada ikatan rangkap yang dijenuhkan sebagian.</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3 class="h-card">Berubah</h3>
+            <ul class="tight">
+              <li><b>Susunan trigliserida.</b> Misalnya pada minyak sawit, sebagian POP berubah menjadi PPP dan OOO serta kombinasi lain.</li>
+              <li><b>Kandungan lemak padat (SFC) per suhu.</b> Kurva SFC terhadap suhu bergeser dan tidak lagi sama dengan campuran fisik bahan yang sama.</li>
+              <li><b>Titik leleh dan rentang lelehnya.</b> Pada interesterifikasi kimia minyak sawit, titik leleh biasanya naik beberapa derajat.</li>
+              <li><b>Kristalisasi.</b> Kecepatan mengkristal dan bentuk kristal (β' atau β) berubah, yang menentukan tekstur margarin dan shortening.</li>
+              <li><b>Posisi sn-2.</b> Berubah pada cara kimia (acak), hampir tetap pada cara enzimatik yang spesifik sn-1,3.</li>
+            </ul>
+          </div>
+        </div>
+
+        <h2 class="h-sec">Dua cara membuatnya</h2>
+        <div class="table-wrap plain">
+          <table class="simple-table">
+            <thead><tr><th>Hal</th><th>Interesterifikasi kimia</th><th>Interesterifikasi enzimatik</th></tr></thead>
+            <tbody>
+              <tr><td>Katalis</td><td>Natrium metoksida, sekitar 0,1–0,3% dari berat minyak</td><td>Lipase terimobilisasi, umumnya spesifik posisi sn-1 dan sn-3</td></tr>
+              <tr><td>Kondisi</td><td>Sekitar 80–100 °C, vakum, minyak harus sangat kering dengan ALB dan angka peroksida rendah karena air dan asam mematikan katalis</td><td>Sekitar 60–70 °C dalam kolom berisi enzim, biasanya kontinu</td></tr>
+              <tr><td>Pola hasil</td><td>Asam lemak tersebar acak di ketiga posisi</td><td>Posisi sn-2 sebagian besar dipertahankan, hasil lebih terarah</td></tr>
+              <tr><td>Hasil samping</td><td>Sabun, metil ester, mono- dan digliserida; perlu dicuci atau dipucatkan lalu dideodorisasi</td><td>ALB dan digliserida naik sedikit karena hidrolisis; perlu deodorisasi</td></tr>
+              <tr><td>Kode HS</td><td colspan="2">Sama-sama pos 15.16 bila hanya satu jenis minyak, karena uraiannya menyebut "diinteresterifikasi" tanpa membedakan cara</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 class="h-sec">Parameter spesifikasi dan kenapa diukur</h2>
+        <p>Spesifikasi lemak interesterifikasi biasanya memadukan parameter mutu umum dengan parameter fungsi. Kolom metode berisi metode yang lazim dipakai laboratorium, bukan metode yang ditetapkan peraturan.</p>
+        <div class="table-wrap plain">
+          <table class="simple-table">
+            <thead><tr><th>Parameter</th><th>Kenapa diukur</th><th>Berubah karena interesterifikasi?</th><th>Metode yang lazim</th></tr></thead>
+            <tbody>
+              <tr><td>Asam lemak bebas (ALB)</td><td>Tanda hidrolisis dan mutu pemurnian; ditetapkan dalam lampiran Permenperin untuk IV.10</td><td>Naik sedikit sebelum deodorisasi (terutama cara enzimatik), turun lagi setelahnya</td><td class="mono">AOCS Ca 5a-40 · ISO 660</td></tr>
+              <tr><td>Kandungan lemak padat (SFC) pada 10, 20, 30, 35, 40 °C</td><td>Parameter fungsi utama: menentukan kekerasan, daya oles, dan rasa leleh di mulut</td><td>Ya, ini bukti fungsional paling jelas</td><td class="mono">AOCS Cd 16b-93 · ISO 8292-1 (NMR pulsa)</td></tr>
+              <tr><td>Titik leleh (slip melting point)</td><td>Kesesuaian dengan aplikasi dan iklim</td><td>Ya</td><td class="mono">AOCS Cc 3-25 · ISO 6321</td></tr>
+              <tr><td>Komposisi trigliserida</td><td>Bukti langsung bahwa susunan molekul berubah</td><td>Ya</td><td class="mono">AOCS Ce 5-86 (GC) · AOCS Ce 5b-89 (HPLC)</td></tr>
+              <tr><td>Komposisi asam lemak</td><td>Identitas bahan asal; memastikan tidak ada minyak lain dan kadar lemak trans rendah</td><td>Tidak</td><td class="mono">AOCS Ce 1h-05 · ISO 12966-2 dan -4 (GC-FID)</td></tr>
+              <tr><td>Asam lemak di posisi sn-2</td><td>Membedakan hasil cara kimia dan enzimatik; penting untuk lemak gizi khusus seperti OPO</td><td>Ya pada cara kimia</td><td class="mono">AOCS Ch 3-91 · ISO 6800; <sup>13</sup>C NMR di laboratorium khusus</td></tr>
+              <tr><td>Angka yodium</td><td>Membedakan dari lemak terhidrogenasi; memeriksa bahan asal</td><td>Tidak</td><td class="mono">AOCS Cd 1d-92 · ISO 3961</td></tr>
+              <tr><td>Angka peroksida</td><td>Kesegaran dan stabilitas oksidasi</td><td>Tidak secara langsung</td><td class="mono">AOCS Cd 8b-90 · ISO 3960</td></tr>
+              <tr><td>Kadar sabun</td><td>Sisa katalis cara kimia yang belum tercuci</td><td>Hasil samping cara kimia</td><td class="mono">AOCS Cc 17-95</td></tr>
+              <tr><td>Mono- dan digliserida</td><td>Memengaruhi kristalisasi; naik karena hasil samping</td><td>Bisa naik sedikit</td><td class="mono">AOCS Cd 11b-91</td></tr>
+              <tr><td>Profil leleh dan kristalisasi</td><td>Melihat rentang leleh dan bentuk kristal</td><td>Ya</td><td class="mono">AOCS Cj 1-94 (DSC)</td></tr>
+              <tr><td>Ester 3-MCPD dan glisidil ester</td><td>Cemaran proses dari deodorisasi; dibatasi untuk pangan di banyak pasar</td><td>Tidak, tetapi deodorisasi ulang menambah risiko</td><td class="mono">AOCS Cd 29a/b/c-13 · ISO 18363</td></tr>
+              <tr><td>Warna, kadar air</td><td>Mutu umum dan penampilan</td><td>Tidak</td><td class="mono">AOCS Cc 13e-92 · AOCS Ca 2c-25</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 class="h-sec">Membuktikan bahwa lemak diinteresterifikasi</h2>
+        <p>Karena komposisi asam lemak dan angka yodium tidak berubah, keduanya tidak bisa membuktikan interesterifikasi. Keduanya justru menunjukkan bahwa bahan asalnya sama. Bukti datang dari perbandingan dengan campuran fisik dari bahan yang sama.</p>
+        <ol class="tight">
+          <li><b>Siapkan pembanding.</b> Campuran fisik dari bahan asal dengan perbandingan yang sama, tanpa diinteresterifikasi. Bila bahan asal tidak tersedia, pakai data bahan asal yang terdokumentasi.</li>
+          <li><b>Cocokkan komposisi asam lemak.</b> Hasilnya harus hampir sama. Ini memastikan yang dibandingkan memang bahan yang sama, bukan minyak lain.</li>
+          <li><b>Bandingkan komposisi trigliserida.</b> Pada lemak interesterifikasi, proporsi trigliserida bergeser (misalnya trisaturasi seperti PPP bertambah). Pada campuran fisik, proporsinya hanya jumlah tertimbang dari bahan asal.</li>
+          <li><b>Bandingkan kurva SFC dan titik leleh.</b> Campuran fisik mengikuti pola tertimbang bahan asal; lemak interesterifikasi menyimpang dari pola itu.</li>
+          <li><b>Bila perlu, periksa posisi sn-2.</b> Untuk membedakan cara kimia dari enzimatik, atau untuk lemak gizi khusus yang posisinya menjadi klaim produk.</li>
+        </ol>
+        <div class="callout">
+          <b>Catatan tentang "GC-FID dan/atau NMR".</b> Istilah GC-FID dapat berarti dua uji: komposisi asam lemak (setelah diubah menjadi metil ester) yang tidak berubah karena interesterifikasi, atau komposisi trigliserida dengan GC suhu tinggi yang berubah. Istilah NMR juga dapat berarti dua uji: NMR pulsa untuk kandungan lemak padat, atau <sup>13</sup>C NMR untuk posisi asam lemak. Karena itu, permintaan uji ke laboratorium sebaiknya menyebut jenis analisisnya dengan jelas, dan metode yang dipakai disepakati dengan instansi atau laboratorium penguji.
+        </div>
+
+        <h2 class="h-sec">Nilai di lampiran Permenperin 32/2024</h2>
+        <p>Lampiran Permenperin 32/2024 berlaku dan mengikat untuk keperluan yang diaturnya. Untuk lemak interesterifikasi dan produk terkait, nilai identifikasi teknisnya sebagai berikut.</p>
+        <div class="table-wrap plain">
+          <table class="simple-table">
+            <thead><tr><th>No.</th><th>Komoditas</th><th>Kode di lampiran</th><th>Parameter dan nilai</th><th>Keterangan lampiran</th></tr></thead>
+            <tbody>
+              <tr><td class="mono">IV.10</td><td>Inter-esterified Oil and Fats</td><td class="mono">ex 1516.20.54</td><td>Kadar ALB ≤ 0,2 %-massa</td><td>Identifikasi lanjut: uji komposisi asam lemak dengan GC-FID dan/atau NMR</td></tr>
+              <tr><td class="mono">IV.13</td><td>Re-Esterified Fats</td><td class="mono">1516.20.21 s.d. .29</td><td>Kadar ALB ≤ 0,3 %-massa</td><td>Identifikasi lanjut: uji komposisi asam lemak dengan GC-FID dan/atau NMR</td></tr>
+              <tr><td class="mono">IV.04 · IV.05</td><td>Hydrogenated RBDPO · Hydrogenated RBD Olein (pembanding)</td><td class="mono">1516.20.34</td><td>ALB ≤ 0,2 %-massa; angka yodium ≤ 46,0 dan ≤ 49,0; break test negatif</td><td>Angka yodium membedakan lemak terhidrogenasi dari lemak interesterifikasi</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="small muted">Nilai disalin dari tabel identifikasi teknis lampiran. Lampiran tidak menetapkan metode uji per parameter. Lihat juga kolom batas di <a href="#ujilab">Uji laboratorium</a> (pilih produk "Lemak Interesterifikasi").</p>
+
+        <h3>Kenapa parameter itu yang dipakai</h3>
+        <p>Lampiran tidak menuliskan alasan pemilihan parameternya. Uraian di bawah adalah pembacaan teknis dari sifat produknya, untuk membantu memahami fungsi tiap nilai, bukan penafsiran resmi.</p>
+        <p><b>Dua lapis pemeriksaan.</b> Nilai di lampiran bekerja seperti dua saringan. Lapis pertama, ALB, memeriksa mutu dan tingkat pemurnian barang: cepat, murah, dan bisa dikerjakan hampir semua laboratorium. Lapis kedua, uji komposisi asam lemak, memeriksa identitas barang: dari minyak apa ia dibuat dan apakah ada tanda proses lain. Satu parameter saja tidak cukup untuk keduanya.</p>
+        <div class="table-wrap plain">
+          <table class="simple-table">
+            <thead><tr><th>Parameter di lampiran</th><th>Pertanyaan yang dijawab</th><th>Yang tidak bisa dijawab sendiri</th></tr></thead>
+            <tbody>
+              <tr><td>ALB ≤ 0,2 %-massa (IV.10)</td><td>Apakah lemak sudah dimurnikan sampai mutu siap pakai. Interesterifikasi kimia hanya berjalan bila ALB bahan sangat rendah, karena asam lemak bebas mematikan natrium metoksida, dan hasilnya selalu dideodorisasi. Lemak jadi yang dibuat dengan benar wajar berada di bawah 0,2.</td><td>Apakah lemak itu diinteresterifikasi. RBDPO biasa juga memiliki ALB di bawah 0,1.</td></tr>
+              <tr><td>ALB ≤ 0,3 %-massa (IV.13)</td><td>Hal yang sama untuk lemak reesterifikasi. Lemak ini dibuat dari asam lemak dan gliserol lewat reaksi kesetimbangan yang tidak pernah tuntas 100%, sehingga sisa asam lemaknya secara alami sedikit lebih tinggi. Itu sebabnya angkanya sedikit lebih longgar dibanding IV.10.</td><td>Sama seperti di atas.</td></tr>
+              <tr><td>Komposisi asam lemak (GC-FID)</td><td>Dari minyak apa lemak dibuat. Sawit kaya palmitat (sekitar 44%) dan oleat (sekitar 39%); inti sawit kaya laurat (sekitar 48%). Uji ini juga memperlihatkan lemak trans, yang menjadi tanda hidrogenasi parsial, dan asam lemak asing yang menandakan campuran minyak lain.</td><td>Susunan trigliserida, yaitu hal yang justru berubah karena interesterifikasi.</td></tr>
+              <tr><td>NMR</td><td>Tergantung jenisnya: NMR pulsa untuk kandungan lemak padat (fungsi produk), atau <sup>13</sup>C NMR untuk posisi asam lemak pada gliserol. Kata "dan/atau" memberi ruang memakai alat yang tersedia di laboratorium.</td><td>Bahan asal, bila tidak didukung data komposisi asam lemak.</td></tr>
+              <tr><td>Angka yodium dan break test (IV.04, IV.05, pembanding)</td><td>Angka yodium menunjukkan berapa banyak ikatan rangkap yang tersisa, sehingga cocok untuk lemak terhidrogenasi yang memang dibuat dengan menurunkan angka yodium. Break test negatif menandakan fosfatida sudah dibuang.</td><td>Interesterifikasi, karena prosesnya tidak mengubah angka yodium. Itu sebabnya angka yodium tidak dipakai sebagai nilai untuk IV.10.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p><b>Kenapa ALB, bukan parameter fungsi seperti SFC?</b> SFC dan titik leleh sangat beragam menurut resep dan kegunaan. Lemak untuk margarin, shortening, dan pengisi cokelat bisa punya kurva SFC yang jauh berbeda walaupun semuanya diinteresterifikasi. Satu angka SFC tidak bisa mewakili seluruh produk dalam satu komoditas. ALB sebaliknya berlaku sama untuk semua lemak siap pakai, sehingga cocok sebagai nilai bersama.</p>
+        <p><b>Kenapa komposisi asam lemak, padahal tidak berubah?</b> Justru karena tidak berubah. Komposisi asam lemak lemak interesterifikasi sama dengan bahan asalnya, sehingga uji ini dapat memastikan barang memang berasal dari sawit atau inti sawit dan tidak tercampur minyak lain. Pertanyaan berikutnya, apakah prosesnya interesterifikasi, dijawab dengan perbandingan terhadap campuran fisik (bagian sebelumnya).</p>
+        <p><b>Kenapa ada "ex" pada ex 1516.20.54?</b> Uraian BTKI 2022 untuk pos tarif itu adalah lemak interesterifikasi dari kacang tanah, kelapa sawit, atau kelapa. Tanda "ex" berarti lampiran hanya mengatur sebagian barang di pos tarif tersebut, yaitu produk sawit yang memenuhi uraian "Inter-esterified Oil and Fats" dan nilai identifikasinya.</p>
+        <p><b>Urutan membaca hasil uji terhadap lampiran</b></p>
+        <ol class="tight">
+          <li>Cocokkan kode dan uraian barang dengan baris lampiran (IV.10 untuk interesterifikasi, IV.13 untuk reesterifikasi).</li>
+          <li>Bandingkan ALB dengan nilai di baris itu.</li>
+          <li>Periksa komposisi asam lemak: polanya harus sesuai sawit atau inti sawit, dan lemak trans rendah.</li>
+          <li>Bila angka yodium jauh lebih rendah dari bahan asal atau lemak trans tinggi, barang lebih dekat ke lemak terhidrogenasi (IV.04 atau IV.05) dan baris itulah yang perlu dicek.</li>
+          <li>Simpan sertifikat analisis yang menyebut metode, laboratorium, dan tanggal uji, serta uraian proses singkat.</li>
+        </ol>
+
+        <h2 class="h-sec">Kode HS dan kondisi yang menggesernya</h2>
+        <div class="table-wrap plain">
+          <table class="simple-table">
+            <thead><tr><th>Kondisi barang</th><th>Kode</th><th>Kenapa</th></tr></thead>
+            <tbody>
+              <tr><td>Lemak sawit atau inti sawit yang diinteresterifikasi, dimurnikan atau tidak, belum diolah lebih lanjut</td><td class="mono"><button type="button" class="hs-link" data-hs="1516.20">1516.20</button></td><td>Uraian pos 15.16 menyebut "diinteresterifikasi". BTKI 2022 memecah lemak interesterifikasi menurut asal minyak; sawit ada di 1516.20.54 bersama kacang tanah dan kelapa. Lampiran Permenperin menyebut ex 1516.20.54.</td></tr>
+              <tr><td>Lebih dari satu jenis minyak yang diinteresterifikasi bersama, misalnya stearin sawit dengan minyak inti sawit</td><td class="mono"><button type="button" class="hs-link" data-hs="15.17">15.17</button> · 15.18</td><td>Catatan Penjelasan 15.16 mengeluarkan lemak yang modifikasinya melibatkan lebih dari satu jenis lemak atau minyak, dan Catatan Penjelasan 15.17 memasukkannya ke 15.17 bila dapat dimakan. Yang tidak dapat dimakan ke 15.18.</td></tr>
+              <tr><td>Lemak interesterifikasi yang dicampur lemak lain atau ditambah air, pengemulsi, dan bahan lain menjadi margarin atau shortening</td><td class="mono"><button type="button" class="hs-link" data-hs="15.17">15.17</button></td><td>Sudah menjadi olahan pangan dari lemak berbagai jenis; uraian 15.17 mengecualikan barang 15.16 yang belum diolah lebih lanjut.</td></tr>
+              <tr><td>Hanya campuran fisik beberapa minyak, tanpa interesterifikasi</td><td class="mono">15.17 atau 15.11</td><td>Minyak yang berbeda jenis menjadi olahan 15.17; fraksi dari minyak yang sama tetap pos minyak asalnya.</td></tr>
+              <tr><td>Dibuat dari gliserol dan asam lemak (bukan dari minyak)</td><td class="mono">1516.20.2x</td><td>Ini reesterifikasi, yang juga disebut di uraian 15.16.</td></tr>
+              <tr><td>Satu jenis minyak yang diinteresterifikasi lalu dihidrogenasi, atau sebaliknya</td><td class="mono">1516.20</td><td>Kedua proses ada di pos yang sama; kode 8 digit mengikuti uraian BTKI yang paling sesuai.</td></tr>
+              <tr><td>Lipid terstruktur untuk formula bayi (OPO)</td><td class="mono">1516.20</td><td>Tetap lemak interesterifikasi enzimatik; bila sudah dicampur menjadi formula, pindah ke olahan pangan (19.01).</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>Penelusuran lengkapnya ada di kajian HS produk <a href="#fokus/interesterified">Lemak Interesterifikasi</a> dan <a href="#fokus/opo">OPO</a>.</p>
+        <h2 class="h-sec">Pendalaman kode HS</h2>
+        <p>Kode lemak interesterifikasi ditentukan bertingkat. Setiap tingkat menjawab satu pertanyaan, dan setiap pertanyaan punya bukti yang berbeda.</p>
+        <div class="table-wrap plain">
+          <table class="simple-table">
+            <thead><tr><th>Tingkat</th><th>Pertanyaan</th><th>Dasar</th><th>Bukti yang mendukung</th></tr></thead>
+            <tbody>
+              <tr><td>Bab 15</td><td>Apakah barang masih lemak, yaitu trigliserida?</td><td>Judul dan Catatan Bab 15. Asam lemak, metil ester, dan sabun dikeluarkan ke bab lain.</td><td>Komposisi gliserida, ALB rendah</td></tr>
+              <tr><td class="mono">Pos 15.16</td><td>Apakah lemak sudah dimodifikasi dengan salah satu proses yang disebut pos ini, dan belum diolah lebih lanjut?</td><td>Uraian pos 15.16 menyebut dihidrogenasi, diinteresterifikasi, direesterifikasi, atau dielaidinisasi, dimurnikan maupun tidak, tetapi tidak diolah lebih lanjut. Catatan Penjelasan membatasinya pada modifikasi yang melibatkan satu jenis lemak atau minyak.</td><td>Komposisi trigliserida dan kurva SFC dibanding campuran fisik; komposisi asam lemak untuk memastikan hanya satu jenis minyak; daftar bahan</td></tr>
+              <tr><td class="mono">Subpos 1516.20</td><td>Asalnya nabati, hewani, atau mikroba?</td><td>1516.10 hewani, 1516.20 nabati, 1516.30 mikroba (subpos baru di HS 2022).</td><td>Komposisi asam lemak, deklarasi bahan</td></tr>
+              <tr><td class="mono">Pos tarif 8 digit</td><td>Proses apa dan dari minyak apa?</td><td>BTKI 2022 membagi 1516.20 menurut proses lalu asal minyak: re-esterifikasi bukan sawit .11 sampai .19 dan sawit .21 sampai .29; dihidrogenasi dalam bentuk serpih .31 sampai .39 dan bentuk lain .41 sampai .49; diinteresterifikasi .51 sampai .59; dielaidinisasi .61 sampai .99. Untuk interesterifikasi: .51 biji rami, .52 zaitun, .53 kedelai, .54 kacang tanah, kelapa sawit, atau kelapa, .59 lainnya.</td><td>Uraian proses, pola asam lemak sawit atau inti sawit</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>Kenapa bukan pos lain</h3>
+        <div class="table-wrap plain">
+          <table class="simple-table">
+            <thead><tr><th>Pos pembanding</th><th>Isinya</th><th>Kenapa lemak interesterifikasi tidak masuk</th></tr></thead>
+            <tbody>
+              <tr><td class="mono"><button type="button" class="hs-link" data-hs="15.11">15.11</button> · <button type="button" class="hs-link" data-hs="15.13">15.13</button></td><td>Minyak sawit dan minyak inti sawit beserta fraksinya, dimurnikan maupun tidak, tidak dimodifikasi kimia</td><td>Interesterifikasi mengubah susunan molekul, bukan sekadar memurnikan atau memisahkan fraksi.</td></tr>
+              <tr><td class="mono"><button type="button" class="hs-link" data-hs="15.17">15.17</button></td><td>Margarin, campuran, dan olahan pangan dari lemak, selain lemak 15.16</td><td>Uraian 15.17 sendiri mengecualikan lemak 15.16. Satu lemak interesterifikasi yang belum dicampur atau diolah tetap 15.16.</td></tr>
+              <tr><td class="mono"><button type="button" class="hs-link" data-hs="15.18">15.18</button></td><td>Lemak yang dididihkan, dioksidasi, didehidrasi, disulfurisasi, ditiup, dipolimerisasi, atau dimodifikasi kimia dengan cara lain</td><td>Uraian 15.18 berbunyi "selain yang termasuk pos 15.16". Interesterifikasi disebut dengan tegas di 15.16, jadi tidak jatuh ke pos sisa ini.</td></tr>
+              <tr><td class="mono">38.24</td><td>Campuran mono-, di-, dan trigliserida yang dipakai sebagai pengemulsi</td><td>Bila reaksi diarahkan menjadi mono- dan digliserida (gliserolisis) untuk pengemulsi, barang bukan lagi lemak biasa.</td></tr>
+              <tr><td class="mono">19.01 · 21.06</td><td>Olahan pangan, termasuk formula bayi</td><td>Hanya setelah lemak dicampur dengan bahan pangan lain.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>Arti "tidak diolah lebih lanjut"</h3>
+        <ul class="tight">
+          <li><b>Boleh:</b> dimurnikan, dipucatkan, dideodorisasi, difraksinasi setelah interesterifikasi, atau melewati lebih dari satu proses yang disebut pos 15.16 (misalnya stearin sawit dihidrogenasi penuh lalu diinteresterifikasi dengan olein sawit). Catatan Penjelasan menyebut barang tetap di 15.16 walaupun kemudian dideodorisasi atau dimurnikan dengan cara serupa, dan walaupun bisa langsung dipakai sebagai pangan.</li>
+          <li><b>Tidak lagi 15.16:</b> ditekstur (struktur kristalnya diubah untuk keperluan pangan), ditambah air, pengemulsi, garam, perisa, atau pewarna menjadi margarin atau shortening siap pakai; dimodifikasi bersama minyak jenis lain; dicampur dengan lemak lain; atau dijadikan bagian dari olahan pangan. Barang seperti itu masuk 15.17.</li>
+          <li><b>Perlu dicek kasus per kasus:</b> penambahan bahan dalam jumlah sangat kecil, misalnya antioksidan untuk menjaga mutu selama pengapalan. Rujukannya Catatan Penjelasan pos 15.16 dan 15.17.</li>
+        </ul>
+
+        <h3>Kasus batas yang sering muncul</h3>
+        <div class="table-wrap plain">
+          <table class="simple-table">
+            <thead><tr><th>Kasus</th><th>Arah kode</th><th>Alasan</th></tr></thead>
+            <tbody>
+              <tr><td>Stearin sawit dan olein sawit diinteresterifikasi bersama</td><td class="mono">1516.20.54</td><td>Fraksi dari minyak yang sama, sehingga dapat dibaca sebagai satu jenis minyak.</td></tr>
+              <tr><td>Stearin sawit dan minyak inti sawit diinteresterifikasi bersama (bahan keras margarin)</td><td class="mono">15.17</td><td>Modifikasi melibatkan dua jenis minyak; Catatan Penjelasan 15.16 mengeluarkannya dan Catatan Penjelasan 15.17 memasukkannya, karena dapat dimakan.</td></tr>
+              <tr><td>Dua lemak interesterifikasi dari minyak berbeda yang dibuat terpisah, lalu dicampur</td><td class="mono">15.17</td><td>Campuran lemak berbeda jenis yang dapat dimakan.</td></tr>
+              <tr><td>Asidolisis enzimatik: lemak direaksikan dengan asam lemak bebas, misalnya untuk OPO</td><td class="mono">1516.20</td><td>Termasuk interesterifikasi. Pada cara ini komposisi asam lemak ikut berubah, sehingga uji komposisi tidak lagi sama dengan bahan asal dan perlu dijelaskan dalam uraian proses.</td></tr>
+              <tr><td>Trigliserida rantai sedang (MCT) dari gliserol dan asam kaprilat-kaprat</td><td class="mono">1516.20.29 · 1516.20.14</td><td>Reesterifikasi, karena dibangun dari asam lemak dan gliserol. Bila asam lemaknya dari inti sawit, kelompok re-esterifikasi sawit (.29 lainnya); bila dari kelapa, 1516.20.14.</td></tr>
+              <tr><td>Lemak interesterifikasi dari minyak mikroba</td><td class="mono">1516.30</td><td>Subpos mikroba di HS 2022.</td></tr>
+              <tr><td>Lemak yang dielaidinisasi (ikatan cis diubah menjadi trans)</td><td class="mono">1516.20</td><td>Proses yang juga disebut pos 15.16, tetapi bukan interesterifikasi. Kadar trans yang tinggi membedakannya.</td></tr>
+              <tr><td>Hasil uji tidak berbeda dari campuran fisik</td><td class="mono">15.11 · 15.13 · 15.17</td><td>Tidak ada bukti interesterifikasi. Kode mengikuti barang yang sebenarnya: fraksi satu minyak tetap pos asalnya, campuran minyak berbeda ke 15.17.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p><b>Pembanding dari SEN 2022.</b> Untuk lemak sawit terhidrogenasi (1516.20.34, .35, .46, .47), Catatan Penjelasan Tambahan ASEAN mensyaratkan angka yodium (Wijs) maksimum: minyak sawit 46, olein 50, stearin 25, minyak inti sawit 15, olein inti 15, stearin inti 3. Untuk lemak interesterifikasi, SEN 2022 tidak memberi syarat serupa.</p>
+        <p><b>Dokumen yang mendukung kode.</b> Spesifikasi produk dan sertifikat analisis (ALB, komposisi asam lemak, dan bila perlu komposisi trigliserida atau SFC), uraian proses singkat yang menyebut cara interesterifikasi dan semua bahan asalnya (penentu satu atau lebih jenis minyak), serta keterangan bentuk barang. Untuk barang yang ragu antara 15.16 dan 15.17, daftar bahan lengkap biasanya menjadi penentu.</p>
+
+        <div class="callout">
+          <b>Satu jenis minyak atau lebih?</b> Catatan Penjelasan HS 2022 pos 15.16 berbunyi bahwa pos ini tidak mencakup lemak yang dihidrogenasi, diinteresterifikasi, direesterifikasi, atau dielaidinisasi bila modifikasinya melibatkan lebih dari satu jenis lemak atau minyak; barang itu masuk 15.17 bila dapat dimakan, atau 15.18. Karena itu, untuk lemak interesterifikasi, pertanyaan pertama adalah dari berapa jenis minyak ia dibuat. Stearin dan olein dari minyak sawit yang sama dapat dibaca sebagai satu jenis minyak, sejalan dengan perlakuan campuran fraksi minyak yang sama di 15.11. Stearin sawit dengan minyak inti sawit adalah dua jenis minyak yang berbeda, karena keduanya punya pos sendiri (15.11 dan 15.13).
+        </div>
+        <p class="small muted">Sumber: Catatan Penjelasan HS 2022 pos 15.16, 15.17, dan 15.18; BTKI 2022; SEN 2022; lampiran Permenperin 32/2024; metode resmi AOCS dan ISO yang disebut di tabel. Kisaran kondisi proses bersifat umum dan bisa berbeda antarpabrik.</p>
+
+        <h2 class="h-sec">Tanya-jawab</h2>
+        <div class="faq" data-faq="interester"></div>
+      </section>
+
 
       <!-- ===================================================== LATIHAN -->
       <section class="page wide" id="latihan" data-part="E · Latihan" data-short="Latihan soal" hidden>
@@ -1112,6 +1602,8 @@
           <div class="lt-actions"><button type="button" class="btn primary" id="ltStart">Mulai latihan</button><button type="button" class="btn" id="ltReset">Hapus catatan kemajuan</button></div>
           <div id="ltStage" aria-live="polite"></div>
         </div>
+        <h2 class="h-sec">Tanya-jawab</h2>
+        <div class="faq" data-faq="latihan"></div>
       </section>
 
       <!-- ===================================================== FOKUS PRODUK -->
@@ -1132,6 +1624,8 @@
         </div>
         <div class="chips fk-quick" id="fkQuick" role="group" aria-label="Pilihan cepat"></div>
         <div id="fkOut" class="fk-out" aria-live="polite"></div>
+        <h2 class="h-sec">Tanya-jawab</h2>
+        <div class="faq" data-faq="fokus"></div>
       </section>
 
       <!-- ===================================================== KALKULATOR -->
@@ -1198,6 +1692,8 @@
           <div id="blendOut" class="blend-out" aria-live="polite"></div>
           <p class="small muted">Asumsi densitas 15 °C: FAME 0,877 kg/L; solar 0,835 kg/L. Batas 70% berat tercapai sekitar B29.</p>
         </div>
+        <h2 class="h-sec">Tanya-jawab</h2>
+        <div class="faq" data-faq="hitung"></div>
       </section>
 
       <!-- ===================================================== UJI LAB -->
@@ -1256,6 +1752,8 @@
           <b>Batasan penggunaan.</b> Materi ini bersifat edukasi, <b>bukan</b> penetapan klasifikasi resmi. Kode HS 8 digit wajib dicocokkan dengan <b>BTKI 2022</b> resmi (PMK 26/2022) atau portal INSW sebelum dipakai untuk dokumen kepabeanan. Untuk kepastian hukum, ajukan permohonan penetapan klasifikasi ke DJBC sebelum ekspor/impor, dengan melampirkan hasil uji laboratorium. Angka proses dan mutu adalah nilai khas dari literatur; tiap pabrik berbeda. Selengkapnya di <a href="#ketentuan">Ketentuan &amp; penafian</a>.
         </div>
         <ul class="sources" id="sources"></ul>
+        <h2 class="h-sec">Tanya-jawab</h2>
+        <div class="faq" data-faq="sumber"></div>
       </section>
 
       <!-- ===================================================== PERMENPERIN -->
@@ -1294,6 +1792,8 @@
         <input type="search" id="diffQ" class="lab-q" placeholder="Cari produk atau kode: PFAD, 3823, POME, metil ester…" aria-label="Cari daftar perbedaan">
         <div class="diff-list" id="diffList"></div>
         <p class="muted" id="diffEmpty" hidden>Tidak ada produk yang cocok.</p>
+        <h2 class="h-sec">Tanya-jawab</h2>
+        <div class="faq" data-faq="permenperin"></div>
       </section>
 
       <!-- ===================================================== KETENTUAN -->
@@ -1344,38 +1844,40 @@
   <!-- lapisan popover istilah -->
   <div id="tipLayer" class="tip-layer"></div>
 
-  <script src="assets/js/data.js?v=17"></script>
-  <script src="assets/js/data-hs.js?v=17"></script>
-  <script src="assets/js/data-turunan.js?v=17"></script>
+  <script src="assets/js/data.js?v=18"></script>
+  <script src="assets/js/data-hs.js?v=18"></script>
+  <script src="assets/js/data-turunan.js?v=20"></script>
   <script src="assets/js/data-proses.js?v=17"></script>
-  <script src="assets/js/data-tambahan.js?v=17"></script>
-  <script src="assets/js/data-detail.js?v=17"></script>
+  <script src="assets/js/data-tambahan.js?v=19"></script>
+  <script src="assets/js/data-dtree.js?v=2"></script>
+  <script src="assets/js/data-detail.js?v=18"></script>
   <script src="assets/js/data-glosarium.js?v=17"></script>
-  <script src="assets/js/data-pks.js?v=17"></script>
+  <script src="assets/js/data-pks.js?v=18"></script>
   <script src="assets/js/data-dasar.js?v=17"></script>
-  <script src="assets/js/data-istilah.js?v=9"></script>
+  <script src="assets/js/data-istilah.js?v=11"></script>
   <script src="assets/js/data-istilah-audit.js?v=5"></script>
   <script src="assets/js/data-pabrik.js?v=4"></script>
   <script src="assets/js/data-faq.js?v=3"></script>
   <script src="assets/js/data-permno.js?v=1"></script>
   <script src="assets/js/data-permlim.js?v=1"></script>
   <script src="assets/js/data-paramwhy.js?v=1"></script>
-  <script src="assets/js/data-ujilab.js?v=5"></script>
-  <script src="assets/js/data-hsalasan.js?v=5"></script>
-  <script src="assets/js/app.js?v=21"></script>
-  <script src="assets/js/app-hs.js?v=18"></script>
-  <script src="assets/js/app-turunan.js?v=21"></script>
+  <script src="assets/js/data-ujilab.js?v=6"></script>
+  <script src="assets/js/data-faq2.js?v=6"></script>
+  <script src="assets/js/data-hsalasan.js?v=9"></script>
+  <script src="assets/js/app.js?v=22"></script>
+  <script src="assets/js/app-hs.js?v=22"></script>
+  <script src="assets/js/app-turunan.js?v=24"></script>
   <script src="assets/js/app-fokus.js?v=21"></script>
   <script src="assets/js/app-ujilab.js?v=5"></script>
-  <script src="assets/js/app-shell.js?v=30"></script>
+  <script src="assets/js/app-shell.js?v=32"></script>
   <script src="assets/js/istilah.js?v=23"></script>
   <script src="assets/js/molekul3d.js?v=5"></script>
   <script src="assets/js/polarumus.js?v=1"></script>
-  <script src="assets/js/ilustrasi.js?v=34"></script>
+  <script src="assets/js/ilustrasi.js?v=35"></script>
   <script src="assets/js/kalkulator.js?v=2"></script>
   <script src="assets/js/kuis.js?v=21"></script>
   <script src="assets/js/latihan.js?v=4"></script>
-  <script src="assets/js/mindmap.js?v=22"></script>
-  <script src="assets/js/dokumen.js?v=12"></script>
+  <script src="assets/js/mindmap.js?v=23"></script>
+  <script src="assets/js/dokumen.js?v=14"></script>
 </body>
 </html>

@@ -213,6 +213,7 @@
     NAOH2: { a: [["NaOH", 0, 0]], b: [], n: "" },
     GLY: { a: [["CH₂", 0, 0], ["CH", 0, 1.1], ["CH₂", 0, 2.2], ["O", 1.1, 0, 2], ["O", 1.1, 1.1, 2], ["O", 1.1, 2.2, 2], ["H", 2, 0], ["H", 2, 1.1], ["H", 2, 2.2]], b: [[0, 1], [1, 2], [0, 3], [1, 4], [2, 5], [3, 6], [4, 7], [5, 8]], n: "gliserol" },
     NAOH: { a: [["Na⁺", 0, 0], ["O⁻", 1.2, 0, 3], ["H", 2.1, 0]], b: [[1, 2]], n: "natrium hidroksida" },
+    METO: { a: [["H", 0, 0], ["C", 1, 0], ["H", 1, -1], ["H", 1, 1], ["O⁻", 2.1, 0, 3]], b: [[0, 1], [1, 2], [1, 3], [1, 4]], n: "ion metoksida" },
     SOAP: { a: [["R", 0, 0], ["C", 1, 0], ["O", 1, -1, 2], ["O⁻", 2, 0, 3], ["Na⁺", 3.2, 0]], b: [[0, 1], [1, 2, 2], [1, 3]], n: "sabun" },
     HCL: { a: [["H", 0, 0], ["Cl", 1, 0, 3]], b: [[0, 1]], n: "asam klorida" },
     NACL: { a: [["Na⁺", 0, 0], ["Cl⁻", 1.3, 0]], b: [], n: "garam" },
@@ -707,6 +708,21 @@
       <figcaption>Aturan praktis: setiap garis = 2 elektron yang dipakai bersama. Atom C, N, O cenderung dikelilingi 8 elektron (aturan oktet), H cukup 2. Karena itu karbon selalu punya 4 ikatan, nitrogen 3, oksigen 2, dan hidrogen 1. Pasangan elektron bebas (titik merah) tidak dipakai berikatan, tetapi ikut menentukan bentuk molekul dan membuat oksigen bersifat agak negatif.</figcaption>`;
   };
 
+  // 12b. struktur Lewis gugus-gugus pada minyak dan produknya
+  FIG.lewisminyak = () => {
+    const one = (k, title, txt) => `<div class="lw-cell"><div class="lw-pic">${structEq([k], title)}</div><p class="lw-t"><b>${title}</b></p><p class="lw-c">${txt}</p></div>`;
+    return `<h4>Struktur Lewis pada molekul minyak dan produknya</h4>
+      <div class="lw-grid">
+        ${one("FA", "Asam lemak, R–COOH", "Karbon karboksil punya 4 ikatan: ke R, rangkap ke O, dan tunggal ke O–H. Tiap oksigen membawa 2 pasangan bebas. H pada O–H mudah lepas sebagai H⁺, maka gugus ini bersifat asam.")}
+        ${one("ME", "Metil ester, R–COOCH₃", "Sama seperti asam lemak, tetapi H pada O diganti CH₃. Tidak ada H yang mudah lepas, sehingga ester tidak menetralkan basa; ia hanya tersabunkan perlahan bila ada basa dan air.")}
+        ${one("UNS", "Ikatan rangkap C=C", "Dua pasang elektron di antara dua karbon. Pasangan kedua (ikatan pi) lebih terbuka dan mudah diserang hidrogen, oksigen, atau yodium. Inilah dasar hidrogenasi, ketengikan, dan angka yodium.")}
+        ${one("GLY", "Gliserol", "Tiga gugus –OH; tiap oksigen punya 2 ikatan dan 2 pasangan bebas. Gugus ini membentuk ikatan hidrogen dengan air, sehingga gliserol larut di air dan terpisah dari biodiesel.")}
+        ${one("METO", "Ion metoksida, CH₃O⁻", "C 4 + 3 × H 1 + O 6 + 1 elektron tambahan = 14. Oksigen punya 1 ikatan dan 3 pasangan bebas, muatan formalnya −1. Pasangan bebas inilah yang menyerang karbon C=O saat transesterifikasi.")}
+        ${one("SOAP", "Sabun, R–COO⁻ Na⁺", "H⁺ pada asam lemak diganti Na⁺. Muatan negatif tersebar di kedua oksigen (resonansi). Kepala bermuatan ini suka air, ekor R suka minyak.")}
+      </div>
+      <figcaption>R adalah rantai karbon panjang (misalnya 15 sampai 17 karbon pada asam palmitat dan oleat). Rantai itu hanya berisi ikatan C–C dan C–H tanpa pasangan bebas, sehingga tidak ikut digambar: yang menentukan reaksi adalah kepala molekulnya dan ikatan rangkapnya.</figcaption>`;
+  };
+
   // 13. empat jenis ikatan & gaya antarmolekul
   FIG.ikatan = () => {
     const box = (x, t, sub) => `<text x="${x + 105}" y="22" text-anchor="middle" class="lbl">${t}</text><text x="${x + 105}" y="38" text-anchor="middle" class="lbl2">${sub}</text>`;
@@ -847,12 +863,13 @@
   RXMOL["fig-asamlemak"] = ["stearat", "oleat", "elaidat", "linoleat", "palmitat", "laurat"];
   RXMOL["fig-profil"] = ["palmitat", "oleat", "linoleat", "stearat", "miristat", "laurat"];
   RXMOL["fig-lewis"] = ["air", "metanol", "co2", "amonia"];
+  RXMOL["fig-lewisminyak"] = ["oleat", "fame", "gliserol", "metanol", "sabun"];
   RXMOL["fig-polar"] = ["air", "gliserol", "fame", "hvo", "sabun"];
   const FIG_RX = { trigliserida: "-hidrolisis", transtahap: "transesterifikasi" };
   const FIG_3D = {
     asamlemak: { cmp: "stearat,oleat", lab: "Bandingkan 3D: jenuh (C18:0) vs tak jenuh (C18:1 cis)", f: [["Pola", "asam lemak jenuh CₙH₂ₙO₂; tiap ikatan rangkap C=C mengurangi 2 H"], ["Contoh", "asam stearat C18:0 = C₁₈H₃₆O₂ · asam oleat C18:1 = C₁₈H₃₄O₂ · asam linoleat C18:2 = C₁₈H₃₂O₂"]] },
     profil: { f: [["Pola", "semua asam lemak di grafik ini mengikuti CₙH₂ₙ₋₂dO₂ (n = jumlah karbon, d = jumlah ikatan rangkap)"]] },
-    lewis: {}, polar: {}
+    lewis: {}, lewisminyak: {}, polar: {}
   };
   function rxBrief(key) {
     const r = rxGet(key); if (!r) return "";

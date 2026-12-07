@@ -867,6 +867,7 @@ body.has-toc .toc { display: block; position: sticky; top: var(--top-h); align-s
 .toc-inline[open] > summary::after { transform: rotate(180deg); }
 .toc-inline ol { margin: 0; padding: 0 14px 12px 34px; columns: 2 220px; column-gap: 24px; }
 .toc-inline li { margin: 3px 0; break-inside: avoid; }
+.toc-inline ol.pre-num { list-style: none; padding-left: 14px; }
 .toc-inline a { color: var(--ink); text-decoration: none; }
 .toc-inline a:hover { color: var(--pc); text-decoration: underline; }
 @media print { .toc, .toc-inline, .crumbs, .h-anchor, .sec-tog, .top-nav { display: none !important; } }
@@ -899,3 +900,9 @@ mark.hk-use { background: color-mix(in srgb, #f59e0b 24%, transparent); color: i
 .hk-unote { display: block; font-size: .82rem; line-height: 1.45; margin-top: 2px; padding-left: 9px; border-left: 2px solid #f59e0b; color: var(--ink, inherit); }
 .hk-legend { font-size: .78rem; color: var(--muted); margin: -2px 0 8px; }
 .hk-legend .hk-off { opacity: .62; }
+
+/* kajian HS: pos sejajar & catatan bab */
+.hk-sib { list-style: none; margin: 0; padding: 0; display: grid; gap: 3px; font-size: .86rem; }
+.hk-sib li { padding: 4px 8px; border-radius: 7px; color: var(--muted); }
+.hk-sib li.on { color: var(--ink); background: color-mix(in srgb, #f59e0b 14%, transparent); }
+.hk-pick { font-size: .7rem; text-transform: uppercase; letter-spacing: .05em; color: #b45309; margin-left: 4px; }

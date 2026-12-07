@@ -283,7 +283,7 @@
       $$("[data-amode]", allSeg).forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.amode === allMode)));
     };
     const nItem = allSpec.nodes.filter((n) => n.item).length, nProc = allSpec.nodes.filter((n) => !n.item).length;
-    $("#allStat").textContent = `${nItem} produk dan ${nProc} kotak proses dari ${ORDER.length} klaster dalam satu bagan.`;
+    $("#allStat").textContent = `${nItem} produk dan ${nProc} kotak proses dari ${ORDER.length} klaster dalam satu bagan. Warna garis mengikuti kotak asalnya; arahkan kursor ke sebuah kotak untuk menyorot semua garis masuk dan keluarnya.`;
     allSeg.addEventListener("click", (e) => { const b = e.target.closest("[data-amode]"); if (b) { allMode = b.dataset.amode; drawAll(); } });
     $("#allZoom").addEventListener("click", (e) => {
       const b = e.target.closest("[data-allz]"); if (!b) return;

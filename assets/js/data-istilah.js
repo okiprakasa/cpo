@@ -290,7 +290,13 @@
       x: "Dosis ±0,8–2% dari berat minyak. Setelah dipakai menjadi tanah pemucat bekas (SBE) yang masih membawa ±20–40% minyak. HS: bentonit alam 2508.10; tanah liat teraktivasi 3802.90." },
     { t: "Rumus struktur & struktur Lewis", c: "dasar", v: ["rumus struktur", "struktur Lewis", "pasangan elektron bebas", "ikatan kovalen", "elektron"],
       d: "Cara menggambar molekul yang memperlihatkan atom mana terikat ke atom mana. Setiap garis adalah satu ikatan kovalen, yaitu sepasang elektron yang dipakai bersama dua atom. Garis ganda (=) berarti ikatan rangkap dua, garis tiga (≡) ikatan rangkap tiga. Pada struktur Lewis, pasangan titik di sekitar atom (misalnya dua pasang pada oksigen) adalah pasangan elektron bebas, yaitu elektron yang tidak dipakai untuk berikatan. Tanda + atau − menunjukkan muatan; Na⁺ dan ion bermuatan negatif tidak disambung garis karena terikat oleh tarikan muatan (ikatan ion). Huruf R menggantikan rantai karbon panjang yang tidak ikut berubah.",
-      x: "Air: H–O–H dengan dua pasang titik pada O. Karbon selalu punya 4 ikatan, oksigen 2, hidrogen 1, nitrogen 3." }
+      x: "Air: H–O–H dengan dua pasang titik pada O. Karbon selalu punya 4 ikatan, oksigen 2, hidrogen 1, nitrogen 3." },
+    { t: "Muatan formal", c: "dasar", v: ["muatan formal"],
+      d: "Hitungan untuk menentukan atom mana yang memegang muatan pada suatu struktur Lewis: elektron valensi atom dikurangi elektron pasangan bebasnya dikurangi separuh elektron ikatannya. Ini alat pembukuan elektron, bukan muatan nyata.",
+      x: "Oksigen di air 6 − 4 − 2 = 0; oksigen di ion metoksida CH₃O⁻ 6 − 6 − 1 = −1." },
+    { t: "Resonansi", c: "dasar", v: ["resonansi", "struktur resonansi"],
+      d: "Keadaan ketika satu molekul atau ion tidak bisa digambar tepat dengan satu struktur Lewis, sehingga dipakai dua gambar atau lebih yang berlaku bersamaan. Elektronnya sebenarnya tersebar di antara gambar-gambar itu.",
+      x: "Pada kepala sabun –COO⁻ kedua ikatan C–O sama panjang dan muatan negatif terbagi ke dua oksigen." }
   );
 
   const find = (t) => D.glos.find((g) => g.t === t);
@@ -364,6 +370,12 @@
       d: "Situs resmi yang memuat teks hukum Uni Eropa, termasuk regulasi seperti EUDR dan batas cemaran pangan. Rujukan utama untuk mengecek isi dan tanggal berlaku aturan Uni Eropa." },
     { t: "Steam reforming", a: "reformasi uap", c: "proses", v: ["steam reforming", "reformasi uap", "steam methane reforming"],
       d: "Cara membuat gas hidrogen dengan mereaksikan gas alam (metana) dengan uap air bersuhu tinggi memakai katalis. Hasilnya hidrogen dan karbon dioksida. Pabrik oleokimia yang melakukan hidrogenasi atau hidrogenolisis sering membuat hidrogennya sendiri dengan cara ini.",
-      x: "CH₄ + 2 H₂O → CO₂ + 4 H₂ (secara keseluruhan)." }
+      x: "CH₄ + 2 H₂O → CO₂ + 4 H₂ (secara keseluruhan)." },
+    { t: "Stigmastadiena", c: "mutu", v: ["stigmastadiena", "stigmastadiene"],
+      d: "Hidrokarbon yang terbentuk ketika β-sitosterol kehilangan satu molekul air saat minyak dipucatkan dengan tanah aktif atau dideodorisasi. Minyak mentah praktis tidak mengandungnya, sehingga kehadirannya menjadi tanda bahwa minyak pernah dimurnikan.",
+      x: "Metode uji ISO 15788. Uni Eropa memakainya untuk membedakan minyak zaitun virgin dari minyak zaitun dimurnikan." },
+    { t: "Minyak mentah (crude) dalam kode HS", c: "hs", v: ["minyak mentah", "minyak kasar"],
+      d: "Menurut Catatan Penjelasan Subpos 1507.10, yang dirujuk juga oleh subpos 1511.10, minyak nabati dianggap mentah bila hanya didekantasi, disentrifus, atau disaring dengan gaya mekanis. Pemucatan dengan adsorben, fraksinasi, dan proses fisika atau kimia lain membuatnya keluar dari subpos mentah.",
+      x: "CPO 1511.10.00; RBDPO 1511.90.20; olein dan stearin dari CPO 1511.90.41 sampai .49. Untuk minyak bumi, kata 'mentah' dipakai di pos 27.09 dengan arti yang berbeda." }
   );
 })();

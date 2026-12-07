@@ -167,6 +167,30 @@
     spec.nodes.forEach((n) => { pos[n.id] = { x: spec.cols[n.c], y: spec.top + n.r * spec.rowH, n }; });
 
     const eg = S("g", {}, svg);
+    // semua bagan alir: garis diberi warna menurut kotak asalnya, dan garis dari asal yang berbeda
+    // diberi jalur sendiri di celah antarkolom (LR) atau antarbaris (TB) supaya tidak saling menimpa
+    const EC = ["#e0701a", "#2a6fb5", "#1f8a4c", "#d6336c", "#7c4dcc", "#0e8f8f", "#b8860b", "#c2410c", "#4f6d8f", "#8a5a3a", "#2f9e44", "#9c36b5"];
+    const multi = spec.multi !== false, srcColor = {}, lane = {};
+    const LR = spec.orient === "LR";
+    if (multi) {
+      const srcs = [...new Set(spec.edges.map(([a]) => a))].filter((a) => pos[a]).sort((p, q) => pos[p].x - pos[q].x || pos[p].y - pos[q].y);
+      srcs.forEach((a, i) => { srcColor[a] = EC[i % EC.length]; });
+      Object.values(srcColor).filter((c, i, all) => all.indexOf(c) === i).forEach((c) => {
+        const m = S("marker", { id: id + "a" + c.slice(1), viewBox: "0 0 10 10", refX: 9, refY: 5, markerWidth: 6, markerHeight: 6, orient: "auto-start-reverse" }, defs);
+        S("path", { d: "M0 0 L10 5 L0 10 z", fill: c }, m);
+      });
+      // jalur per celah: kelompokkan asal yang garisnya melewati celah yang sama
+      const gaps = {};
+      spec.edges.forEach(([a, b]) => {
+        const A = pos[a], B = pos[b]; if (!A || !B || A.n.r === B.n.r || A.n.c === B.n.c) return;
+        const g = LR ? Math.round(A.x + W / 2) + "|" + Math.round(B.x - W / 2) : Math.round(A.y + H / 2) + "|" + Math.round(B.y - H / 2);
+        (gaps[g] = gaps[g] || new Set()).add(a);
+      });
+      Object.entries(gaps).forEach(([g, set]) => {
+        const [v1, v2] = g.split("|").map(Number), list = [...set].sort((p, q) => LR ? pos[p].y - pos[q].y : pos[p].x - pos[q].x), n = list.length;
+        list.forEach((a, i) => { lane[g + "|" + a] = v1 + (v2 - v1) * (i + 1) / (n + 1); });
+      });
+    }
     spec.edges.forEach(([a, b]) => {
       const A = pos[a], B = pos[b]; if (!A || !B) return;
       let d;
@@ -177,13 +201,14 @@
         const dir = B.y > A.y ? 1 : -1;
         d = `M${A.x} ${A.y + dir * H / 2} V${B.y - dir * H / 2}`;
       } else if (spec.orient === "LR") {
-        const x1 = A.x + W / 2, x2 = B.x - W / 2, mx = (x1 + x2) / 2;
+        const x1 = A.x + W / 2, x2 = B.x - W / 2, mx = lane[Math.round(x1) + "|" + Math.round(x2) + "|" + a] || (x1 + x2) / 2;
         d = `M${x1} ${A.y} H${mx} V${B.y} H${x2}`;
       } else {
-        const y1 = A.y + H / 2, y2 = B.y - H / 2, my = (y1 + y2) / 2;
+        const y1 = A.y + H / 2, y2 = B.y - H / 2, my = lane[Math.round(y1) + "|" + Math.round(y2) + "|" + a] || (y1 + y2) / 2;
         d = `M${A.x} ${y1} V${my} H${B.x} V${y2}`;
       }
-      S("path", { d, class: "dg-edge", "marker-end": `url(#${id}a)` }, eg);
+      if (multi) S("path", { d, class: "dg-edge multi", style: "stroke:" + srcColor[a], "data-a": a, "data-b": b, "marker-end": `url(#${id}a${srcColor[a].slice(1)})` }, eg);
+      else S("path", { d, class: "dg-edge", "marker-end": `url(#${id}a)` }, eg);
     });
 
     spec.nodes.forEach((n) => {
@@ -207,6 +232,7 @@
       if (kind === "proc") { sub = n.sub || "proses"; if (n.core) cls += " core"; }
       if (kind === "ext") { cls += " ch27"; sub = n.hs; }
       const g = S("g", { class: cls, tabindex: 0, role: "button", "aria-label": n.label + (sub ? ": " + sub : "") }, svg);
+      if (multi) g.setAttribute("data-n", n.id);
       if (n.item) g.setAttribute("data-item", n.item);
       if (n.stage) g.setAttribute("data-stage", n.stage);
       if (n.data) for (const k in n.data) g.setAttribute("data-" + k, n.data[k]);
@@ -218,6 +244,19 @@
       S("text", { x, y: sub ? y - 4 : y + 4, "text-anchor": "middle", class: "dg-label" }, g, n.label);
       if (sub) S("text", { x, y: y + 13, "text-anchor": "middle", class: "dg-sub" }, g, sub);
     });
+    // arahkan kursor atau fokus ke kotak: garis masuk dan keluarnya ditonjolkan, garis lain dipudarkan
+    if (multi) {
+      const lit = (nid) => {
+        svg.classList.toggle("hl", !!nid);
+        const near = new Set(nid ? [nid] : []);
+        $$(".dg-edge.multi", svg).forEach((p) => { const on = !!nid && (p.dataset.a === nid || p.dataset.b === nid); p.classList.toggle("on", on); if (on) { near.add(p.dataset.a); near.add(p.dataset.b); } });
+        $$(".dg-node[data-n]", svg).forEach((g) => g.classList.toggle("on", near.has(g.dataset.n)));
+      };
+      const over = (e) => { const g = e.target.closest && e.target.closest(".dg-node[data-n]"); lit(g ? g.dataset.n : null); };
+      svg.addEventListener("mouseover", over);
+      svg.addEventListener("focusin", over);
+      svg.addEventListener("mouseleave", () => lit(null));
+    }
   }
   function diagKeys(host) {
     host.addEventListener("keydown", (e) => {
@@ -287,15 +326,17 @@
      4. POHON KEPUTUSAN
      ========================================================= */
   const T = D.dtree;
+  const dtEx = (ex) => ex && ex.length ? `<details class="dt-ex"><summary>Catatan & pengecualian (${ex.length})</summary><ul>${ex.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></details>` : "";
+  if ($("#dtSimple") && T.simplified) $("#dtSimple").innerHTML = T.simplified.map(([k, v]) => `<li><b>${esc(k)}.</b> ${esc(v)}</li>`).join("");
   $("#dtree").innerHTML = T.questions.map((q, i) => `
     <div class="dt-row" data-q="${q.id}">
-      <div class="dt-q"><span class="dt-num"><b>${i + 1}</b></span>${esc(q.q)}<small>${esc(q.hint)}</small></div>
+      <div class="dt-q"><span class="dt-num"><b>${i + 1}</b></span>${esc(q.q)}<small>${esc(q.hint)}</small>${dtEx(q.ex)}</div>
       <span class="dt-yes-arrow">Ya →</span>
       <button type="button" class="dt-leaf" data-hs="${q.yes.code}">${esc(q.yes.label)}<small>buka di Kamus HS</small></button>
     </div>
     <div class="dt-no" data-no="${q.id}">Tidak ↓</div>`).join("") + `
     <div class="dt-final" data-q="${T.final.id}">
-      <div class="dt-q"><span class="dt-num"><b>${T.questions.length + 1}</b></span>${esc(T.final.q)}<small>${esc(T.final.hint)}</small></div>
+      <div class="dt-q"><span class="dt-num"><b>${T.questions.length + 1}</b></span>${esc(T.final.q)}<small>${esc(T.final.hint)}</small>${dtEx(T.final.ex)}</div>
       <div class="dt-leaves">${T.final.leaves.map((l) => `<button type="button" class="dt-leaf" data-leaf="${l.key}" data-hs="${l.code}">${esc(l.label)}<small>${esc(l.sub)}</small></button>`).join("")}</div>
     </div>
     <div id="dtResult" class="small" style="margin-top:12px"></div>`;

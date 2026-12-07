@@ -25,7 +25,7 @@ window.FAME_DATA = {
       name: "Tandan Buah Segar (TBS)", alias: "Fresh Fruit Bunch / FFB", cat: "bahan",
       analogy: "Seperti setandan anggur raksasa, tiap butirnya berisi daging buah berminyak dan biji (inti).",
       what: "Buah sawit yang baru dipanen dari kebun. Daging buahnya (mesokarp) menghasilkan CPO, bijinya menghasilkan minyak inti (PKO).",
-      hs: "ex 1207.10", hsNote: "Kelompok buah & biji sawit. TBS praktis tidak diperdagangkan lintas negara; 8 digit perlu dicek di BTKI.",
+      hs: "ex 1207.10", hsNote: "Kelompok buah & biji sawit. BTKI 2022: biji sawit untuk ditanam 1207.10.10, kernel 1207.10.30, lainnya 1207.10.90; tandan buah segar punya pos tarif sendiri 1207.99.50.",
       basis: "KUMHS 1: teks pos 12.07 (biji & buah mengandung minyak).", conf: "sedang",
       perm: "–", cmp: "na"
     },
@@ -41,7 +41,7 @@ window.FAME_DATA = {
       name: "Inti Sawit", alias: "Palm Kernel (PK)", cat: "bahan",
       analogy: "Seperti biji di dalam buah alpukat, dipisah dari daging buah dan cangkangnya.",
       what: "Biji keras di tengah buah sawit. Dipres untuk menghasilkan minyak inti sawit (CPKO) dan bungkil (PKE).",
-      hs: "1207.10.xx", hsNote: "Pos 12.07 subpos 1207.10. Digit ke-7–8 membedakan biji untuk ditanam vs lainnya, cek BTKI.",
+      hs: "1207.10.xx", hsNote: "Pos 12.07 subpos 1207.10. BTKI 2022: biji sawit untuk disemai atau ditanam 1207.10.10, kernel 1207.10.30, lainnya 1207.10.90.",
       basis: "KUMHS 1 & 6: subpos 1207.10 'biji & inti sawit'.", conf: "sedang",
       perm: "1207.10.10 · 1207.10.30 · 1207.10.90", cmp: "sama"
     },
@@ -49,7 +49,7 @@ window.FAME_DATA = {
       name: "Minyak Inti Sawit Mentah (CPKO)", alias: "Crude Palm Kernel Oil", cat: "samping",
       analogy: "Saudara CPO yang lebih 'ringan': kaya asam laurat seperti minyak kelapa.",
       what: "Minyak hasil pengepresan inti sawit. Bahan baku oleokimia (fatty alcohol, sabun): bukan bahan baku utama biodiesel di Indonesia.",
-      hs: "1513.21.10", hsNote: "Subpos 1513.21 minyak inti sawit kasar; pos 8 digit .10 = minyak inti sawit, cek BTKI.",
+      hs: "1513.21.10", hsNote: "Subpos 1513.21 minyak mentah; BTKI 2022: 1513.21.10 minyak kernel kelapa sawit, 1513.21.90 lainnya (babassu).",
       basis: "KUMHS 1 & 6: subpos 1513.21 (minyak inti sawit / babassu, kasar).", conf: "sedang",
       perm: "1513.21.10", cmp: "sama"
     },
@@ -57,7 +57,7 @@ window.FAME_DATA = {
       name: "Bungkil Inti Sawit (PKE)", alias: "Palm Kernel Expeller / Meal", cat: "samping",
       analogy: "Ampas setelah biji diperas: seperti ampas kelapa sesudah santannya diambil.",
       what: "Padatan sisa pengepresan inti sawit. Dipakai untuk pakan ternak.",
-      hs: "2306.60", hsNote: "Bungkil dari biji/inti sawit. Digit 7–8 tergantung jenis, cek BTKI.",
+      hs: "2306.60", hsNote: "Bungkil dari biji/inti sawit. BTKI 2022: 2306.60.10 ditumbuk atau dalam bentuk pelet, 2306.60.90 lainnya.",
       basis: "KUMHS 1: pos 23.06 (bungkil & residu padat ekstraksi minyak nabati).", conf: "tinggi",
       perm: "ex 2306.60.10 · ex 2306.60.90", cmp: "sama"
     },
@@ -73,14 +73,14 @@ window.FAME_DATA = {
       name: "Asam Fosfat", alias: "Phosphoric acid", cat: "penolong",
       analogy: "Seperti cuka yang 'menggumpalkan' kotoran agar mudah disaring.",
       what: "Dipakai pada tahap degumming untuk mengikat getah (fosfatida) dalam CPO.",
-      hs: "2809.20", hsNote: "Asam fosfat & polifosfat. Digit 7–8 menurut mutu, cek BTKI.",
+      hs: "2809.20", hsNote: "Asam fosfat & polifosfat. BTKI 2022: asam fosfat mutu pangan 2809.20.32, lainnya 2809.20.92.",
       basis: "KUMHS 1: pos 28.09.", conf: "tinggi", perm: "–", cmp: "na"
     },
     "bleaching-earth": {
       name: "Tanah Pemucat", alias: "Bleaching Earth (activated clay)", cat: "penolong",
       analogy: "Seperti tisu penyerap: tanah liat aktif yang 'menyedot' warna dan kotoran.",
       what: "Lempung yang diaktifkan dengan asam, dicampur ke minyak untuk menyerap pigmen, logam, dan sisa getah.",
-      hs: "3802.90", hsNote: "Produk mineral alami yang diaktifkan. Jika tidak diaktifkan → Bab 25 (mis. 2508). Cek BTKI.",
+      hs: "3802.90", hsNote: "Produk mineral alami yang diaktifkan; BTKI 2022: tanah liat aktif atau tanah aktif 3802.90.20. Jika tidak diaktifkan → Bab 25 (mis. 2508).",
       basis: "KUMHS 1: pos 38.02 (tanah aktif / activated natural mineral products).", conf: "sedang", perm: "–", cmp: "na"
     },
     rbdpo: {
@@ -95,7 +95,7 @@ window.FAME_DATA = {
       name: "RBD Palm Olein", alias: "Fraksi cair: minyak goreng sawit", cat: "samping",
       analogy: "Seperti santan yang didinginkan: bagian yang tetap cair diambil = olein.",
       what: "Fraksi cair RBDPO setelah didinginkan dan disaring. Dikenal sebagai minyak goreng sawit.",
-      hs: "1511.90.36 / .37 / .39", hsNote: "Fraksi cair minyak dimurnikan; digit 8 dibedakan kemasan (≤25 kg) & spesifikasi, cek BTKI.",
+      hs: "1511.90.36 / .37 / .39", hsNote: "Fraksi cair minyak dimurnikan. BTKI 2022: .36 kemasan berat bersih ≤ 25 kg; .37 lainnya dengan angka yodium 55 sampai < 60; .39 lainnya.",
       basis: "KUMHS 1 & 6: subpos 1511.90, kelompok 'fraksi minyak dimurnikan'.", conf: "sedang",
       perm: "ex 1511.90.36 · ex 1511.90.37 · ex 1511.90.39", cmp: "sama"
     },
@@ -103,7 +103,7 @@ window.FAME_DATA = {
       name: "RBD Palm Stearin", alias: "Fraksi padat", cat: "samping",
       analogy: "Bagian yang membeku saat minyak didinginkan, seperti lemak putih di atas kuah dingin.",
       what: "Fraksi padat RBDPO. Untuk margarin, shortening, sabun, oleokimia.",
-      hs: "1511.90.31 / .32", hsNote: "Fraksi padat minyak dimurnikan; digit 8 dibedakan kemasan, cek BTKI.",
+      hs: "1511.90.31 / .32", hsNote: "Fraksi padat minyak dimurnikan. BTKI 2022: .31 angka yodium 30 sampai < 40; .32 lainnya.",
       basis: "KUMHS 1 & 6: subpos 1511.90, kelompok 'fraksi padat'.", conf: "sedang",
       perm: "ex 1511.90.31 · ex 1511.90.32", cmp: "sama"
     },
@@ -165,7 +165,7 @@ window.FAME_DATA = {
       name: "Asam Sulfat (katalis esterifikasi)", alias: "Sulphuric acid", cat: "penolong",
       analogy: "Katalis 'asam' untuk mengubah asam lemak bebas menjadi FAME sebelum masuk reaktor utama.",
       what: "Dipakai pada pra-perlakuan bahan baku ber-ALB tinggi (CPO kualitas rendah, PFAD, minyak SBE, POME oil). Bisa juga katalis padat (resin).",
-      hs: "2807.00.00", hsNote: "Asam sulfat; oleum.",
+      hs: "2807.00.10", hsNote: "Asam sulfat; oleum.",
       basis: "KUMHS 1: pos 28.07.", conf: "tinggi", perm: "–", cmp: "na"
     },
     hcl: {
@@ -200,7 +200,7 @@ window.FAME_DATA = {
       name: "Biodiesel FAME (B100)", alias: "Fatty Acid Methyl Ester", cat: "utama",
       analogy: "Ekor asam lemak yang sudah dilepas dari tulangnya dan diberi 'topi' metil: lebih encer, bisa dibakar di mesin diesel.",
       what: "Metil ester asam lemak dengan spesifikasi bahan bakar (kadar metil ester minimal 96,5% massa sesuai SNI Biodiesel). Dicampur ke solar menjadi B40/B50.",
-      hs: "3826.00.21 / 3826.00.22", hsNote: "Metil ester sawit: .21 = kadar alkil ester 96,5%–98%; .22 = di atas 98%. Ester non-sawit / campuran lain → 3826.00.90.",
+      hs: "3826.00.21 / 3826.00.22", hsNote: "Metil ester sawit: .21 = kadar metil ester 96,5%–98%; .22 = di atas 98%. Metil ester sawit < 96,5% → 3826.00.29; biodiesel bukan sawit atau kelapa → 3826.00.30; campuran dengan solar (minyak bumi < 70%) → 3826.00.90.",
       basis: "KUMHS 1 & 6: pos 38.26 + Catatan Bab 38 (definisi biodiesel: mono-alkil ester asam lemak yang dipakai sebagai bahan bakar).", conf: "tinggi",
       perm: "3826.00.21 · 3826.00.22 · ex 3826.00.90", cmp: "sama"
     },
@@ -216,7 +216,7 @@ window.FAME_DATA = {
       name: "Fatty Matter: Light End", alias: "Fraksi ringan distilasi FAME", cat: "samping",
       analogy: "Bagian paling 'ringan' yang menguap duluan saat FAME disuling.",
       what: "Fraksi atas dari distilasi FAME: umumnya metil ester rantai pendek–menengah (C8–C14) plus sedikit asam lemak. Komposisinya sangat bergantung bahan baku dan kondisi kolom.",
-      hs: "3824.99.99 (umumnya)", hsNote: "Jika dominan metil ester campuran non-bahan-bakar → 3824.99.99; jika jelas jenis yang dipakai sebagai bahan bakar → 3826.00.90; jika dominan asam lemak → 3823.19.90. Wajib uji lab.",
+      hs: "3824.99.99 (umumnya)", hsNote: "Jika dominan metil ester campuran non-bahan-bakar → 3824.99.99; jika jelas jenis yang dipakai sebagai bahan bakar → 3826.00.29; jika dominan asam lemak → 3823.19.90. Wajib uji lab.",
       basis: "KUMHS 3(b) karakter utama; Catatan Bab 15 (asam lemak & produk Bagian VI dikecualikan dari Bab 15).", conf: "uji",
       perm: "ex 1522.00.90 (sebagai 'Fatty Matter Light End')", cmp: "beda"
     },
@@ -232,7 +232,7 @@ window.FAME_DATA = {
       name: "Fatty Matter (dari fasa gliserin)", alias: "Asam lemak hasil asidulasi / MONG", cat: "samping",
       analogy: "Saat fasa gliserin diberi asam, sabun 'pecah' dan lapisan minyak asam mengapung, itulah fatty matter.",
       what: "Lapisan atas setelah asidulasi fasa gliserin. Isinya terutama asam lemak bebas (dari sabun yang terurai), sebagian FAME, dan sedikit gliserida. Di laboratorium bagian ini dihitung sebagai MONG (Matter Organic Non-Glycerol). Biasanya dikembalikan ke unit esterifikasi atau dijual.",
-      hs: "3823.19.90 (umumnya)", hsNote: "Dominan asam lemak → ex 3823.19.90 (sejenis acid oil). Jika dominan FAME → 3824.99.99/3826.00.90. Jika dominan gliserida/residu → ex 1522.00.90.",
+      hs: "3823.19.90 (umumnya)", hsNote: "Dominan asam lemak → ex 3823.19.90 (sejenis acid oil). Jika dominan FAME → 3824.99.99/3826.00.29. Jika dominan gliserida/residu → ex 1522.00.90.",
       basis: "KUMHS 1 & 3(b): pos 38.23 mencakup asam lemak monokarboksilat industri & acid oil; Catatan Bab 15 mengecualikan asam lemak dari Bab 15.", conf: "uji",
       perm: "ex 1522.00.90", cmp: "beda"
     },
@@ -288,7 +288,7 @@ window.FAME_DATA = {
       name: "Alkohol Lemak", alias: "Fatty alcohol", cat: "samping",
       analogy: "FAME yang 'dihidrogenasi' sehingga ujungnya berubah menjadi alkohol, bahan dasar deterjen.",
       what: "Dibuat dari metil ester (atau asam lemak) melalui hidrogenasi. Bahan surfaktan, kosmetik.",
-      hs: "3823.70", hsNote: "Alkohol lemak industri. Kemurnian ≥90% → Bab 29 (2905.1x). 8 digit .10/.90 menurut bentuk, cek BTKI.",
+      hs: "3823.70", hsNote: "Alkohol lemak industri. Kemurnian ≥90% → Bab 29 (2905.1x). BTKI 2022: 3823.70.10 dalam bentuk malam, 3823.70.90 lainnya.",
       basis: "KUMHS 1: pos 38.23; Catatan Penjelasan 38.23.", conf: "tinggi",
       perm: "3823.70.10 · 3823.70.90", cmp: "sama"
     },
