@@ -440,7 +440,7 @@ select { width: 100%; padding: 10px 12px; border-radius: 10px; border: 1px solid
 .anat-levels { display: grid; gap: 10px; }
 @media (min-width: 540px) { .anat-levels { grid-template-columns: repeat(2, 1fr); } }
 @media (min-width: 1000px) { .anat-levels { grid-template-columns: repeat(4, 1fr); } }
-.anat-lv { border: 1px solid var(--line); border-top: 5px solid var(--c); border-radius: 12px; padding: 12px; background: var(--surface); }
+.anat-lv { border: 1px solid var(--line); border-top: 5px solid var(--c); border-radius: 12px; padding: 12px; background: var(--surface); display: flex; flex-direction: column; justify-content: flex-start; }
 .anat-lv.sel { box-shadow: 0 0 0 3px color-mix(in srgb, var(--c) 30%, transparent); }
 .anat-lv.off { opacity: .45; }
 .anat-lv .lv { font-size: .72rem; text-transform: uppercase; letter-spacing: .08em; font-weight: 700; color: var(--c); }
@@ -478,7 +478,10 @@ select { width: 100%; padding: 10px 12px; border-radius: 10px; border: 1px solid
 .kamus-grid { display: grid; gap: 16px; align-items: start; }
 @media (min-width: 960px) { .kamus-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); } .kcard { position: sticky; top: 76px; max-height: calc(100vh - 96px); overflow: auto; } }
 .ktree { padding: 10px; max-height: 420px; overflow: auto; }
-@media (min-width: 960px) { .ktree { max-height: 720px; } }
+@media (min-width: 960px) {
+  /* pohon kode dan kartu kanan sama tinggi: keduanya setinggi layar dan bergulir sendiri */
+  .ktree, .kcard { height: calc(100vh - 96px); max-height: calc(100vh - 96px); }
+}
 .kt-bab { margin-bottom: 8px; border-radius: 12px; border: 1px solid var(--line); overflow: hidden; }
 .kt-node.kt-l1 { background: var(--t); border-left: 6px solid var(--c); }
 .kt-node { display: grid; grid-template-columns: auto 1fr auto; gap: 8px; align-items: baseline; width: 100%; text-align: left; border: 0; background: transparent; color: var(--ink); font: inherit; font-size: .88rem; padding: 7px 10px; cursor: pointer; border-top: 1px solid var(--line); }
@@ -736,9 +739,17 @@ select { width: 100%; padding: 10px 12px; border-radius: 10px; border: 1px solid
 
 /* peta proses gabungan: garis berwarna per kotak asal, sorot saat kotak ditunjuk */
 .dg-edge.multi { stroke-width: 1.9; opacity: .9; transition: opacity .15s, stroke-width .15s; }
-svg.hl .dg-edge.multi { opacity: .09; }
-svg.hl .dg-edge.multi.on { opacity: 1; stroke-width: 2.8; }
-svg.hl .dg-node[data-n]:not(.on) { opacity: .55; }
+/* sorotan saat kursor di atas kotak: jalur hulu + hilir menyala dan garisnya "mengalir" searah panah */
+.dg-node[data-n] { transition: opacity .15s; }
+svg.hl .dg-edge.multi { opacity: .07; }
+svg.hl .dg-edge.multi.on { opacity: 1; stroke-width: 2.6; stroke-dasharray: 9 6; animation: dgflow .7s linear infinite; }
+svg.hl .dg-edge.multi.up:not(.down) { stroke-width: 2.3; }
+svg.hl .dg-edge.multi.near { stroke-width: 3.6; filter: drop-shadow(0 0 3px currentColor); }
+svg.hl .dg-node[data-n]:not(.on) { opacity: .3; }
+svg.hl .dg-node.cur rect.bg { stroke-width: 3.6; filter: drop-shadow(0 2px 8px rgba(0,0,0,.28)); }
+svg.hl .dg-node.up rect.bg, svg.hl .dg-node.down rect.bg { stroke-width: 2.4; }
+@keyframes dgflow { to { stroke-dashoffset: -15; } }
+@media (prefers-reduced-motion: reduce) { svg.hl .dg-edge.multi.on { animation: none; stroke-dasharray: none; } }
 
 /* pohon keputusan: catatan & pengecualian per pertanyaan */
 .dt-ex { margin-top: 8px; font-weight: 400; }

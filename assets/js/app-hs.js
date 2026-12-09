@@ -207,7 +207,7 @@
         const y1 = A.y + H / 2, y2 = B.y - H / 2, my = lane[Math.round(y1) + "|" + Math.round(y2) + "|" + a] || (y1 + y2) / 2;
         d = `M${A.x} ${y1} V${my} H${B.x} V${y2}`;
       }
-      if (multi) S("path", { d, class: "dg-edge multi", style: "stroke:" + srcColor[a], "data-a": a, "data-b": b, "marker-end": `url(#${id}a${srcColor[a].slice(1)})` }, eg);
+      if (multi) S("path", { d, class: "dg-edge multi", style: `stroke:${srcColor[a]};color:${srcColor[a]}`, "data-a": a, "data-b": b, "marker-end": `url(#${id}a${srcColor[a].slice(1)})` }, eg);
       else S("path", { d, class: "dg-edge", "marker-end": `url(#${id}a)` }, eg);
     });
 
@@ -244,13 +244,36 @@
       S("text", { x, y: sub ? y - 4 : y + 4, "text-anchor": "middle", class: "dg-label" }, g, n.label);
       if (sub) S("text", { x, y: y + 13, "text-anchor": "middle", class: "dg-sub" }, g, sub);
     });
-    // arahkan kursor atau fokus ke kotak: garis masuk dan keluarnya ditonjolkan, garis lain dipudarkan
+    // arahkan kursor atau fokus ke kotak: seluruh jalur hulu (asal) dan hilir (hasil) menyala,
+    // garisnya bergerak searah alur, dan garis lain dipudarkan
     if (multi) {
+      const paths = $$(".dg-edge.multi", svg), nodes = $$(".dg-node[data-n]", svg);
+      const outE = {}, inE = {};
+      paths.forEach((p) => { (outE[p.dataset.a] = outE[p.dataset.a] || []).push(p); (inE[p.dataset.b] = inE[p.dataset.b] || []).push(p); });
+      const walk = (start, adj, to, cls, seen) => {
+        const q = [start];
+        while (q.length) {
+          const v = q.shift();
+          (adj[v] || []).forEach((p) => { p.classList.add("on", cls); if (v === start) p.classList.add("near"); const w = p.dataset[to]; if (!seen.has(w)) { seen.add(w); q.push(w); } });
+        }
+      };
+      let cur = null;
       const lit = (nid) => {
+        if (nid === cur) return;
+        cur = nid;
         svg.classList.toggle("hl", !!nid);
-        const near = new Set(nid ? [nid] : []);
-        $$(".dg-edge.multi", svg).forEach((p) => { const on = !!nid && (p.dataset.a === nid || p.dataset.b === nid); p.classList.toggle("on", on); if (on) { near.add(p.dataset.a); near.add(p.dataset.b); } });
-        $$(".dg-node[data-n]", svg).forEach((g) => g.classList.toggle("on", near.has(g.dataset.n)));
+        paths.forEach((p) => p.classList.remove("on", "up", "down", "near"));
+        nodes.forEach((g) => g.classList.remove("on", "cur", "up", "down"));
+        if (!nid) return;
+        const up = new Set([nid]), down = new Set([nid]);
+        walk(nid, inE, "a", "up", up);
+        walk(nid, outE, "b", "down", down);
+        nodes.forEach((g) => {
+          const n = g.dataset.n;
+          if (n === nid) g.classList.add("on", "cur");
+          else if (up.has(n)) g.classList.add("on", "up");
+          else if (down.has(n)) g.classList.add("on", "down");
+        });
       };
       const over = (e) => { const g = e.target.closest && e.target.closest(".dg-node[data-n]"); lit(g ? g.dataset.n : null); };
       svg.addEventListener("mouseover", over);
