@@ -2,8 +2,6 @@
  * DATA BAB BARU: Pabrik Kelapa Sawit (PKS), produk samping & minyak residu
  * ------------------------------------------------------------
  * Sumber utama:
- *  - Hasanudin, U. (2026). Identifikasi By-product dalam Klasifikasi Produk Turunan Kelapa Sawit.
- *    Materi pelatihan karakterisasi produk sawit & kakao, Surabaya 4–6 Agustus 2026.
  *  - Hong Wai Onn. A Chemical Engineer in the Palm Oil Milling Industry (Bab 5, 10, 26, 30).
  *  - Lai, Tan & Akoh (eds.), Palm Oil (AOCS Press, 2012); Corley & Tinker, The Oil Palm.
  * Angka = nilai khas/kira-kira; tiap pabrik berbeda.
@@ -58,7 +56,7 @@
       [null, "Air (menguap / menjadi POME)", 30.5, "antara"]
     ],
 
-    /* mutu CPO Indonesia: rata-rata 205 sampel (Hasibuan 2012, dikutip Hasanudin 2026) */
+    /* mutu CPO Indonesia: rata-rata 205 sampel (Hasibuan 2012, Jurnal Standardisasi 14(1): 13–21, Tabel 1) */
     quality: [
       ["Asam lemak bebas (ALB)", "3,94%", "maks. 5%", "SNI 01-2901-2006", "ok"],
       ["Kadar air", "0,02%", "maks. 0,25%", "SNI 01-2901-2006", "ok"],
@@ -67,25 +65,12 @@
       ["DOBI", "1,83", "2,3", "PORAM", "low"]
     ],
 
-    /* karakteristik POME (mg/L): [parameter, A (Ahmad dkk. 2003; Ma dkk. 1993), B (Kan dkk. 2024)] */
+    /* karakteristik POME mentah (mg/L): [parameter, nilai khas] (Ahmad dkk. 2003) */
     pome: [
-      ["pH", "4,7", "–"], ["Minyak & lemak (oil & grease)", "4.000", "5.000–20.000"], ["BOD", "25.000", "–"],
-      ["COD", "50.000", "–"], ["Total padatan", "40.500", "30.000–40.000"], ["Padatan tersuspensi", "18.000", "–"], ["Total nitrogen", "750", "–"]
+      ["pH", "4,7"], ["Minyak & lemak (oil & grease)", "4.000"], ["BOD", "25.000"],
+      ["COD", "50.000"], ["Total padatan", "40.500"], ["Padatan tersuspensi", "18.000"], ["Total nitrogen", "750"]
     ],
     pomeUse: ["Minyak (POME oil)", "Biogas", "Bio-CNG", "Hidrogen", "Listrik", "Bahan bakar boiler", "Pupuk cair"],
-
-    /* minyak residu vs CPO (Hasanudin 2026, Tabel 1): CP = cooling pond, AP = anaerobic pond */
-    residue: [
-      ["Asam lemak bebas, ALB (%)", "63,16", "51,3", "2–5"],
-      ["Kadar air (%)", "7,69", "16,18", "0,15–3,0"],
-      ["Angka asam (mg KOH/g)", "138,34", "112,86", "–"],
-      ["Angka penyabunan (mg KOH/g)", "138,34", "127,9", "190–209"],
-      ["Angka iodium (g I₂/100 g)", "34,10", "30,30", "50–55"],
-      ["Karoten (ppm)", "130,0", "57,40", "500–600"],
-      ["Angka anisidin (AnV)", "2,20", "1,10", "2–6"],
-      ["Bilangan peroksida (meq O₂/kg)", "2,02", "2,72", "1,5–5,0"],
-      ["TOTOX (2·PV + AnV)", "6,24", "6,52", "–"]
-    ]
   };
 
   /* ---------- produk baru ---------- */
@@ -103,7 +88,7 @@
   add("ha-palm-oil", {
     name: "Minyak Sawit Asam Tinggi (HA-Palm Oil / klaim 'brondolan')", alias: "High Acid Palm Oil · minyak brondolan", cat: "residu", cluster: "hulu", short: "HA-Palm Oil",
     analogy: "Seperti santan dari kelapa yang sudah terlalu lama dibiarkan: masih santan, tetapi sudah asam.",
-    what: "Minyak sawit mutu rendah yang diklaim berasal dari brondolan (buah lepas) atau buah yang terlambat diolah, sehingga ALB-nya sangat tinggi. Menurut Hasanudin (2026), ALB dan kadar kotorannya bisa sama dengan POME oil/HAPOR, sehingga asal-usulnya sulit dibuktikan hanya dari hasil uji.",
+    what: "Minyak sawit mutu rendah yang diklaim berasal dari brondolan (buah lepas) atau buah yang terlambat diolah, sehingga ALB-nya sangat tinggi. Asal-usulnya perlu dibuktikan dengan dokumen asal dan hasil uji lab, karena mutunya mirip dengan minyak residu.",
     use: "Bahan baku biodiesel via esterifikasi, HVO/SAF, oleokimia teknis.",
     proc: "pks",
     hs: "1511.10.00 / 3823.19.90", hsNote: "Gliserida masih dominan → tetap minyak sawit kasar 1511.10.00; ALB dominan → asam lemak industri/acid oil 3823.19.90. Penentu: uji lab (komposisi), bukan nama dagangnya.",
@@ -159,9 +144,9 @@
 
   /* ---------- sumber tambahan ---------- */
   D.sources = (D.sources || []).concat([
-    ["Hasanudin, U. (2026). Identifikasi By-product dalam Klasifikasi Produk Turunan Kelapa Sawit. Materi Pelatihan Karakterisasi Produk Sawit & Kakao, Surabaya, 4–6 Agustus 2026", ""],
     ["Hong Wai Onn. A Chemical Engineer in the Palm Oil Milling Industry, Bab 5 (proses PKS), 10 (neraca massa & OER), 26 (waste to wealth), 30 (enzim)", ""],
-    ["Hasibuan (2012): mutu CPO Indonesia (rata-rata 205 sampel), dikutip dalam Hasanudin (2026)", ""],
-    ["Hambali dkk. (2019): pengolahan & pemurnian minyak sawit, dikutip dalam Hasanudin (2026)", ""]
+    ["Hasibuan, H.A. (2012). Kajian Mutu dan Karakteristik Minyak Sawit Indonesia serta Produk Fraksinasinya. Jurnal Standardisasi 14(1): 13–21", "https://js.bsn.go.id/index.php/standardisasi/article/download/51/pdf"],
+    ["Ahmad, A.L., Ismail, S. & Bhatia, S. (2003). Water recycling from palm oil mill effluent (POME) using membrane technology. Desalination 157: 87–95", ""],
+    ["GAPKI: produksi CPO Indonesia 2023 sebesar 50,07 juta ton", ""]
   ]);
 })();

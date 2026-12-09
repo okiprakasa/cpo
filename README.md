@@ -131,6 +131,7 @@ Materi edukasi, **bukan** penetapan klasifikasi resmi. Uraian 8 digit di Kamus H
 - PMK No. 38 Tahun 2024 (Bea Keluar): daftar pos tarif 8 digit kelapa sawit & turunannya.
 - Lai, Tan & Akoh (eds.), *Palm Oil: Production, Processing, Characterization, and Uses*, AOCS Press 2012: kondisi proses & produk.
 - Corley & Tinker, *The Oil Palm* (Wiley-Blackwell).
-- Hasanudin, U. (2026). *Identifikasi By-product dalam Klasifikasi Produk Turunan Kelapa Sawit*. Materi pelatihan, Surabaya, 4–6 Agustus 2026.
+- Hasibuan, H.A. (2012), *Kajian Mutu dan Karakteristik Minyak Sawit Indonesia serta Produk Fraksinasinya*, Jurnal Standardisasi 14(1): 13–21.
+- Ahmad, Ismail & Bhatia (2003), *Water recycling from palm oil mill effluent (POME) using membrane technology*, Desalination 157: 87–95.
 - Hong Wai Onn, *A Chemical Engineer in the Palm Oil Milling Industry* (proses PKS, neraca massa & OER, pemanfaatan limbah).
 - U.S. CBP Ruling H258443: klasifikasi renewable diesel (HVO).

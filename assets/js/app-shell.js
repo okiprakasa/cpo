@@ -259,7 +259,7 @@
     $("#pksMass").innerHTML = P.mass.map(([id, label, v, cat]) => `<div class="ms ${cat}" style="flex:${v}" title="${esc(label)} ${nf(1).format(v)} kg">${v >= 5 ? `<span>${nf(v % 1 ? 1 : 0).format(v)}</span>` : ""}</div>`).join("");
     $("#pksMassLegend").innerHTML = P.mass.map(([id, label, v, cat]) => `<div class="ml ${cat}"><i></i>${id ? `<button type="button" class="link-btn" data-item="${id}">${esc(label)}</button>` : esc(label)}<b>${nf(1).format(v)} kg</b></div>`).join("") + `<div class="ml total">Total <b>${nf(0).format(tot)} kg</b></div>`;
 
-    $("#pomeTable").innerHTML = `<thead><tr><th>Parameter</th><th>A</th><th>B</th></tr></thead><tbody>${P.pome.map((r) => `<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td><td>${esc(r[2])}</td></tr>`).join("")}</tbody>`;
+    $("#pomeTable").innerHTML = `<thead><tr><th>Parameter</th><th>Nilai khas</th></tr></thead><tbody>${P.pome.map((r) => `<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td></tr>`).join("")}</tbody>`;
     const useMap = { "Minyak (POME oil)": "pome-oil", "Biogas": "biogas", "Pupuk cair": "compost" };
     $("#pomeUse").innerHTML = P.pomeUse.map((u) => useMap[u] && D.items[useMap[u]] ? chip(useMap[u], u) : `<span class="tag-out">${esc(u)}</span>`).join("");
 
@@ -300,7 +300,7 @@
       ["pome-oil", "Dikutip dari fat pit dan kolam awal pengolahan POME.", "Minyak dari kondensat rebusan, lumpur, dan air proses yang terbawa ke limbah."],
       ["hapor", "Dikutip dari kolam tahap lanjut.", "Lebih lama di kolam → ALB sangat tinggi (sering > 50%), coklat–hitam."],
       ["efb-oil", "Dari tandan kosong.", "Minyak yang terserap tandan saat sterilisasi, diperas atau diekstraksi kembali."],
-      ["ha-palm-oil", "Diklaim dari brondolan / buah terlambat olah.", "ALB dan kotoran bisa sama dengan POME oil/HAPOR, sehingga sulit dibedakan dari hasil uji saja."]
+      ["ha-palm-oil", "Diklaim dari brondolan / buah terlambat olah.", "Mutunya rendah dan ALB-nya tinggi, sehingga asal-usulnya perlu dibuktikan dengan dokumen dan uji lab."]
     ];
     $("#resFamily").innerHTML = FAM.map(([id, src, ciri]) => {
       const it = D.items[id]; if (!it) return "";
@@ -312,7 +312,6 @@
         <button type="button" class="btn small" data-item="${id}">Detail &amp; alasan kode</button>
       </article>`;
     }).join("");
-    $("#resTable").innerHTML = `<thead><tr><th>Parameter</th><th>Residu CP</th><th>Residu AP</th><th>CPO</th></tr></thead><tbody>${D.pks.residue.map((r) => `<tr><td>${esc(r[0])}</td><td><b>${esc(r[1])}</b></td><td><b>${esc(r[2])}</b></td><td class="muted">${esc(r[3])}</td></tr>`).join("")}</tbody>`;
 
     const ids = ["snCpo", "snPome", "snOg", "snOg2", "snExp"];
     const sanity = () => {
