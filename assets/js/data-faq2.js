@@ -8,7 +8,7 @@
   const add = {
     bahan: [
       ["Apa itu brondolan?", "Buah sawit yang lepas dari tandan, baik karena matang maupun karena jatuh saat panen. Brondolan kaya minyak dan wajib dikutip, tetapi karena kulitnya sering memar, ALB-nya naik lebih cepat daripada buah yang masih di tandan."],
-      ["Kenapa CPO berwarna merah jingga?", "Karena karoten, pigmen yang sama dengan pada wortel. CPO mengandung sekitar 500 sampai 700 ppm karoten. Di refinery, karoten sebagian besar rusak oleh panas deodorisasi, jadi minyak goreng berwarna kuning pucat."],
+      ["Kenapa CPO berwarna merah jingga?", "Karena karoten, pigmen yang sama dengan pada wortel. CPO umumnya mengandung sekitar 500 sampai 700 ppm karoten; CPO Indonesia rata-rata lebih rendah (±420 ppm menurut Hasibuan 2012). Di refinery, karoten sebagian besar rusak oleh panas deodorisasi, jadi minyak goreng berwarna kuning pucat."],
       ["Bagaimana harga TBS petani ditentukan?", "Untuk pekebun yang bermitra dengan pabrik, harga pembelian TBS ditetapkan berkala oleh tim penetapan harga di tingkat provinsi. Rumusnya memakai harga CPO dan inti sawit, rendemen menurut umur tanaman, dan indeks K yang mencerminkan bagian biaya pengolahan dan pemasaran."]
     ],
     pabrikpeta: [

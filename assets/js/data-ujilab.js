@@ -124,7 +124,7 @@
       d: "Ester dipecah menjadi 3-MCPD dan glisidol bebas, diturunkan, lalu diukur dengan GC-MS memakai standar berlabel isotop." },
     { k: "stigma", n: "Stigmastadiena", p: "mg/kg", m: ["ISO 15788-1", "ISO 15788-2"], i: ["gcfid", "gcms"],
       prod: L(["cpo", "rbdpo", "dbpo", "rpo", "red-edible-oil"]), re: /stigmastadiena/i,
-      d: "Hidrokarbon yang terbentuk ketika sterol kehilangan air saat minyak dipucatkan dengan tanah aktif atau dideodorisasi. Fraksi hidrokarbon dipisahkan dari minyak lalu diukur dengan GC. Minyak mentah praktis tidak mengandungnya, sehingga uji ini dipakai untuk membuktikan minyak pernah dipucatkan. Uni Eropa memakainya untuk mendeteksi minyak zaitun dimurnikan di dalam minyak zaitun virgin." },
+      d: "Hidrokarbon yang terbentuk ketika sterol kehilangan air saat minyak dipucatkan dengan tanah aktif atau dideodorisasi. Fraksi hidrokarbon dipisahkan dari minyak lalu diukur dengan GC. Minyak mentah praktis tidak mengandungnya, sehingga uji ini dipakai sebagai petunjuk bahwa minyak pernah dipucatkan. Uni Eropa memakainya untuk mendeteksi minyak zaitun dimurnikan di dalam minyak zaitun virgin." },
     { k: "afla", n: "Aflatoksin", p: "µg/kg (ppb)", m: ["AOAC 991.31"], i: ["hplc", "elisa"],
       prod: L(["pke", "pkm", "pk"]), re: /aflatoksin/i, d: "Sampel diekstrak, dimurnikan dengan kolom imunoafinitas, lalu dibaca dengan HPLC fluoresensi. Kit ELISA dipakai untuk penapisan cepat." },
     { k: "polar", n: "Senyawa polar total", p: "% massa", m: ["ISO 8420", "AOCS Cd 20-91"], i: ["kolom", "tpm"],

@@ -156,7 +156,7 @@
       eq: [["TG"], "+", ["H2", 12], "→", ["PROP"], "+", ["HC", 3], "+", ["H2O", 6]],
       word: "trigliserida + hidrogen → propana + hidrokarbon + air (sebagian oksigen lepas sebagai CO₂/CO)",
       f: "C₃H₅(OCOR)₃ + H₂ → C₃H₈ + 3 R–CH₃ + H₂O  (atau melepas CO₂: → C₃H₈ + 3 R–H + 3 CO₂)", fx: "tripalmitin C₅₁H₉₈O₆ + 12 H₂ → propana C₃H₈ + 3 heksadekana C₁₆H₃₄ + 6 H₂O; jalur dekarboksilasi: C₅₁H₉₈O₆ + 3 H₂ → C₃H₈ + 3 pentadekana C₁₅H₃₂ + 3 CO₂", st: ["TG", "+", "H2", "→", "PROP", "+", ["ALK", 3], "+", "H2O"],
-      where: "Membuang seluruh oksigen sehingga hasilnya hidrokarbon murni yang sifatnya sama dengan solar atau avtur fosil." },
+      where: "Membuang seluruh oksigen sehingga hasilnya hidrokarbon yang sifatnya setara solar atau avtur fosil." },
     { id: "hidrogenolisis", name: "Hidrogenasi ester (alkohol lemak)", dir: 1, g: "Alkohol lemak",
       word: "metil ester + 2 hidrogen → alkohol lemak + metanol",
       f: "R–COOCH₃ + 2 H₂ → R–CH₂OH + CH₃OH (katalis tembaga, ±200–250 °C, ±200–300 bar)", fx: "metil palmitat C₁₇H₃₄O₂ + 2 H₂ → heksadekanol (setil alkohol) C₁₆H₃₄O + CH₄O",

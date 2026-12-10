@@ -145,7 +145,7 @@
 
     /* ---------- bahan bakar & hidrokarbon ---------- */
     { t: "Hidrokarbon", c: "energi", v: ["hidrokarbon", "biohidrokarbon"],
-      d: "Senyawa yang hanya tersusun dari karbon dan hidrogen, tanpa oksigen. Bensin, solar, avtur, dan minyak tanah adalah campuran hidrokarbon. Ini perbedaan pokok antara biodiesel FAME (masih ester, mengandung oksigen) dan HVO atau SAF (sudah menjadi hidrokarbon, sehingga sifatnya sama dengan bahan bakar fosil dan bisa dipakai tanpa batas campuran).",
+      d: "Senyawa yang hanya tersusun dari karbon dan hidrogen, tanpa oksigen. Bensin, solar, avtur, dan minyak tanah adalah campuran hidrokarbon. Ini perbedaan pokok antara biodiesel FAME (masih ester, mengandung oksigen) dan HVO atau SAF (sudah menjadi hidrokarbon, sehingga sifatnya mendekati bahan bakar fosil; HVO bisa dipakai murni, sedangkan SAF saat ini dibatasi campuran maks. 50% dengan avtur fosil).",
       x: "Hidrokarbon jenuh = parafin (alkana) · hidrokarbon dengan ikatan rangkap = olefin (alkena)." },
     { t: "Parafin", a: "alkana", c: "energi", v: ["parafin", "alkana", "n-parafin", "isoparafin"],
       d: "Hidrokarbon jenuh, yaitu semua atom karbonnya berikatan tunggal. Parafin rantai lurus (n-parafin) punya angka setana tinggi tetapi mudah membeku; parafin bercabang (isoparafin) tetap cair di suhu dingin. HVO terutama berisi n-parafin C15–C18, dan untuk avtur sebagian diubah menjadi isoparafin. 'Lilin parafin' adalah parafin rantai sangat panjang yang padat." },
@@ -189,7 +189,7 @@
 
     /* ---------- pangan & kesehatan ---------- */
     { t: "Kolesterol & LDL", c: "dasar", v: ["kolesterol", "LDL", "HDL"],
-      d: "Kolesterol adalah sterol yang dibuat tubuh dan hanya ada di bahan hewani. Minyak nabati, termasuk minyak sawit, tidak mengandung kolesterol; yang dimilikinya adalah fitosterol. LDL sering disebut 'kolesterol jahat' dalam darah. Lemak trans menaikkan LDL paling kuat, sedangkan sebagian asam lemak jenuh (laurat, miristat, palmitat) cenderung menaikkannya bila dibandingkan dengan lemak tak jenuh." },
+      d: "Kolesterol adalah sterol yang dibuat tubuh dan hanya ada di bahan hewani. Minyak nabati, termasuk minyak sawit, praktis tidak mengandung kolesterol (paling banyak jejak); yang dimilikinya adalah fitosterol. LDL sering disebut 'kolesterol jahat' dalam darah. Lemak trans menaikkan LDL paling kuat, sedangkan sebagian asam lemak jenuh (laurat, miristat, palmitat) cenderung menaikkannya bila dibandingkan dengan lemak tak jenuh." },
     { t: "Glukosa", c: "dasar", v: ["glukosa"],
       d: "Gula sederhana (C₆H₁₂O₆), satuan penyusun pati dan selulosa. Selulosa dari tandan kosong atau batang sawit bisa dipecah menjadi glukosa, lalu difermentasi menjadi etanol, atau diubah menjadi sorbitol." },
     { t: "Protein", c: "dasar", v: ["protein", "protein kasar"],

@@ -555,7 +555,7 @@
       watch: ["Biaya katalis rutenium.", "Kemurnian umpan."]
     },
     hvo: {
-      goal: "Membuang oksigen dari minyak dengan hidrogen sehingga menjadi hidrokarbon murni yang identik dengan solar/avtur fosil (drop-in).",
+      goal: "Membuang oksigen dari minyak dengan hidrogen sehingga menjadi hidrokarbon parafin yang sifatnya setara solar/avtur fosil dan bisa menggantikannya langsung (drop-in), dalam batas standar masing-masing.",
       steps: [
         ["Pra-perlakuan umpan (degumming, bleaching): P, logam, Cl, N sangat rendah", "Fosfor, logam alkali, dan klor meracuni & menyumbat katalis."],
         ["Hidrodeoksigenasi (HDO) ±300–380 °C, ±30–100 bar H₂, katalis NiMo/CoMo tersulfidasi", "Oksigen dibuang sebagai H₂O (HDO) atau CO/CO₂ (dekarboksilasi/dekarbonilasi); gliserol menjadi propana."],
@@ -564,7 +564,7 @@
         ["Fraksinasi: diesel hijau, bioavtur (SAF), nafta, propana", "Dipisah menurut titik didih."]
       ],
       why: [
-        ["Apa beda HVO dengan biodiesel (FAME)?", "FAME masih ester (mengandung ±11% oksigen): sifatnya berbeda dari solar sehingga campurannya dibatasi. HVO adalah hidrokarbon tanpa oksigen, identik dengan solar & bisa dipakai 100%."],
+        ["Apa beda HVO dengan biodiesel (FAME)?", "FAME masih ester (mengandung ±11% oksigen): sifatnya berbeda dari solar sehingga campurannya dibatasi. HVO adalah hidrokarbon tanpa oksigen yang sifatnya setara solar, sehingga bisa dipakai murni (100%) pada mesin yang sudah disetujui pabrikannya."],
         ["Kenapa butuh isomerisasi?", "n-Parafin C15–C18 dari sawit membeku di atas ±20 °C. Dengan dicabangkan, titik kabut turun; untuk avtur harus ≤ −40 °C (ASTM D7566)."],
         ["Kenapa konsumsi hidrogen besar?", "Setiap atom oksigen dan ikatan rangkap butuh hidrogen. Kira-kira ±3–4% berat umpan: biaya hidrogen menentukan ekonomi HVO."]
       ],
@@ -877,7 +877,7 @@
     margarine: "EN 15.17 menyebut margarin (termasuk margarin cair) secara tegas.",
     ivo: "Catatan 3 Bab 15: minyak yang hanya tidak layak pangan/didenaturasi tetap di pos minyak asalnya. IVO = minyak sawit yang dimurnikan sebagian → 15.11, bukan 15.18.",
     uco: "Minyak jelantah teroksidasi/terpolimerisasi selama penggorengan dan sering campuran berbagai minyak → 15.18 (dimodifikasi kimia oleh panas / campuran tak dapat dimakan).",
-    "green-diesel": "Bukan ester → tidak memenuhi definisi biodiesel (Catatan 7 Bab 38). Hidrokarbon parafin identik dengan solar; praktik umum 2710.19, walau Catatan 2 Bab 27 tentang 'minyak bumi' masih diperdebatkan untuk bahan non-fosil.",
+    "green-diesel": "Bukan ester → tidak memenuhi definisi biodiesel (Catatan 7 Bab 38). Hidrokarbon parafin yang setara solar; praktik umum 2710.19, walau Catatan 2 Bab 27 tentang 'minyak bumi' masih diperdebatkan untuk bahan non-fosil.",
     pke: "EN 23.06: bungkil hasil pengempaan/ekstraksi inti sawit → 2306.60.",
     "pome-oil": "Pos 23.06 hanya untuk residu PADAT (EN 23.06). POME oil berupa minyak → 15.11 bila trigliserida dominan, 38.23 bila ALB dominan.",
     "soap-noodle": "EN 34.01: sabun dalam bentuk serpih, butiran, noodle → 3401.20.",

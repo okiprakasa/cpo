@@ -447,7 +447,7 @@
       hs: "1518.00", hn: "Minyak yang dioksidasi/dipanaskan & campuran minyak tak dapat dimakan.", b: "Teks pos 15.18.", cf: "sedang",
       pm: "ex 1518.00.14 … ex 1518.00.90", cm: "sama", dk: ["1518.00"] },
     "green-diesel": { n: "Diesel Hijau (HVO / D100)", a: "Hydrotreated Vegetable Oil, renewable diesel", k: "utama", g: "energi", s: "Diesel hijau (HVO)",
-      an: "Solar 'kembar identik' yang dibuat dari minyak sawit, bisa dipakai 100% tanpa ubah mesin.",
+      an: "Pengganti solar dari minyak sawit yang sifatnya setara solar, sehingga bisa dipakai tanpa ubah mesin.",
       w: "Minyak sawit/PFAD/jelantah direaksikan dengan hidrogen bertekanan tinggi (hidrodeoksigenasi) lalu diisomerisasi → hidrokarbon parafin, tanpa oksigen, tanpa ester.", u: "Bahan bakar diesel drop-in (mis. D100 Pertamina).", pr: "hvo",
       hs: "2710.19 (praktik) / 3826.00 / 3824.99", hn: "HS 2022 belum punya pos khusus HVO. HVO bukan ester (bukan 'biodiesel' Catatan Bab 38) dan bukan dari minyak bumi. Banyak negara memakai 27.10 (mis. AS/CBP 2016); sebagian lain 38.24/38.26.", b: "Catatan 7 Bab 38 (biodiesel = mono-alkil ester); teks pos 27.10.", cf: "uji",
       pm: "2710.19.71 · 2710.19.72 · 2710.19.79 · …", cm: "sama", dk: ["2710.19"], dc: ["3824.99.99"] },

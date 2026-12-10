@@ -67,7 +67,7 @@
     ],
     qb: [
       "HVO, bioavtur, dan bensin hijau adalah hidrokarbon tanpa gugus ester, jadi tidak memenuhi definisi biodiesel Catatan 7 Bab 38.",
-      "HS 2022 belum punya pos khusus untuk hidrokarbon terbarukan. Banyak negara memakai 27.10 karena molekulnya identik dengan fraksi minyak bumi; sebagian memakai 38.24. Praktiknya belum seragam.",
+      "HS 2022 belum punya pos khusus untuk hidrokarbon terbarukan. Banyak negara memakai 27.10 karena molekulnya hidrokarbon sejenis dengan fraksi minyak bumi; sebagian memakai 38.24. Praktiknya belum seragam.",
       "Bila dicampur dengan bahan bakar fosil, komposisi campuran menentukan subposnya."
     ],
     qc: [
