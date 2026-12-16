@@ -70,7 +70,7 @@
 
     /* ---------- komposisi ---------- */
     { k: "fac", n: "Komposisi asam lemak (GC)", p: "% dari total asam lemak per rantai (C12:0, C16:0, C18:1, ...)", m: ["AOCS Ce 1-62", "AOCS Ce 2-66", "AOCS Ce 1h-05", "ISO 12966-2", "ISO 12966-4"], i: ["gcfid"],
-      prod: L(CRUDE, REF, FAT, FA, BIO, ["me-oleo", "fatty-matter", "uco", "pome-oil", "hapor", "soap-noodle", "bypass-fat", "metallic-soap", "fatty-alcohol", "pure-foh"]),
+      prod: L(CRUDE, REF, FAT, FA, BIO, ["me-oleo", "fatty-matter", "uco", "pome-oil", "hapor", "soap-noodle", "bypass-fat", "metallic-soap", "calcium-stearate", "fatty-alcohol", "pure-foh"]),
       re: /komposisi asam lemak|kemurnian c|kemurnian rantai|titer & komposisi|^komposisi$|tokotrienol : tokoferol/i, skip: L(["carotene", "vit-e"]),
       d: "Asam lemak diubah dulu menjadi metil ester (ISO 12966-2, AOCS Ce 2-66) lalu dipisahkan di kolom kapiler GC. Alkohol lemak diperiksa dengan cara serupa tanpa metilasi." },
     { k: "trans", n: "Asam lemak trans", p: "% dari total asam lemak", m: ["AOCS Ce 1h-05", "ISO 12966-4", "AOCS Cd 14e-09"], i: ["gcfid", "ftir"],
@@ -205,7 +205,7 @@
     { k: "minyakpadat", n: "Kadar minyak bahan padat", p: "% massa", m: ["AOCS Ba 3-38", "AOCS Am 2-93", "AOCS Ak 4-95"], i: ["soxhlet", "nmr"],
       prod: L(["pke", "pkm", "pk", "tbs", "efb", "fiber-frond", "sbe", "de-oiled-be", "decanter-solid"]), re: /sisa minyak|kadar minyak|kandungan minyak/i,
       d: "Soxhlet: minyak diekstrak berulang dengan heksana atau petroleum eter lalu ditimbang. NMR resolusi rendah memberi hasil cepat tanpa pelarut." },
-    { k: "mineral", n: "Kalsium & mineral pakan", p: "% atau mg/kg", m: ["AOAC 968.08"], i: ["aas", "icp"], prod: L(["bypass-fat", "metallic-soap", "bunch-ash", "compost"]), re: /kalsium|k₂o/i,
+    { k: "mineral", n: "Kalsium & mineral pakan", p: "% atau mg/kg", m: ["AOAC 968.08"], i: ["aas", "icp"], prod: L(["bypass-fat", "metallic-soap", "calcium-stearate", "bunch-ash", "compost"]), re: /kalsium|k₂o/i,
       d: "Sampel diabukan, dilarutkan dalam asam, lalu kadar logamnya dibaca dengan AAS atau ICP." },
     { k: "kalor", n: "Nilai kalor", p: "MJ/kg atau kkal/kg", m: ["ISO 18125", "ASTM D5865"], i: ["bomb"],
       prod: L(BIOM, ["glycerin-pitch"]), re: /nilai kalor/i, d: "Sampel dibakar dalam bom berisi oksigen bertekanan di dalam bejana air; kenaikan suhu air menunjukkan energinya." },

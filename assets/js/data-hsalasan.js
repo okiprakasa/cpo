@@ -412,6 +412,7 @@
     gml: { b: [["Monoester tunggal", "2915.90", "Ester asam laurat."], ["Campuran", "3824.99.99", "Campuran."]] },
     gmo: { b: [["Monoester tunggal", "2916.15", "Ester asam oleat."], ["Campuran", "3824.99.99", "Campuran."]] },
     egds: { b: [["Senyawa tunggal", "2915.70.30", "Ester asam stearat."], ["Campuran komersial", "3824.99.99", "Campuran."]] },
+    "calcium-stearate": { b: [["Dari asam stearat ≥ 90%", "2915.70.30", "Garam asam stearat, senyawa tunggal."], ["Dari asam stearat/palmitat teknis", "3824.99.99", "Produk kimia campuran; bukan sabun 34.01 karena kalsium bukan logam alkali."], ["Reaksi tidak tuntas, asam lemak bebas dominan", "3823.1x", "Karakter utamanya asam lemak industri, bukan sabun logam."]] },
     "metallic-soap": { b: [["Dari asam stearat/palmitat ≥ 90%", "2915.70.30", "Garam asam stearat."], ["Dari campuran asam lemak teknis", "3824.99.99", "Produk kimia campuran; bukan sabun 34.01 karena logamnya bukan alkali."]] },
     "lauric-acid": { b: [["Murni ≥ 90%", "2915.90", "Senyawa tunggal."], ["Campuran laurik komersial", "3823.19.90", "Asam lemak industri."]] },
     "myristic-acid": { b: [["Murni ≥ 90%", "2915.90", "Senyawa tunggal."], ["Di bawah 90%", "3823.19.90", "Asam lemak industri."]] },

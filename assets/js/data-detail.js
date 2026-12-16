@@ -794,6 +794,7 @@
     saf: [["Titik beku", "≤ −40 °C", "ASTM D7566 (HEFA-SPK)"], ["Batas campuran", "≤ 50% dengan avtur fosil", "ASTM D7566"], ["Aromatik", "≈ 0 (campuran harus ≥ 8%)", "–"]],
     "bypass-fat": [["Total lemak", "±82–85%", "Sabun kalsium"], ["Kalsium", "±8–9%", "–"], ["Kadar air", "≤ ±5%", "–"]],
     "metallic-soap": [["Kalsium (Ca stearat)", "±6,5–7%", "–"], ["Asam lemak bebas", "≤ ±0,5–2%", "–"]],
+    "calcium-stearate": [["Kalsium", "±6,5–7% (teoretis 6,6%)", "–"], ["Asam lemak bebas", "≤ ±0,5–2%", "Tanda reaksi tuntas"], ["Titik leleh", "±145–160 °C", "–"], ["Kadar air", "≤ ±3%", "–"]],
     bioethanol: [["Kadar etanol", "≥ 99,5% vol", "Bahan bakar"], ["Kadar air", "≤ ±0,5–0,7%", "–"]],
     "biomass-pellet": [["Kadar air", "≤ 10–12%", "–"], ["Nilai kalor", "±16–18 MJ/kg", "–"], ["Abu", "±3–7% (tankos)", "Lebih tinggi dari pelet kayu"]],
     opo: [["Asam palmitat di posisi sn-2", "≥ ±40–70% dari total palmitat", "Menurut mutu"], ["Lemak trans", "≈ 0", "–"]],
