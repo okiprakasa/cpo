@@ -5,7 +5,7 @@ Situs edukasi interaktif (bahasa Indonesia, untuk orang awam) tentang kelapa saw
 ## Cara membaca situs ini
 
 - **Satu bab per layar.** Menu kiri adalah alur belajar berurutan; bab yang sudah dibuka diberi ✓. Di ponsel, menu ada di tombol ☰.
-- **Istilah bisa disentuh.** Semua istilah glosarium, nama produk, nama proses, dan kode HS di dalam teks otomatis bergaris titik-titik. Arahkan kursor (atau ketuk) untuk melihat artinya; istilah di dalam penjelasan itu bisa dibuka lagi (bertingkat). Di ponsel kartunya muncul dari bawah.
+- **Istilah bisa disentuh.** Semua istilah glosarium, nama produk, nama proses, dan kode HS di dalam teks otomatis bergaris titik-titik. Arahkan kursor (atau ketuk) untuk melihat artinya; istilah di dalam penjelasan itu bisa dibuka lagi (bertingkat; label L1, L2, … menunjukkan tingkatnya). Tiap kartu punya tombol salin, tombol sematkan (kartu tetap terbuka dan bisa digeser; hanya di layar komputer), dan tautan ke entri glosariumnya (`#istilah-…`). Di ponsel kartunya muncul dari bawah.
 - **Pencarian** (tombol `/`) mencari bab, produk, istilah, proses, dan kode HS sekaligus.
 - **Mind map** menyajikan seluruh topik dalam empat susunan: gambaran besar, produk per klaster, proses → produk, dan produk per Bab HS.
 

@@ -302,6 +302,25 @@
     const letterOf = (t) => { const c = String(t).normalize("NFD").charAt(0).toUpperCase(); return /[A-Z]/.test(c) ? c : "#"; };
     const letterId = (L) => "glos-" + (L === "#" ? "angka" : L.toLowerCase());
     window.GLOS_AZ = AZ;
+    // id tetap per istilah, supaya kartu istilah bisa menautkan langsung ke sini (#istilah-catatan-bab)
+    const gid = new Map(), used = new Set();
+    D.glos.forEach((g) => {
+      const base = "istilah-" + (String(g.t).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "x");
+      let id = base, n = 2;
+      while (used.has(id)) id = base + "-" + n++;
+      used.add(id); gid.set(g, id);
+    });
+    window.GLOS = {
+      id: (g) => gid.get(g),
+      show(g) {
+        // saringan yang aktif bisa menyembunyikan istilah tujuan: kosongkan dulu
+        $("#glosQ").value = ""; gcat = "semua";
+        $$("[data-gc]", tools).forEach((x) => x.setAttribute("aria-pressed", String(x.dataset.gc === gcat)));
+        drawGlos();
+        const h = "#" + gid.get(g);
+        if (location.hash === h) window.APP.route(); else location.hash = h;
+      }
+    };
     function drawGlos() {
       const q = ($("#glosQ").value || "").trim().toLowerCase();
       const list = D.glos.filter((g) => (gcat === "semua" || g.c === gcat) && (!q || [g.t, g.a, g.d, g.x].join(" ").toLowerCase().includes(q)))
@@ -310,7 +329,7 @@
       let last = "";
       const letters = [...new Set(list.map((g) => letterOf(g.t)))];
       const bar = `<nav class="glos-az no-term" aria-label="Lompat ke huruf">${AZ.map((L) => letters.includes(L) ? `<a href="#${letterId(L)}">${L}</a>` : `<span aria-hidden="true">${L}</span>`).join("")}</nav>`;
-      gl.innerHTML = list.length ? bar + list.map((g) => { const L = letterOf(g.t); const h = L !== last ? `<h3 class="glos-letter no-term" id="${letterId(L)}">${L}</h3>` : ""; last = L; return h + `<details class="glos-item"${q ? " open" : ""}>
+      gl.innerHTML = list.length ? bar + list.map((g) => { const L = letterOf(g.t); const h = L !== last ? `<h3 class="glos-letter no-term" id="${letterId(L)}">${L}</h3>` : ""; last = L; return h + `<details class="glos-item" id="${gid.get(g)}"${q ? " open" : ""}>
         <summary><span class="glos-t">${esc(g.t)}</span>${g.a ? `<span class="glos-a">${esc(g.a)}</span>` : ""}<span class="glos-c">${esc(D.glosCat[g.c])}</span></summary>
         <div class="glos-body"><p>${esc(g.d)}</p>${g.x ? `<p class="glos-x"><b>Angka/contoh:</b> ${esc(g.x)}</p>` : ""}${(g.r || []).length ? `<div class="chips-row">${g.r.map(refChip).join("")}</div>` : ""}</div>
       </details>`; }).join("") : `<p class="muted">Tidak ada istilah yang cocok.</p>`;
